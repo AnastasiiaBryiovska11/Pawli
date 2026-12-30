@@ -97,14 +97,9 @@ export interface MatchAnswers {
   special_needs: boolean;
 }
 
-export type CriterionName =
-  | "pets" | "housing" | "special_needs" | "activity" | "time" | "children" | "age" | "experience";
-
 /** Збіг людини з твариною. У базі не зберігається, backend рахує його щоразу. */
 export interface Match {
   percent: number;
-  // Оцінка від 0 до 1. null - власник не вказав даних, тому критерій не враховано
-  criteria: { name: CriterionName; score: number | null }[];
   not_for_children: boolean;
 }
 

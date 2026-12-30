@@ -24,7 +24,7 @@ function Results() {
   return (
     <>
       <AccountHeader title="Хто тобі підійде">
-        <p className="mt-3">Спершу ті, з ким збіг найбільший. Відкрий тварину, щоб побачити, звідки взявся відсоток.</p>
+        <p className="mt-3">Спершу ті, з ким збіг найбільший.</p>
         <p className="mt-3"><Link to="/match/questions" className="text-link">Змінити відповіді</Link></p>
       </AccountHeader>
       <div className="container-page pt-4 pb-12">

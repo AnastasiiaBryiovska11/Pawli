@@ -29,8 +29,11 @@ export function Layout() {
   const isQuestions = /^\/match\/questions\/?$/.test(pathname);
   const isMatch = /^\/match\/?$/.test(pathname);
 
+  // Сторінка однієї тварини: пісочна смуга з фото на всю ширину
+  const isAnimal = /^\/animals\/[^/]+\/?$/.test(pathname);
+
   // Сторінки з кольоровим тлом на всю ширину екрана самі задають відступи
-  const isWide = isHome || isAuth || isAccount || isAccountForm || isQuestions || isMatch;
+  const isWide = isHome || isAuth || isAccount || isAccountForm || isQuestions || isMatch || isAnimal;
 
   // Що стоїть у шапці праворуч: гостю «Увійти», власнику акаунта його фото (веде в кабінет) або «Вийти»
   function headerAction() {
