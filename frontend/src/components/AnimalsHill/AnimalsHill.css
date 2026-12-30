@@ -1,0 +1,15 @@
+/* Тварини, які визирають з-за коричневого пагорба */
+@reference "../../index.css";
+
+.animals-hill {
+  @apply flex items-end justify-center gap-4 sm:gap-8;
+}
+.animals-hill img {
+  @apply -mb-8 w-24 sm:-mb-4 sm:w-34;
+}
+.animals-hill .animals-hill-dog {
+  @apply -mb-4 w-32 sm:w-45;
+}
+.animals-hill-ground {
+  @apply relative -mb-px block h-10 w-full fill-brown sm:h-19;
+}

@@ -1,0 +1,20 @@
+/* Кабінет */
+@reference "../../index.css";
+
+.account-info {
+  @apply mt-4 flex flex-wrap gap-x-7 gap-y-2;
+}
+.account-email {
+  @apply break-all;
+}
+
+/* Запити ліворуч, картка «Мої відповіді» праворуч */
+.account-columns {
+  @apply grid items-start gap-13 lg:grid-cols-[1fr_364px];
+}
+.account-animals {
+  @apply grid gap-13 pb-12;
+}
+.account-requests-title {
+  @apply mb-6;
+}

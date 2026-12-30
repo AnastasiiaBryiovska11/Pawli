@@ -1,0 +1,39 @@
+/* Запит на усиновлення і «Запит надіслано» */
+@reference "../../index.css";
+
+/* Форма ліворуч, картка тварини праворуч */
+.apply-columns {
+  @apply grid grid-cols-1 items-start gap-13 lg:grid-cols-[1fr_392px];
+}
+.apply-back {
+  @apply mt-3;
+}
+.apply-consent {
+  @apply mt-6 flex cursor-pointer items-start gap-3;
+}
+.apply-consent input {
+  @apply mt-1 size-5 shrink-0 cursor-pointer accent-brown;
+}
+.apply-animal-photo {
+  @apply size-37 rounded-full;
+}
+.apply-animal-name {
+  @apply mt-3 wrap-anywhere;
+}
+.apply-next-title {
+  @apply mt-5 text-xl font-extrabold;
+}
+
+.request-sent {
+  @apply bg-white text-center;
+}
+/* На високому екрані під сторінкою лишається місце: зафарбовуємо його, щоб не було білої смуги */
+.main:has(.request-sent) {
+  @apply bg-brown;
+}
+.request-sent-text {
+  @apply mx-auto mt-5 mb-8 max-w-xl px-5;
+}
+.request-sent-actions {
+  @apply px-5 pt-3 pb-10;
+}

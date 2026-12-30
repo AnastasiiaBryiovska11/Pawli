@@ -1,0 +1,27 @@
+/* Фото тварини або кольорове тло зі значком */
+@reference "../../index.css";
+
+.animal-photo {
+  @apply object-cover;
+}
+.animal-photo-empty {
+  @apply grid place-items-center;
+}
+.animal-photo-sky {
+  @apply bg-sky;
+}
+.animal-photo-peach {
+  @apply bg-peach;
+}
+.animal-photo-pink {
+  @apply bg-pink;
+}
+.animal-photo-leaf {
+  @apply bg-leaf;
+}
+.animal-photo-icon {
+  @apply w-1/4 fill-none stroke-white stroke-4;
+}
+.animal-photo-icon circle {
+  @apply fill-white stroke-none;
+}

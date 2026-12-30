@@ -58,6 +58,20 @@ export async function listOwnAnimals(ownerId: string): Promise<Animal[]> {
   return data;
 }
 
+/** Одна тварина цього власника, також прихована. Чужа тварина для нього не існує, тому 404. */
+export async function getOwnAnimal(ownerId: string, id: number): Promise<Animal> {
+  const { data, error } = await db()
+    .from("animals")
+    .select(ANIMAL_FIELDS)
+    .eq("id", id)
+    .eq("owner_id", ownerId)
+    .order("is_main", { referencedTable: "photos", ascending: false })
+    .maybeSingle<Animal>();
+  if (error) throw error;
+  if (!data) throw new HttpError(404, "Тварину не знайдено");
+  return data;
+}
+
 export async function getAnimal(id: number): Promise<Animal | null> {
   if (!supabase) return demoAnimals.find((a) => a.id === id) ?? null;
 
@@ -93,4 +107,20 @@ export async function createAnimal(ownerId: string, data: NewAnimal, photo?: Pho
     }
   }
   return animal;
+}
+
+/** Змінює дані тварини, а якщо вибрано нове фото, то і його. Статус тут не змінюється: він залежить від запитів. */
+export async function updateAnimal(ownerId: string, id: number, data: NewAnimal, photo?: Photo) {
+  const { data: updated, error } = await db()
+    .from("animals")
+    .update(data)
+    .eq("id", id)
+    // Власник стоїть у самому UPDATE, тому чужу тварину змінити не можна
+    .eq("owner_id", ownerId)
+    .select("id");
+  if (error?.code === "23503") throw new HttpError(400, "Обери тип тварини зі списку");
+  if (error) throw error;
+  if (updated.length === 0) throw new HttpError(404, "Тварину не знайдено");
+
+  if (photo) await savePhoto(id, photo);
 }

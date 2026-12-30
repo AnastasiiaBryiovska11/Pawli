@@ -1,0 +1,16 @@
+/* Питання з кнопками в один рядок */
+@reference "../../index.css";
+
+.choice-row {
+  @apply grid items-center gap-x-6 gap-y-2 sm:grid-cols-[232px_1fr];
+}
+
+/* float прибирає особливе розташування legend, інакше він не став би в колонку */
+.choice-row-label {
+  @apply float-left font-extrabold;
+}
+
+/* relative тримає прозорий перемикач у межах кнопки */
+.choice-row-option {
+  @apply relative;
+}

@@ -97,14 +97,9 @@ export interface MatchAnswers {
   special_needs: boolean;
 }
 
-export type CriterionName =
-  | "pets" | "housing" | "special_needs" | "activity" | "time" | "children" | "age" | "experience";
-
 /** Збіг людини з твариною. У базі не зберігається, backend рахує його щоразу. */
 export interface Match {
   percent: number;
-  // Оцінка від 0 до 1. null - власник не вказав даних, тому критерій не враховано
-  criteria: { name: CriterionName; score: number | null }[];
   not_for_children: boolean;
 }
 
@@ -129,4 +124,14 @@ export interface Application {
   cancel_reason: { name: string } | null;
   user: { id: string; name: string };
   animal: Animal;
+}
+
+/** Один запит на сторінці власника: ще й контакти людини, її відповіді та історія статусів. */
+export interface ApplicationDetails extends Application {
+  motivation: string;
+  preferred_time: string;
+  user: { id: string; name: string; phone: string | null; city: string | null; email: string };
+  // null, якщо людина не проходила підбір
+  answers: MatchAnswers | null;
+  history: { id: number; changed_at: string; status: { name: string } }[];
 }

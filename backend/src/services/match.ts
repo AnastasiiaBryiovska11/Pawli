@@ -1,9 +1,9 @@
-import type { Account, Animal, CriterionName, Match, MatchAnswers, MatchResult } from "../types.js";
+import type { Account, Animal, Match, MatchAnswers, MatchResult } from "../types.js";
 import { getAnswers } from "./account.js";
 import { listAnimals } from "./animals.js";
 
 // Ваги критеріїв, разом 100. Що частіше через цю причину тварин повертають, то більша вага.
-const WEIGHTS: Record<CriterionName, number> = {
+const WEIGHTS = {
   pets: 22,
   housing: 19,
   special_needs: 17,
@@ -13,6 +13,8 @@ const WEIGHTS: Record<CriterionName, number> = {
   age: 6,
   experience: 3,
 };
+
+type Criterion = keyof typeof WEIGHTS;
 
 // Варіанти від найменшого до найбільшого. Місце у списку показує, наскільки відповіді далекі.
 const ACTIVITY = ["low", "medium", "high"];
@@ -57,20 +59,19 @@ function timeScore(answers: MatchAnswers, animal: Animal, age: string): number |
 
 /**
  * Оцінка кожного критерію від 0 до 1.
- * null - власник тварини не вказав потрібних даних, undefined - питання цієї людини не стосується.
- * В обох випадках критерій не враховується.
+ * null - критерій не враховуємо: власник не вказав даних або питання цієї людини не стосується.
  */
-function rate(answers: MatchAnswers, animal: Animal, now: Date): Record<CriterionName, number | null | undefined> {
+function rate(answers: MatchAnswers, animal: Animal, now: Date): Record<Criterion, number | null> {
   const age = ageGroup(animal.birth_date, now);
 
   return {
-    pets: answers.has_pets ? yes(animal.good_with_pets) : undefined,
+    pets: answers.has_pets ? yes(animal.good_with_pets) : null,
     housing: answers.housing === "house" ? 1 : yes(animal.indoor),
     special_needs: yes(answers.special_needs || !animal.has_special_needs),
     activity: animal.activity_level && closeness(answers.activity_level, animal.activity_level, ACTIVITY),
     time: timeScore(answers, animal, age),
-    children: answers.has_children ? yes(animal.good_with_children) : undefined,
-    age: answers.preferred_age === "any" ? undefined : closeness(answers.preferred_age, age, AGES),
+    children: answers.has_children ? yes(animal.good_with_children) : null,
+    age: answers.preferred_age === "any" ? null : closeness(answers.preferred_age, age, AGES),
     experience: answers.experience_level !== "first_pet" ? 1 : yes(animal.trained),
   };
 }
@@ -78,14 +79,11 @@ function rate(answers: MatchAnswers, animal: Animal, now: Date): Record<Criterio
 /** Відсоток збігу: сума (вага * оцінка), поділена на суму ваг врахованих критеріїв. */
 export function calculateMatch(answers: MatchAnswers, animal: Animal, now = new Date()): Match {
   const scores = rate(answers, animal, now);
-  const criteria: Match["criteria"] = [];
   let points = 0;
   let maxPoints = 0;
 
-  for (const name of Object.keys(WEIGHTS) as CriterionName[]) {
+  for (const name of Object.keys(WEIGHTS) as Criterion[]) {
     const score = scores[name];
-    if (score === undefined) continue;
-    criteria.push({ name, score });
     if (score === null) continue;
     points += WEIGHTS[name] * score;
     maxPoints += WEIGHTS[name];
@@ -94,7 +92,6 @@ export function calculateMatch(answers: MatchAnswers, animal: Animal, now = new 
   return {
     // На нуль не поділимо: «Особливі потреби» враховуються завжди
     percent: Math.round((points / maxPoints) * 100),
-    criteria,
     // Вага дітей невелика, тому про ризик попереджаємо окремо, за будь-якого відсотка
     not_for_children: answers.has_children && animal.good_with_children === false,
   };

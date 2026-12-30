@@ -36,7 +36,18 @@ async function upload(path: string, photo: Photo) {
   if (error) throw error;
 }
 
-/** Зберігає головне фото тварини: файл у сховище, посилання в animal_photos. */
+async function getMainPhoto(animalId: number) {
+  const { data, error } = await db()
+    .from("animal_photos")
+    .select("id, url")
+    .eq("animal_id", animalId)
+    .eq("is_main", true)
+    .maybeSingle<{ id: number; url: string }>();
+  if (error) throw error;
+  return data;
+}
+
+/** Зберігає головне фото тварини: файл у сховище, посилання в animal_photos. Старе фото, якщо було, замінює. */
 export async function savePhoto(animalId: number, photo: Photo) {
   // Випадкова назва, щоб файли з однаковими іменами не замінили один одного
   const path = `${animalId}/${randomUUID()}.${PHOTO_TYPES[photo.mimetype]}`;
@@ -44,9 +55,24 @@ export async function savePhoto(animalId: number, photo: Photo) {
 
   const storage = db().storage.from(BUCKET);
   const url = storage.getPublicUrl(path).data.publicUrl;
-  const { error } = await db().from("animal_photos").insert({ animal_id: animalId, url, is_main: true });
-  if (error) {
+  let old: { id: number; url: string } | null = null;
+  try {
+    old = await getMainPhoto(animalId);
+    // Головне фото в тварини одне: якщо воно вже є, міняємо посилання, якщо немає, додаємо рядок
+    const { error } = old
+      ? await db().from("animal_photos").update({ url }).eq("id", old.id)
+      : await db().from("animal_photos").insert({ animal_id: animalId, url, is_main: true });
+    if (error) throw error;
+  } catch (err) {
     await storage.remove([path]);
-    throw error;
+    throw err;
+  }
+
+  // Старий файл більше не потрібен. Якщо посилання вело на інший сайт, у нашому сховищі такого файлу немає
+  const folder = url.slice(0, -path.length);
+  if (old?.url.startsWith(folder)) {
+    const { error } = await storage.remove([old.url.slice(folder.length)]);
+    // Нове фото вже збережено, тому через зайвий файл помилку людині не показуємо
+    if (error) console.error(error);
   }
 }

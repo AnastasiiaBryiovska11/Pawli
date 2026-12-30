@@ -1,0 +1,6 @@
+/* Сітка карток. Сама сітка .animal-grid спільна, вона в index.css */
+@reference "../../index.css";
+
+.animal-grid-count {
+  @apply mb-4 text-muted;
+}
