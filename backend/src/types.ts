@@ -37,7 +37,7 @@ export interface Account {
   // Адреса й опис є лише у притулку
   address: string | null;
   description: string | null;
-  // Стан перевірки, є лише у притулку
+  // Є лише у притулку. На сайті видно притулки зі статусом approved
   shelter_status: ShelterStatus | null;
 }
 
@@ -77,6 +77,9 @@ export interface Animal {
   owner: { id: string; name: string; city: string | null; role: Role };
   photos: { url: string }[];
 }
+
+/** Те, що власник заповнює у формі «Додати тварину». Решту полів ставить backend або база. */
+export type NewAnimal = Omit<Animal, "id" | "status" | "species" | "owner" | "photos"> & { species_id: number };
 
 /** Відповіді людини на питання підбору. Що означає кожне число, написано в lib/format.ts у frontend. */
 export interface MatchAnswers {

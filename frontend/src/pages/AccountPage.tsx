@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { AccountHeader } from "../components/AccountHeader";
 import { AccountPhoto } from "../components/AccountPhoto";
+import { Message } from "../components/Message";
 import { MyAnswers } from "../components/MyAnswers";
 import { OwnAnimals } from "../components/OwnAnimals";
 import { ReceivedRequests } from "../components/ReceivedRequests";
@@ -53,18 +54,24 @@ function UserAccount() {
   );
 }
 
-/** Звичайна людина теж може віддавати тварин. Поки вона нікого не виставила, цього блоку немає. */
+/** Звичайна людина теж може віддавати тварин. Розділ видно завжди, щоб можна було додати першу. */
 function UserAnimals() {
-  const { data: animals } = useApi<Animal[]>("/account/animals");
-  if (!animals?.length) return null;
+  const { data: animals, error } = useApi<Animal[]>("/account/animals");
 
   return (
     <div className="container-page grid gap-13 pb-12">
-      <OwnAnimals title="Мої тварини" animals={animals} />
-      <section>
-        <h2 className="mb-6 sm:text-[44px]">Запити на моїх тварин</h2>
-        <ReceivedRequests />
-      </section>
+      {animals ? (
+        <OwnAnimals title="Мої тварини" animals={animals} />
+      ) : (
+        <Message>{error ?? "Завантажуємо твоїх тварин…"}</Message>
+      )}
+      {/* Поки тварин немає, запитів на них теж бути не може */}
+      {animals && animals.length > 0 && (
+        <section>
+          <h2 className="mb-6 sm:text-[44px]">Запити на моїх тварин</h2>
+          <ReceivedRequests />
+        </section>
+      )}
     </div>
   );
 }

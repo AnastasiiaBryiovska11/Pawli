@@ -5,7 +5,7 @@ interface Props extends ComponentProps<"input"> {
   label: string;
 }
 
-/** Поле форми з підписом: вхід, реєстрація, «Змінити дані». */
+/** Поле форми з підписом: вхід, реєстрація, форми кабінету. */
 export function Field({ label, ...input }: Props) {
   // Унікальний id пов'язує підпис із полем: клік по підпису ставить курсор у поле
   const id = useId();

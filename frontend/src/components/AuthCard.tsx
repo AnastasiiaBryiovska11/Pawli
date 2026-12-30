@@ -11,7 +11,7 @@ interface Props {
   children: ReactNode;
 }
 
-/** Пісочне тло, тварина і картка з вушками: спільне для входу, реєстрації і «Змінити дані». */
+/** Пісочне тло, тварина і картка з вушками: спільне для входу, реєстрації і форм кабінету. */
 export function AuthCard({ title, animal, width, children }: Props) {
   return (
     <>

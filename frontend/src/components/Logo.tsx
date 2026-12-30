@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 export function Logo() {
   return (
     <Link to="/" className="shrink-0 rounded-full">
-      <img src="/logo.webp" alt="Pawli, на головну" width={112} height={112} className="size-28 rounded-full bg-white" />
+      <img src="/logo.webp" alt="Pawli, на головну" className="size-20 rounded-full bg-white" />
     </Link>
   );
 }

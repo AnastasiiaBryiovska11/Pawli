@@ -1,7 +1,7 @@
 import { type FormEvent, useState } from "react";
 
 /** Надсилання будь-якої форми: збирає поля, показує очікування і текст помилки. */
-export function useForm(send: (data: Record<string, FormDataEntryValue>) => Promise<void>) {
+export function useForm(send: (data: Record<string, FormDataEntryValue>, form: FormData) => Promise<void>) {
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
 
@@ -21,8 +21,9 @@ export function useForm(send: (data: Record<string, FormDataEntryValue>) => Prom
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); // щоб браузер не перезавантажив сторінку
     // FormData збирає всі поля форми за їхніми name
-    const data = Object.fromEntries(new FormData(event.currentTarget));
-    run(() => send(data));
+    const form = new FormData(event.currentTarget);
+    // Звичайній формі досить простого об'єкта, а сама form потрібна тій, де є файл
+    run(() => send(Object.fromEntries(form), form));
   }
 
   return { message, sending, run, handleSubmit };
