@@ -41,3 +41,15 @@ export function text(body: Record<string, unknown> | undefined, field: string, l
   if (typeof value !== "string" || !value.trim()) throw new HttpError(400, `Заповни поле «${label}»`);
   return value.trim();
 }
+
+/** Необов'язкове поле: порожній рядок записуємо в базу як null. */
+export function optional(value: unknown): string | null {
+  return typeof value === "string" && value.trim() ? value.trim() : null;
+}
+
+/** Обмежує довжину, щоб у базу не потрапив випадково вставлений величезний текст. */
+export function checkLength(body: Record<string, unknown> | undefined) {
+  if (Object.values(body ?? {}).some((value) => typeof value === "string" && value.length > 2000)) {
+    throw new HttpError(400, "Текст надто довгий, залиш до 2000 символів");
+  }
+}

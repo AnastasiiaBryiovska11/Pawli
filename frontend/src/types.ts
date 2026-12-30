@@ -37,7 +37,7 @@ export interface Account {
   // Адреса й опис є лише у притулку
   address: string | null;
   description: string | null;
-  // Стан перевірки, є лише у притулку
+  // Є лише у притулку. На сайті видно притулки зі статусом approved
   shelter_status: ShelterStatus | null;
 }
 

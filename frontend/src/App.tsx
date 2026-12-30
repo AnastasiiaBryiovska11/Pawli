@@ -3,6 +3,7 @@ import { Layout } from "./components/Layout";
 import { RequireAccount } from "./components/RequireAccount";
 import { AccountAnimalsPage } from "./pages/AccountAnimalsPage";
 import { AccountPage } from "./pages/AccountPage";
+import { AddAnimalPage } from "./pages/AddAnimalPage";
 import { AnimalFormPage } from "./pages/AnimalFormPage";
 import { AnimalPage } from "./pages/AnimalPage";
 import { CatalogPage } from "./pages/CatalogPage";
@@ -36,7 +37,7 @@ export function App() {
           <Route index element={<AccountPage />} />
           <Route path="edit" element={<EditAccountPage />} />
           <Route path="animals" element={<AccountAnimalsPage />} />
-          <Route path="animals/new" element={<AnimalFormPage />} />
+          <Route path="animals/new" element={<AddAnimalPage />} />
           <Route path="animals/:id" element={<AnimalFormPage />} />
           <Route path="requests/:id" element={<RequestPage />} />
           <Route path="report" element={<ReportPage />} />

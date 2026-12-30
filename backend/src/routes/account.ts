@@ -1,8 +1,9 @@
 import { Router } from "express";
+import { animalData, readPhoto } from "../middleware/animalForm.js";
 import { requireAccount, requireAuth } from "../middleware/auth.js";
-import { HttpError, text } from "../middleware/errors.js";
+import { checkLength, optional, text } from "../middleware/errors.js";
 import { type AccountData, getAnswers, updateAccount } from "../services/account.js";
-import { listOwnAnimals } from "../services/animals.js";
+import { createAnimal, listOwnAnimals } from "../services/animals.js";
 import { listReceived, listSent } from "../services/applications.js";
 import type { Account } from "../types.js";
 
@@ -11,16 +12,8 @@ import type { Account } from "../types.js";
 export const accountRouter = Router();
 accountRouter.use(requireAuth, requireAccount);
 
-/** Необов'язкове поле: порожній рядок записуємо в базу як null. */
-function optional(value: unknown): string | null {
-  return typeof value === "string" && value.trim() ? value.trim() : null;
-}
-
 function accountData(body: Record<string, unknown> | undefined, role: Account["role"]): AccountData {
-  // Довжину обмежуємо, щоб у базу не потрапив випадково вставлений величезний текст
-  if (Object.values(body ?? {}).some((value) => typeof value === "string" && value.length > 2000)) {
-    throw new HttpError(400, "Текст надто довгий, залиш до 2000 символів");
-  }
+  checkLength(body);
   if (role !== "shelter") {
     return { name: text(body, "name", "Ім’я"), phone: optional(body?.phone), city: optional(body?.city) };
   }
@@ -51,6 +44,12 @@ accountRouter.get("/requests", async (_req, res) => {
 // GET /api/account/animals - тварини, яких вона виставила
 accountRouter.get("/animals", async (_req, res) => {
   res.json(await listOwnAnimals(res.locals.account.id));
+});
+
+// POST /api/account/animals - «Додати тварину». Власника беремо з токена, а не з форми,
+// тому записати тварину на чужий акаунт не можна.
+accountRouter.post("/animals", readPhoto, async (req, res) => {
+  res.status(201).json(await createAnimal(res.locals.account.id, animalData(req.body), req.file));
 });
 
 // GET /api/account/answers - відповіді для підбору або null

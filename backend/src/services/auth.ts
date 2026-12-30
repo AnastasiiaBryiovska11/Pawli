@@ -63,8 +63,8 @@ async function createAccount(id: string, { address, ...account }: Profile) {
   if (error) throw error;
 
   if (account.role === "shelter") {
-    // Статус pending (на перевірці) ставить сама база
-    const { error } = await db().from("shelters").insert({ id, address });
+    // Перевірки немає: притулок одразу видно на сайті
+    const { error } = await db().from("shelters").insert({ id, address, status: "approved" });
     if (error) {
       // Прибираємо половину даних, щоб можна було спробувати ще раз
       await db().from("accounts").delete().eq("id", id);

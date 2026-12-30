@@ -37,6 +37,8 @@ npm run dev
 5. Додай тестові притулки й тварин: `npm run seed пароль` у папці `backend`.
    Пароль придумай сама, щонайменше 8 символів. Команду запускають один раз.
 
+Фото тварин лежать у Supabase Storage, у папці (bucket) `animals`. Backend створить її сам, коли збереже перше фото.
+
 Файл `.env` не можна публікувати: у ньому ключ із повним доступом до бази.
 
 ## Збірка
@@ -59,9 +61,10 @@ npm run dev
 | `GET /api/account/applications` | запити, які людина надіслала |
 | `GET /api/account/requests` | запити на тварин цього акаунта |
 | `GET /api/account/animals` | тварини цього акаунта з усіма статусами |
+| `POST /api/account/animals` | додавання тварини: поля форми і, за бажанням, файл `photo` |
 | `GET /api/account/answers` | відповіді для підбору або `null` |
 | `GET /api/animals` | доступні тварини; фільтри `species`, `shelter`, `sex`, `children`, `search` |
 | `GET /api/animals/:id` | профіль тварини |
-| `GET /api/shelters` | перевірені притулки |
+| `GET /api/shelters` | притулки |
 | `GET /api/shelters/:id` | один притулок |
 | `GET /api/species` | типи тварин |

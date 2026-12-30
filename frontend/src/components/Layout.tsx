@@ -15,17 +15,18 @@ const links = [
 export function Layout() {
   const { pathname } = useLocation();
   const { account, loading, logout } = useAuth();
-  // Головна має секції на всю ширину і власний перехід до підвалу
+  // Головна сторінка має секції на всю ширину та власне оформлення переходу до футера
   const isHome = pathname === "/";
   // Вхід і реєстрація: пісочне тло на всю ширину, у шапці й підвалі лише логотип
   const isAuth = /^\/(login|register|auth\/callback)\/?$/.test(pathname);
 
   // У самому кабінеті посилання на кабінет зайве, тому там кнопка «Вийти»
   const isAccount = /^\/account(\/animals)?\/?$/.test(pathname);
-  const isAccountEdit = /^\/account\/edit\/?$/.test(pathname);
+  // Форми кабінету мають таке саме пісочне тло, як вхід
+  const isAccountForm = /^\/account\/(edit|animals\/new)\/?$/.test(pathname);
 
   // Сторінки з кольоровим тлом на всю ширину екрана самі задають відступи
-  const isWide = isHome || isAuth || isAccount || isAccountEdit;
+  const isWide = isHome || isAuth || isAccount || isAccountForm;
 
   // Що стоїть у шапці праворуч: гостю «Увійти», власнику акаунта його фото (веде в кабінет) або «Вийти»
   function headerAction() {
@@ -58,7 +59,7 @@ export function Layout() {
       </main>
 
       <footer>
-        {!isHome && <Wave className={isAuth || isAccountEdit ? "bg-sand text-brown" : "text-brown"} />}
+        {!isHome && <Wave className={isAuth || isAccountForm ? "bg-sand text-brown" : "text-brown"} />}
         <div className="bg-brown text-white">
           <div className="container-page flex flex-wrap items-center justify-between gap-x-8 gap-y-6 py-10">
             <Logo />

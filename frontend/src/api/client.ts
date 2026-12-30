@@ -69,5 +69,8 @@ function sendJson<T>(method: "POST" | "PUT", path: string, data: unknown) {
 /** Надсилає дані на backend: apiPost<Account>("/auth/login", { email, password }) */
 export const apiPost = <T>(path: string, data: unknown) => sendJson<T>("POST", path, data);
 
+/** Надсилає форму разом із файлом. Content-Type браузер ставить сам. */
+export const apiPostForm = <T>(path: string, form: FormData) => request<T>(path, { method: "POST", body: form });
+
 /** Замінює дані, які вже є: apiPut<Who>("/account", { name, phone, city }) */
 export const apiPut = <T>(path: string, data: unknown) => sendJson<T>("PUT", path, data);

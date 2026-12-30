@@ -1,7 +1,9 @@
 import { supabase } from "../config/supabase.js";
 import { animals as demoAnimals } from "../data/demo.js";
-import type { Animal, AnimalFilters } from "../types.js";
+import { HttpError } from "../middleware/errors.js";
+import type { Animal, AnimalFilters, NewAnimal } from "../types.js";
 import { db } from "./auth.js";
+import { type Photo, savePhoto } from "./photos.js";
 
 // Тварина разом із типом, власником і фото - одним запитом.
 // owner_id вказує, через яку колонку animals пов'язана з accounts.
@@ -68,4 +70,27 @@ export async function getAnimal(id: number): Promise<Animal | null> {
     .maybeSingle<Animal>();
   if (error) throw error;
   return data;
+}
+
+/** Записує нову тварину, а якщо є фото, то і його. Статус available база ставить сама. */
+export async function createAnimal(ownerId: string, data: NewAnimal, photo?: Photo): Promise<{ id: number }> {
+  const { data: animal, error } = await db()
+    .from("animals")
+    .insert({ ...data, owner_id: ownerId })
+    .select("id")
+    .single<{ id: number }>();
+  // 23503: у таблиці species немає типу з таким id
+  if (error?.code === "23503") throw new HttpError(400, "Обери тип тварини зі списку");
+  if (error) throw error;
+
+  if (photo) {
+    try {
+      await savePhoto(animal.id, photo);
+    } catch (err) {
+      // Фото не збереглося: прибираємо й тварину, щоб після повторної спроби їх не стало дві
+      await db().from("animals").delete().eq("id", animal.id);
+      throw err;
+    }
+  }
+  return animal;
 }
