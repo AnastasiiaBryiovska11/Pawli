@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { AnimalOwner } from "../components/AnimalOwner";
 import { AnimalPhoto } from "../components/AnimalPhoto";
+import { MatchCard } from "../components/MatchCard";
 import { Message } from "../components/Message";
 import { useApi } from "../hooks/useApi";
 import { useAuth } from "../hooks/useAuth";
@@ -17,6 +18,9 @@ export function AnimalPage() {
 
   if (error) return <Message>{error}</Message>;
   if (!animal) return <Message>Завантажуємо профіль…</Message>;
+
+  // Притулку і власнику цієї тварини збіг не потрібен
+  const showMatch = !account || (account.role === "user" && account.id !== animal.owner.id);
 
   const facts = [
     ["Тип", animal.species.name],
@@ -52,6 +56,7 @@ export function AnimalPage() {
         </p>
         {/* Етап 5: тут буде форма заявки на знайомство */}
         {!account && <Link to="/login" className="button mt-6">Увійти, щоб подати заявку</Link>}
+        {showMatch && <div className="mt-10"><MatchCard match={animal.match} /></div>}
       </div>
     </article>
   );

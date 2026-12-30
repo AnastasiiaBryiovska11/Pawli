@@ -8,7 +8,7 @@ import { type Photo, savePhoto } from "./photos.js";
 // Тварина разом із типом, власником і фото - одним запитом.
 // owner_id вказує, через яку колонку animals пов'язана з accounts.
 export const ANIMAL_FIELDS =
-  "*, species(id, name), owner:accounts!owner_id(id, name, city, role), photos:animal_photos(url)";
+  "*, species(code, name), owner:accounts!owner_id(id, name, city, role), photos:animal_photos(url)";
 
 export async function listAnimals(filters: AnimalFilters): Promise<Animal[]> {
   const search = filters.search?.toLowerCase();
@@ -17,18 +17,18 @@ export async function listAnimals(filters: AnimalFilters): Promise<Animal[]> {
     return demoAnimals.filter(
       (a) =>
         a.status === "available" &&
-        (!filters.species || a.species.id === filters.species) &&
+        (!filters.species || a.species.code === filters.species) &&
         (!filters.shelter || a.owner.id === filters.shelter) &&
-        (filters.sex === undefined || a.sex === filters.sex) &&
+        (!filters.sex || a.sex === filters.sex) &&
         (!filters.children || a.good_with_children === true) &&
         (!search || `${a.name} ${a.breed ?? ""}`.toLowerCase().includes(search)),
     );
   }
 
   let query = supabase.from("animals").select(ANIMAL_FIELDS).eq("status", "available");
-  if (filters.species) query = query.eq("species_id", filters.species);
+  if (filters.species) query = query.eq("species_code", filters.species);
   if (filters.shelter) query = query.eq("owner_id", filters.shelter);
-  if (filters.sex !== undefined) query = query.eq("sex", filters.sex);
+  if (filters.sex) query = query.eq("sex", filters.sex);
   if (filters.children) query = query.eq("good_with_children", true);
   if (search) {
     // Прибираємо символи, які мають особливе значення в запиті Supabase
@@ -79,7 +79,7 @@ export async function createAnimal(ownerId: string, data: NewAnimal, photo?: Pho
     .insert({ ...data, owner_id: ownerId })
     .select("id")
     .single<{ id: number }>();
-  // 23503: у таблиці species немає типу з таким id
+  // 23503: у таблиці species немає типу з таким кодом
   if (error?.code === "23503") throw new HttpError(400, "Обери тип тварини зі списку");
   if (error) throw error;
 

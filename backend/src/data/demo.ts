@@ -3,10 +3,10 @@
 import type { Animal, Shelter, Species } from "../types.js";
 
 export const species: Species[] = [
-  { id: 1, name: "Собака" },
-  { id: 2, name: "Кіт" },
-  { id: 3, name: "Кролик" },
-  { id: 4, name: "Папуга" },
+  { code: "dog", name: "Собака" },
+  { code: "cat", name: "Кіт" },
+  { code: "rabbit", name: "Кролик" },
+  { code: "parrot", name: "Папуга" },
 ];
 
 export const shelters: Required<Shelter>[] = [
@@ -31,13 +31,13 @@ export const shelters: Required<Shelter>[] = [
 type Row = Omit<Animal, "species" | "owner" | "photos" | "status"> & { s: number; h: number };
 
 const rows: Row[] = [
-  { id: 1, s: 1, h: 1, name: "Барні", breed: "Метис лабрадора", sex: 1, birth_date: "2023-04-10", color: "Палевий", size: 3, vaccinated: true, sterilized: true, description: "Барні чекає на родину понад пів року. Товариський, любить гратися з м'ячем і довго гуляти. Знає команди «сидіти» і «поруч».", activity_level: 3, indoor: true, trained: true, good_with_children: true, good_with_pets: true, has_special_needs: false },
-  { id: 2, s: 2, h: 1, name: "Мурка", breed: null, sex: 0, birth_date: "2021-08-01", color: "Сіра", size: 1, vaccinated: true, sterilized: true, description: "Мурка спокійна й любить тишу. Звикла до життя у квартирі й охайно користується лотком.", activity_level: 1, indoor: true, trained: true, good_with_children: true, good_with_pets: false, has_special_needs: false },
-  { id: 3, s: 1, h: 2, name: "Грім", breed: "Німецька вівчарка", sex: 1, birth_date: "2020-02-15", color: "Чорно-рудий", size: 3, vaccinated: true, sterilized: false, description: "Грім відданий, але насторожений до незнайомців. Потребує подвір'я і господаря, який уже мав великих собак.", activity_level: 3, indoor: false, trained: true, good_with_children: false, good_with_pets: false, has_special_needs: false },
-  { id: 4, s: 2, h: 2, name: "Сірко", breed: "Метис британця", sex: 1, birth_date: "2025-05-20", color: "Сірий", size: 1, vaccinated: true, sterilized: false, description: "Молодий допитливий кіт, якого знайшли біля школи. Здоровий і щеплений.", activity_level: 2, indoor: true, trained: true, good_with_children: true, good_with_pets: true, has_special_needs: false },
-  { id: 5, s: 3, h: 3, name: "Пушинка", breed: "Карликовий кролик", sex: 0, birth_date: "2025-01-12", color: "Біла", size: 1, vaccinated: true, sterilized: false, description: "Пушинка лагідна і трохи полохлива. Їсть із рук, любить щодня бігати по кімнаті.", activity_level: 2, indoor: true, trained: null, good_with_children: true, good_with_pets: false, has_special_needs: false },
-  { id: 6, s: 4, h: 3, name: "Кеша", breed: "Хвилястий папуга", sex: 1, birth_date: "2024-03-05", color: "Зелений", size: 1, vaccinated: false, sterilized: false, description: "Кеша балакучий і звик до товариства. Багато щебече зранку і повторює кілька слів.", activity_level: null, indoor: true, trained: null, good_with_children: true, good_with_pets: null, has_special_needs: false },
-  { id: 7, s: 1, h: 1, name: "Ласка", breed: "Метис такси", sex: 0, birth_date: "2018-11-20", color: "Руда", size: 1, vaccinated: true, sterilized: true, description: "Ніжна старша собака, якій потрібен спокійний дім. Має хворі суглоби, тому гуляє недовго і без крутих сходів.", activity_level: 1, indoor: true, trained: true, good_with_children: true, good_with_pets: true, has_special_needs: true },
+  { id: 1, s: 1, h: 1, name: "Барні", breed: "Метис лабрадора", sex: "male", birth_date: "2023-04-10", color: "Палевий", size: "large", vaccinated: true, sterilized: true, description: "Барні чекає на родину понад пів року. Товариський, любить гратися з м'ячем і довго гуляти. Знає команди «сидіти» і «поруч».", activity_level: "high", indoor: true, trained: true, good_with_children: true, good_with_pets: true, has_special_needs: false },
+  { id: 2, s: 2, h: 1, name: "Мурка", breed: null, sex: "female", birth_date: "2021-08-01", color: "Сіра", size: "small", vaccinated: true, sterilized: true, description: "Мурка спокійна й любить тишу. Звикла до життя у квартирі й охайно користується лотком.", activity_level: "low", indoor: true, trained: true, good_with_children: true, good_with_pets: false, has_special_needs: false },
+  { id: 3, s: 1, h: 2, name: "Грім", breed: "Німецька вівчарка", sex: "male", birth_date: "2020-02-15", color: "Чорно-рудий", size: "large", vaccinated: true, sterilized: false, description: "Грім відданий, але насторожений до незнайомців. Потребує подвір'я і господаря, який уже мав великих собак.", activity_level: "high", indoor: false, trained: true, good_with_children: false, good_with_pets: false, has_special_needs: false },
+  { id: 4, s: 2, h: 2, name: "Сірко", breed: "Метис британця", sex: "male", birth_date: "2025-05-20", color: "Сірий", size: "small", vaccinated: true, sterilized: false, description: "Молодий допитливий кіт, якого знайшли біля школи. Здоровий і щеплений.", activity_level: "medium", indoor: true, trained: true, good_with_children: true, good_with_pets: true, has_special_needs: false },
+  { id: 5, s: 3, h: 3, name: "Пушинка", breed: "Карликовий кролик", sex: "female", birth_date: "2025-01-12", color: "Біла", size: "small", vaccinated: true, sterilized: false, description: "Пушинка лагідна і трохи полохлива. Їсть із рук, любить щодня бігати по кімнаті.", activity_level: "medium", indoor: true, trained: null, good_with_children: true, good_with_pets: false, has_special_needs: false },
+  { id: 6, s: 4, h: 3, name: "Кеша", breed: "Хвилястий папуга", sex: "male", birth_date: "2024-03-05", color: "Зелений", size: "small", vaccinated: false, sterilized: false, description: "Кеша балакучий і звик до товариства. Багато щебече зранку і повторює кілька слів.", activity_level: null, indoor: true, trained: null, good_with_children: true, good_with_pets: null, has_special_needs: false },
+  { id: 7, s: 1, h: 1, name: "Ласка", breed: "Метис такси", sex: "female", birth_date: "2018-11-20", color: "Руда", size: "small", vaccinated: true, sterilized: true, description: "Ніжна старша собака, якій потрібен спокійний дім. Має хворі суглоби, тому гуляє недовго і без крутих сходів.", activity_level: "low", indoor: true, trained: true, good_with_children: true, good_with_pets: true, has_special_needs: true },
 ];
 
 export const animals: Animal[] = rows.map(({ s, h, ...row }) => {

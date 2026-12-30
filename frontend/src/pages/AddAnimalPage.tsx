@@ -7,7 +7,7 @@ import { PhotoField } from "../components/PhotoField";
 import { useAccount } from "../components/RequireAccount";
 import { useApi } from "../hooks/useApi";
 import { useForm } from "../hooks/useForm";
-import { formatSex, formatSize } from "../lib/format";
+import { activityOptions, sexOptions, sizeOptions } from "../lib/format";
 import type { Species } from "../types";
 
 const yesNo = [{ value: "true", label: "Так" }, { value: "false", label: "Ні" }];
@@ -44,9 +44,9 @@ export function AddAnimalPage() {
             <Field label="Ім’я" name="name" placeholder="Наприклад, Мурка" maxLength={100} required />
             <label>
               <span className="mb-2 block font-extrabold">Тип</span>
-              <select name="species_id" defaultValue="" className="field" required>
+              <select name="species_code" defaultValue="" className="field" required>
                 <option value="" disabled>Обери зі списку</option>
-                {species?.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+                {species?.map((s) => <option key={s.code} value={s.code}>{s.name}</option>)}
               </select>
               {speciesError && <span role="status" className="mt-2 block">{speciesError}</span>}
             </label>
@@ -65,7 +65,7 @@ export function AddAnimalPage() {
             <span className="mb-2 block font-extrabold">Розмір</span>
             <select name="size" defaultValue="" className="field" required>
               <option value="" disabled>Обери зі списку</option>
-              {[1, 2, 3].map((size) => <option key={size} value={size}>{formatSize(size)}</option>)}
+              {sizeOptions.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
             </select>
           </label>
           <label className="sm:col-span-2">
@@ -82,7 +82,7 @@ export function AddAnimalPage() {
         </div>
 
         <div className="mt-6 grid gap-3.5">
-          <ChoiceRow label="Стать" name="sex" options={[{ value: 1, label: formatSex(1) }, { value: 0, label: formatSex(0) }]} />
+          <ChoiceRow label="Стать" name="sex" options={sexOptions} />
           <ChoiceRow label="Щеплення" name="vaccinated" options={yesNo} />
           <ChoiceRow label="Стерилізація" name="sterilized" options={yesNo} />
         </div>
@@ -90,11 +90,7 @@ export function AddAnimalPage() {
         <h2 className="mt-9 text-[32px] sm:text-[32px]">Для сумісності</h2>
         <p>За цими відповідями рахуємо збіг із людиною</p>
         <div className="mt-6 grid gap-3.5">
-          <ChoiceRow
-            label="Активність"
-            name="activity_level"
-            options={[{ value: 1, label: "Низька" }, { value: 2, label: "Середня" }, { value: 3, label: "Висока" }]}
-          />
+          <ChoiceRow label="Активність" name="activity_level" options={activityOptions} />
           <ChoiceRow label="Може жити в домі" name="indoor" options={yesNoUnknown} />
           <ChoiceRow label="Привчена до лотка чи команд" name="trained" options={yesNoUnknown} />
           <ChoiceRow label="Ладнає з дітьми" name="good_with_children" options={yesNoUnknown} />

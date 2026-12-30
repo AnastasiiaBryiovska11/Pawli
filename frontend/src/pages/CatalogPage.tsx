@@ -41,7 +41,7 @@ export function CatalogPage() {
           >
             <option value="">Усі</option>
             {species?.map((s) => (
-              <option key={s.id} value={s.id}>{s.name}</option>
+              <option key={s.code} value={s.code}>{s.name}</option>
             ))}
           </select>
         </label>
@@ -53,8 +53,8 @@ export function CatalogPage() {
             onChange={(e) => setFilter("sex", e.target.value)}
           >
             <option value="">Будь-яка</option>
-            <option value="1">Хлопчик</option>
-            <option value="0">Дівчинка</option>
+            <option value="male">Хлопчик</option>
+            <option value="female">Дівчинка</option>
           </select>
         </label>
         <label className="flex items-center gap-3 py-2.5">
