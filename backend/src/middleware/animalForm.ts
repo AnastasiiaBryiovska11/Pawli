@@ -1,10 +1,8 @@
 import type { RequestHandler } from "express";
 import multer from "multer";
 import { PHOTO_MAX_MB, PHOTO_TYPES } from "../services/photos.js";
-import type { NewAnimal } from "../types.js";
-import { checkLength, HttpError, optional, parseId, text } from "./errors.js";
-
-type Body = Record<string, unknown> | undefined;
+import type { ActivityLevel, NewAnimal } from "../types.js";
+import { type Body, checkLength, choice, HttpError, optional, text, yesNo } from "./errors.js";
 
 // Форма з файлом приходить не як JSON, а як multipart/form-data. Її розбирає multer:
 // текстові поля кладе в req.body, а фото в req.file. На диск нічого не пишемо.
@@ -23,20 +21,6 @@ export const readPhoto: RequestHandler = (req, res, next) => {
     next(tooBig ? new HttpError(400, `Фото завелике, вибери файл до ${PHOTO_MAX_MB} МБ`) : err);
   });
 };
-
-/** Номер варіанта, наприклад розмір від 1 до 3. */
-function choice(body: Body, field: string, label: string, min: number, max: number): number {
-  const value = Number(text(body, field, label));
-  if (!Number.isInteger(value) || value < min || value > max) throw new HttpError(400, `Перевір поле «${label}»`);
-  return value;
-}
-
-/** Відповідь «Так» або «Ні». */
-function yesNo(body: Body, field: string, label: string): boolean {
-  const value = text(body, field, label);
-  if (value !== "true" && value !== "false") throw new HttpError(400, `Перевір поле «${label}»`);
-  return value === "true";
-}
 
 /** Те саме, але можна «Не знаю»: у базу йде null, і підбір пропустить цей критерій. */
 function yesNoUnknown(body: Body, field: string, label: string): boolean | null {
@@ -59,16 +43,16 @@ export function animalData(body: Body): NewAnimal {
   checkLength(body);
   return {
     name: text(body, "name", "Ім’я"),
-    species_id: parseId(text(body, "species_id", "Тип")),
+    species_code: text(body, "species_code", "Тип"),
     breed: optional(body?.breed),
     birth_date: birthDate(body),
     color: optional(body?.color),
-    size: choice(body, "size", "Розмір", 1, 3),
+    size: choice(body, "size", "Розмір", ["small", "medium", "large"]),
     description: text(body, "description", "Опис"),
-    sex: choice(body, "sex", "Стать", 0, 1) as NewAnimal["sex"],
+    sex: choice(body, "sex", "Стать", ["female", "male"]),
     vaccinated: yesNo(body, "vaccinated", "Щеплення"),
     sterilized: yesNo(body, "sterilized", "Стерилізація"),
-    activity_level: choice(body, "activity_level", "Активність", 1, 3),
+    activity_level: choice<ActivityLevel>(body, "activity_level", "Активність", ["low", "medium", "high"]),
     indoor: yesNoUnknown(body, "indoor", "Може жити в домі"),
     trained: yesNoUnknown(body, "trained", "Привчена до лотка чи команд"),
     good_with_children: yesNoUnknown(body, "good_with_children", "Ладнає з дітьми"),

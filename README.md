@@ -31,7 +31,7 @@ npm run dev
 ## Підключення Supabase
 
 1. Створи проєкт на supabase.com.
-2. У SQL Editor створи 12 таблиць за ER-діаграмою v18.
+2. У SQL Editor створи 12 таблиць за ER-діаграмою v18, потім виконай SQL, який замінює числові коди словами.
 3. У папці `backend` скопіюй `.env.example` у `.env`, встав адресу проєкту і секретний ключ.
 4. Перезапусти backend. У терміналі має з'явитися «Дані: Supabase».
 5. Додай тестові притулки й тварин: `npm run seed пароль` у папці `backend`.
@@ -63,7 +63,9 @@ npm run dev
 | `GET /api/account/animals` | тварини цього акаунта з усіма статусами |
 | `POST /api/account/animals` | додавання тварини: поля форми і, за бажанням, файл `photo` |
 | `GET /api/account/answers` | відповіді для підбору або `null` |
-| `GET /api/animals` | доступні тварини; фільтри `species`, `shelter`, `sex`, `children`, `search` |
+| `PUT /api/account/answers` | збереження відповідей на питання підбору |
+| `GET /api/match` | тварини від найбільшого збігу до найменшого, для людини, яка пройшла підбір |
+| `GET /api/animals` | доступні тварини; фільтри `species`, `shelter`, `sex`, `children`, `search`. Людині, яка пройшла підбір, ще й `match` із відсотком |
 | `GET /api/animals/:id` | профіль тварини |
 | `GET /api/shelters` | притулки |
 | `GET /api/shelters/:id` | один притулок |

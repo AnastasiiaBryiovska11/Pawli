@@ -12,6 +12,7 @@ import { GoogleCallbackPage } from "./pages/GoogleCallbackPage";
 import { HomePage } from "./pages/HomePage";
 import { LoginPage } from "./pages/LoginPage";
 import { MatchPage } from "./pages/MatchPage";
+import { MatchQuestionsPage } from "./pages/MatchQuestionsPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { RegisterPage } from "./pages/RegisterPage";
 import { ReportPage } from "./pages/ReportPage";
@@ -27,6 +28,7 @@ export function App() {
         <Route path="animals" element={<CatalogPage />} />
         <Route path="animals/:id" element={<AnimalPage />} />
         <Route path="match" element={<MatchPage />} />
+        <Route path="match/questions" element={<MatchQuestionsPage />} />
         <Route path="shelters" element={<SheltersPage />} />
         <Route path="shelters/:id" element={<ShelterPage />} />
         <Route path="login" element={<LoginPage />} />

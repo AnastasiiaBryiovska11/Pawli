@@ -35,8 +35,11 @@ export function parseUuid(value: unknown): string {
   return value;
 }
 
+/** Дані форми, які ще не перевірено. */
+export type Body = Record<string, unknown> | undefined;
+
 /** Обов'язкове текстове поле. Форма вже перевіряє це, але запит можна надіслати й без неї. */
-export function text(body: Record<string, unknown> | undefined, field: string, label: string): string {
+export function text(body: Body, field: string, label: string): string {
   const value = body?.[field];
   if (typeof value !== "string" || !value.trim()) throw new HttpError(400, `Заповни поле «${label}»`);
   return value.trim();
@@ -48,8 +51,23 @@ export function optional(value: unknown): string | null {
 }
 
 /** Обмежує довжину, щоб у базу не потрапив випадково вставлений величезний текст. */
-export function checkLength(body: Record<string, unknown> | undefined) {
+export function checkLength(body: Body) {
   if (Object.values(body ?? {}).some((value) => typeof value === "string" && value.length > 2000)) {
     throw new HttpError(400, "Текст надто довгий, залиш до 2000 символів");
   }
+}
+
+/** Один із дозволених варіантів, наприклад розмір small, medium або large. */
+export function choice<T extends string>(body: Body, field: string, label: string, options: T[]): T {
+  const value = text(body, field, label);
+  const option = options.find((o) => o === value);
+  if (!option) throw new HttpError(400, `Перевір поле «${label}»`);
+  return option;
+}
+
+/** Відповідь «Так» або «Ні». */
+export function yesNo(body: Body, field: string, label: string): boolean {
+  const value = text(body, field, label);
+  if (value !== "true" && value !== "false") throw new HttpError(400, `Перевір поле «${label}»`);
+  return value === "true";
 }

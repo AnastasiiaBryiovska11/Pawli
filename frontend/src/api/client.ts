@@ -45,7 +45,9 @@ async function requestNewSession(): Promise<boolean> {
 async function request<T>(path: string, init: RequestInit): Promise<T> {
   let response = await send(path, init);
   // 401 при збереженій сесії означає, що минула година і токен застарів
-  if (response.status === 401 && getSession() && (await refreshSession())) {
+  if (response.status === 401 && getSession()) {
+    // Якщо замінити токен не вдалося, сесію стерто і запит піде як від гостя: каталог однаково відкриється
+    await refreshSession();
     response = await send(path, init);
   }
   const body = await response.json().catch(() => null);

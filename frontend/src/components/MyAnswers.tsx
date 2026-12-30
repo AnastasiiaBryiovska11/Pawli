@@ -25,7 +25,7 @@ export function MyAnswers() {
         </dl>
       )}
       {!loading && !error && (
-        <Link to="/match" className="text-link mt-5 inline-block">{data ? "Змінити відповіді" : "Пройти підбір"}</Link>
+        <Link to="/match/questions" className="text-link mt-5 inline-block">{data ? "Змінити відповіді" : "Пройти підбір"}</Link>
       )}
     </EarCard>
   );

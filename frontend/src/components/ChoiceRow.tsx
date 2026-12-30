@@ -2,7 +2,7 @@ interface Props {
   label: string;
   /** Назва поля, така сама, як колонка в базі */
   name: string;
-  options: { value: string | number; label: string }[];
+  options: { value: string; label: string }[];
 }
 
 /** Питання з кнопками, серед яких можна вибрати лише одну. */

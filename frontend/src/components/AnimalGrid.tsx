@@ -5,7 +5,7 @@ import { AnimalCard } from "./AnimalCard";
 import { Message } from "./Message";
 
 interface Props {
-  /** Параметри запиту, наприклад "species=1&sex=male" */
+  /** Параметри запиту, наприклад "species=dog&sex=male" */
   query?: string;
   limit?: number;
   showCount?: boolean;

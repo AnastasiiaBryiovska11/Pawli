@@ -1,8 +1,9 @@
 import { Router } from "express";
 import { animalData, readPhoto } from "../middleware/animalForm.js";
 import { requireAccount, requireAuth } from "../middleware/auth.js";
-import { checkLength, optional, text } from "../middleware/errors.js";
-import { type AccountData, getAnswers, updateAccount } from "../services/account.js";
+import { checkLength, HttpError, optional, text } from "../middleware/errors.js";
+import { matchAnswers } from "../middleware/matchForm.js";
+import { type AccountData, getAnswers, saveAnswers, updateAccount } from "../services/account.js";
 import { createAnimal, listOwnAnimals } from "../services/animals.js";
 import { listReceived, listSent } from "../services/applications.js";
 import type { Account } from "../types.js";
@@ -55,4 +56,13 @@ accountRouter.post("/animals", readPhoto, async (req, res) => {
 // GET /api/account/answers - відповіді для підбору або null
 accountRouter.get("/answers", async (_req, res) => {
   res.json(await getAnswers(res.locals.account.id));
+});
+
+// PUT /api/account/answers - зберегти відповіді на питання підбору
+accountRouter.put("/answers", async (req, res) => {
+  const { account } = res.locals;
+  if (account.role !== "user") throw new HttpError(403, "Підбір працює лише для людей, які шукають тварину");
+  const answers = matchAnswers(req.body);
+  await saveAnswers(account.id, answers);
+  res.json(answers);
 });
