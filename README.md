@@ -1,0 +1,67 @@
+# Pawli
+
+Платформа усиновлення тварин із притулків.
+React, TypeScript, Vite, Tailwind CSS, Node.js, Express, PostgreSQL (Supabase).
+
+## Запуск
+
+Потрібен Node.js 22.12 або новіший (`node -v`). Відкрий два термінали в папці проєкту.
+
+Термінал 1, backend:
+
+```
+cd backend
+npm install
+npm run dev
+```
+
+Термінал 2, frontend:
+
+```
+cd frontend
+npm install
+npm run dev
+```
+
+Сайт: http://localhost:5173, перевірка API: http://localhost:3000/api/health
+
+`npm install` потрібен лише першого разу або коли змінився `package.json`.
+Без налаштувань сайт показує демо-дані.
+
+## Підключення Supabase
+
+1. Створи проєкт на supabase.com.
+2. У SQL Editor створи 12 таблиць за ER-діаграмою v18.
+3. У папці `backend` скопіюй `.env.example` у `.env`, встав адресу проєкту і секретний ключ.
+4. Перезапусти backend. У терміналі має з'явитися «Дані: Supabase».
+5. Додай тестові притулки й тварин: `npm run seed пароль` у папці `backend`.
+   Пароль придумай сама, щонайменше 8 символів. Команду запускають один раз.
+
+Файл `.env` не можна публікувати: у ньому ключ із повним доступом до бази.
+
+## Збірка
+
+`npm run build` у кожній папці; `npm start` у `backend` запускає зібраний сервер.
+
+## API
+
+| Запит | Що повертає |
+|---|---|
+| `GET /api/health` | стан сервера |
+| `POST /api/auth/register` | реєстрація людини або притулку |
+| `POST /api/auth/login` | вхід: токени й акаунт |
+| `POST /api/auth/google` | адреса сторінки Google для входу |
+| `POST /api/auth/google/finish` | вхід після повернення від Google |
+| `POST /api/auth/complete` | завершення реєстрації після Google |
+| `POST /api/auth/refresh` | нова пара токенів замість застарілої |
+| `GET /api/auth/me` | акаунт того, хто ввійшов |
+| `PUT /api/account` | зміна своїх даних: ім'я, телефон, місто, для притулку ще адреса й опис |
+| `GET /api/account/applications` | запити, які людина надіслала |
+| `GET /api/account/requests` | запити на тварин цього акаунта |
+| `GET /api/account/animals` | тварини цього акаунта з усіма статусами |
+| `GET /api/account/answers` | відповіді для підбору або `null` |
+| `GET /api/animals` | доступні тварини; фільтри `species`, `shelter`, `sex`, `children`, `search` |
+| `GET /api/animals/:id` | профіль тварини |
+| `GET /api/shelters` | перевірені притулки |
+| `GET /api/shelters/:id` | один притулок |
+| `GET /api/species` | типи тварин |

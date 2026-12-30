@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import "@fontsource-variable/nunito";
+
+/* Кольори та шрифт Pawli. Зміниш тут - зміниться на всьому сайті. */
+@theme {
+  --color-brown: #593a24;
+  --color-sand: #eec390;
+  --color-beige: #f2e3d2;
+  --color-berry: #cf2f63;
+
+  /* Кола під фото тварин */
+  --color-sky: #a9d3f5;
+  --color-peach: #ffc3a1;
+  --color-pink: #f7b6cf;
+  --color-leaf: #bfe6cb;
+
+  /* Назви зі старого дизайну. Приберемо, коли перенесемо решту сторінок. */
+  --color-ink: var(--color-brown);
+  --color-muted: var(--color-brown);
+  --color-leash: var(--color-brown);
+  --color-tag: var(--color-sand);
+  --color-mist: var(--color-beige);
+  --color-line: var(--color-sand);
+
+  --font-sans: "Nunito Variable", sans-serif;
+  --font-display: "Nunito Variable", sans-serif;
+
+  --animate-nod: nod 6s ease-in-out infinite;
+  @keyframes nod {
+    50% {
+      transform: rotate(var(--tilt, 3deg));
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-white text-lg font-semibold text-brown antialiased;
+  }
+  h1 {
+    @apply text-4xl leading-none font-black tracking-tight text-balance sm:text-5xl;
+  }
+  h2 {
+    @apply text-4xl leading-tight font-black tracking-tight text-balance sm:text-5xl;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-4 outline-current;
+  }
+}
+
+@layer components {
+  .button,
+  .button-light {
+    @apply inline-block cursor-pointer rounded-full bg-brown px-7 py-3.5 font-extrabold text-white transition-transform hover:scale-105 motion-reduce:transition-none;
+  }
+  /* Велика світла кнопка на кольоровому тлі */
+  .button-light {
+    @apply bg-beige px-9 py-4 text-xl text-brown;
+  }
+  /* Кнопка-вкладка або фільтр. Вибрана темна: це видно з aria-current чи aria-pressed */
+  .pill {
+    @apply inline-block cursor-pointer rounded-full border-2 border-brown bg-white px-6 py-3 font-extrabold;
+  }
+  .pill[aria-current="page"],
+  .pill[aria-pressed="true"] {
+    @apply bg-brown text-white;
+  }
+  .text-link {
+    @apply font-extrabold underline decoration-2 underline-offset-4 hover:decoration-4;
+  }
+  .container-page {
+    @apply mx-auto w-full max-w-[1220px] px-5 sm:px-8;
+  }
+  .field {
+    @apply w-full rounded-3xl border-2 border-brown bg-white px-5 py-3;
+  }
+}

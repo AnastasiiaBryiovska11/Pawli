@@ -1,0 +1,29 @@
+import { type FormEvent, useState } from "react";
+
+/** Надсилання будь-якої форми: збирає поля, показує очікування і текст помилки. */
+export function useForm(send: (data: Record<string, FormDataEntryValue>) => Promise<void>) {
+  const [message, setMessage] = useState("");
+  const [sending, setSending] = useState(false);
+
+  /** Виконує дію, а якщо вона не вдалася, показує пояснення. */
+  async function run(action: () => Promise<void>) {
+    setMessage("");
+    setSending(true);
+    try {
+      await action();
+    } catch (error) {
+      setMessage((error as Error).message);
+    } finally {
+      setSending(false);
+    }
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); // щоб браузер не перезавантажив сторінку
+    // FormData збирає всі поля форми за їхніми name
+    const data = Object.fromEntries(new FormData(event.currentTarget));
+    run(() => send(data));
+  }
+
+  return { message, sending, run, handleSubmit };
+}
