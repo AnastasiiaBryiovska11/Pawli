@@ -82,7 +82,7 @@ export interface Animal {
   match?: Match;
 }
 
-/** Те, що власник заповнює у формі «Додати тварину». Решту полів ставить backend або база. */
+/** Те, що власник заповнює у формі тварини, коли додає або редагує її. Решту полів ставить backend або база. */
 export type NewAnimal = Omit<Animal, "id" | "status" | "species" | "owner" | "photos" | "match"> & { species_code: string };
 
 /** Відповіді людини на питання підбору. */
@@ -127,6 +127,30 @@ export interface Application {
   cancel_reason: { name: string } | null;
   user: { id: string; name: string };
   animal: Animal;
+}
+
+/** Один запит на сторінці власника: ще й контакти людини, її відповіді та історія статусів. */
+export interface ApplicationDetails extends Application {
+  motivation: string;
+  preferred_time: string;
+  user: { id: string; name: string; phone: string | null; city: string | null; email: string };
+  // null, якщо людина не проходила підбір
+  answers: MatchAnswers | null;
+  history: { id: number; changed_at: string; status: { name: string } }[];
+}
+
+/** Те, що людина пише в запиті. */
+export interface NewApplication {
+  animal_id: number;
+  motivation: string;
+  preferred_time: string;
+}
+
+/** Рішення власника тварини. */
+export interface Decision {
+  status_id: number;
+  meeting_at: string | null;
+  owner_comment: string | null;
 }
 
 export interface AnimalFilters {

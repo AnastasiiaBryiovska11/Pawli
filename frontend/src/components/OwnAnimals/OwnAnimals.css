@@ -1,0 +1,27 @@
+/* Тварини цього акаунта в кабінеті */
+@reference "../../index.css";
+
+.own-animals-top {
+  @apply flex flex-wrap items-center justify-between gap-4;
+}
+.own-animals-empty {
+  @apply mt-8;
+}
+.own-animals-list {
+  @apply mt-9;
+}
+.own-animal {
+  @apply text-center;
+}
+.own-animal-photo {
+  @apply mx-auto max-w-60;
+}
+.own-animal-name {
+  @apply mt-3;
+}
+.own-animal-info {
+  @apply mb-2;
+}
+.own-animal-edit {
+  @apply mt-2;
+}

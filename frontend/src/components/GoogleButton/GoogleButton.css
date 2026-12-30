@@ -1,0 +1,12 @@
+/* Кнопка входу через Google */
+@reference "../../index.css";
+
+.google-button {
+  @apply inline-flex items-center gap-3 pl-4 text-xl;
+}
+.google-button-logo {
+  @apply grid size-8 place-items-center rounded-full bg-white;
+}
+.google-button-logo svg {
+  @apply size-5;
+}

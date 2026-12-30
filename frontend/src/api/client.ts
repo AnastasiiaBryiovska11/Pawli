@@ -74,5 +74,8 @@ export const apiPost = <T>(path: string, data: unknown) => sendJson<T>("POST", p
 /** Надсилає форму разом із файлом. Content-Type браузер ставить сам. */
 export const apiPostForm = <T>(path: string, form: FormData) => request<T>(path, { method: "POST", body: form });
 
+/** Те саме для даних, які вже є. */
+export const apiPutForm = <T>(path: string, form: FormData) => request<T>(path, { method: "PUT", body: form });
+
 /** Замінює дані, які вже є: apiPut<Who>("/account", { name, phone, city }) */
 export const apiPut = <T>(path: string, data: unknown) => sendJson<T>("PUT", path, data);

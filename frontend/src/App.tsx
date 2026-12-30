@@ -1,24 +1,26 @@
 import { Route, Routes } from "react-router-dom";
-import { Layout } from "./components/Layout";
-import { RequireAccount } from "./components/RequireAccount";
-import { AccountAnimalsPage } from "./pages/AccountAnimalsPage";
-import { AccountPage } from "./pages/AccountPage";
-import { AddAnimalPage } from "./pages/AddAnimalPage";
-import { AnimalFormPage } from "./pages/AnimalFormPage";
-import { AnimalPage } from "./pages/AnimalPage";
-import { CatalogPage } from "./pages/CatalogPage";
-import { EditAccountPage } from "./pages/EditAccountPage";
-import { GoogleCallbackPage } from "./pages/GoogleCallbackPage";
-import { HomePage } from "./pages/HomePage";
-import { LoginPage } from "./pages/LoginPage";
-import { MatchPage } from "./pages/MatchPage";
-import { MatchQuestionsPage } from "./pages/MatchQuestionsPage";
-import { NotFoundPage } from "./pages/NotFoundPage";
-import { RegisterPage } from "./pages/RegisterPage";
-import { ReportPage } from "./pages/ReportPage";
-import { RequestPage } from "./pages/RequestPage";
-import { ShelterPage } from "./pages/ShelterPage";
-import { SheltersPage } from "./pages/SheltersPage";
+import { Layout } from "./components/Layout/Layout";
+import { RequireAccount } from "./components/RequireAccount/RequireAccount";
+import { AccountAnimalsPage } from "./pages/Account/AccountAnimalsPage";
+import { AccountPage } from "./pages/Account/AccountPage";
+import { AddAnimalPage } from "./pages/Account/AddAnimalPage";
+import { AnimalPage } from "./pages/Animal/AnimalPage";
+import { ApplyPage } from "./pages/Apply/ApplyPage";
+import { CatalogPage } from "./pages/Catalog/CatalogPage";
+import { EditAccountPage } from "./pages/Account/EditAccountPage";
+import { EditAnimalPage } from "./pages/Account/EditAnimalPage";
+import { GoogleCallbackPage } from "./pages/Auth/GoogleCallbackPage";
+import { HomePage } from "./pages/Home/HomePage";
+import { LoginPage } from "./pages/Auth/LoginPage";
+import { MatchPage } from "./pages/Match/MatchPage";
+import { MatchQuestionsPage } from "./pages/Match/MatchQuestionsPage";
+import { NotFoundPage } from "./pages/NotFound/NotFoundPage";
+import { RegisterPage } from "./pages/Auth/RegisterPage";
+import { ReportPage } from "./pages/Account/ReportPage";
+import { RequestPage } from "./pages/Account/RequestPage";
+import { RequestSentPage } from "./pages/Apply/RequestSentPage";
+import { ShelterPage } from "./pages/Shelters/ShelterPage";
+import { SheltersPage } from "./pages/Shelters/SheltersPage";
 
 export function App() {
   return (
@@ -27,6 +29,11 @@ export function App() {
         <Route index element={<HomePage />} />
         <Route path="animals" element={<CatalogPage />} />
         <Route path="animals/:id" element={<AnimalPage />} />
+        {/* Запит на усиновлення теж лише після входу */}
+        <Route path="animals/:id/apply" element={<RequireAccount />}>
+          <Route index element={<ApplyPage />} />
+        </Route>
+        <Route path="request-sent" element={<RequestSentPage />} />
         <Route path="match" element={<MatchPage />} />
         <Route path="match/questions" element={<MatchQuestionsPage />} />
         <Route path="shelters" element={<SheltersPage />} />
@@ -40,7 +47,7 @@ export function App() {
           <Route path="edit" element={<EditAccountPage />} />
           <Route path="animals" element={<AccountAnimalsPage />} />
           <Route path="animals/new" element={<AddAnimalPage />} />
-          <Route path="animals/:id" element={<AnimalFormPage />} />
+          <Route path="animals/:id" element={<EditAnimalPage />} />
           <Route path="requests/:id" element={<RequestPage />} />
           <Route path="report" element={<ReportPage />} />
         </Route>

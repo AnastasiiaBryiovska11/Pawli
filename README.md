@@ -60,8 +60,13 @@ npm run dev
 | `PUT /api/account` | зміна своїх даних: ім'я, телефон, місто, для притулку ще адреса й опис |
 | `GET /api/account/applications` | запити, які людина надіслала |
 | `GET /api/account/requests` | запити на тварин цього акаунта |
+| `GET /api/account/requests/:id` | один запит: контакти людини, її відповіді, історія статусів |
+| `PUT /api/account/requests/:id` | рішення власника: статус, час знайомства, коментар |
+| `POST /api/applications` | подання запиту на усиновлення |
 | `GET /api/account/animals` | тварини цього акаунта з усіма статусами |
 | `POST /api/account/animals` | додавання тварини: поля форми і, за бажанням, файл `photo` |
+| `GET /api/account/animals/:id` | одна своя тварина, також прихована |
+| `PUT /api/account/animals/:id` | зміна даних своєї тварини; файл `photo` замінює старе фото |
 | `GET /api/account/answers` | відповіді для підбору або `null` |
 | `PUT /api/account/answers` | збереження відповідей на питання підбору |
 | `GET /api/match` | тварини від найбільшого збігу до найменшого, для людини, яка пройшла підбір |

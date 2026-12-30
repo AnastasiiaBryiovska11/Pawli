@@ -125,3 +125,13 @@ export interface Application {
   user: { id: string; name: string };
   animal: Animal;
 }
+
+/** Один запит на сторінці власника: ще й контакти людини, її відповіді та історія статусів. */
+export interface ApplicationDetails extends Application {
+  motivation: string;
+  preferred_time: string;
+  user: { id: string; name: string; phone: string | null; city: string | null; email: string };
+  // null, якщо людина не проходила підбір
+  answers: MatchAnswers | null;
+  history: { id: number; changed_at: string; status: { name: string } }[];
+}

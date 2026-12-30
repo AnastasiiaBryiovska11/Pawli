@@ -1,0 +1,21 @@
+/* Форма тварини: додавання і редагування */
+@reference "../../index.css";
+
+.animal-form-fields {
+  @apply grid gap-x-12 gap-y-5 sm:grid-cols-2;
+}
+.animal-form-main {
+  @apply grid content-start gap-y-5;
+}
+.animal-form-error {
+  @apply mt-2 block;
+}
+.animal-form-choices {
+  @apply mt-6 grid gap-3.5;
+}
+.animal-form-subtitle {
+  @apply mt-9 text-[32px];
+}
+.animal-form-actions {
+  @apply mt-9;
+}

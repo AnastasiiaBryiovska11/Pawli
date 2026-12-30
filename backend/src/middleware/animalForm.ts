@@ -38,7 +38,7 @@ function birthDate(body: Body): string {
   return value;
 }
 
-/** Перевіряє форму «Додати тварину» і готує рядок для таблиці animals. */
+/** Перевіряє форму тварини (додавання і редагування) і готує рядок для таблиці animals. */
 export function animalData(body: Body): NewAnimal {
   checkLength(body);
   return {

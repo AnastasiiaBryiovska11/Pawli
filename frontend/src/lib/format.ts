@@ -1,4 +1,4 @@
-import type { ActivityLevel, MatchAnswers, Sex, Size } from "../types";
+import type { ActivityLevel, Animal, MatchAnswers, Sex, Size } from "../types";
 
 const rules = new Intl.PluralRules("uk");
 
@@ -41,6 +41,12 @@ export function formatSpecies(name: string, sex: Sex): string {
   return name === "Кіт" && sex === "female" ? "кішка" : name.toLowerCase();
 }
 
+/** Хто віддає тварину: "Притулок «Теплий дім», Львів" або "Віддає: Олена, Київ" */
+export function formatOwner({ role, name, city }: Animal["owner"]): string {
+  const owner = role === "shelter" ? `Притулок «${name}»` : `Віддає: ${name}`;
+  return city ? `${owner}, ${city}` : owner;
+}
+
 /** День і місяць: "27 грудня" */
 export const formatDay = (date: string) =>
   new Date(date).toLocaleDateString("uk", { day: "numeric", month: "long" });
@@ -50,6 +56,13 @@ export function formatMeeting(date: string): string {
   const weekday = new Date(date).toLocaleDateString("uk", { weekday: "long" });
   const time = new Date(date).toLocaleTimeString("uk", { hour: "2-digit", minute: "2-digit" });
   return `${weekday[0].toUpperCase()}${weekday.slice(1)}, ${formatDay(date)}, ${time}`;
+}
+
+/** Час із бази для поля з календарем: "2027-01-09T12:00" за годинником на цьому комп'ютері */
+export function toDateTimeInput(date: string): string {
+  const local = new Date(date);
+  local.setMinutes(local.getMinutes() - local.getTimezoneOffset());
+  return local.toISOString().slice(0, 16);
 }
 
 // Відповіді на питання підбору

@@ -1,0 +1,25 @@
+/* Відсоток збігу в кутку фото */
+@reference "../../index.css";
+
+.match-badge {
+  @apply absolute right-0 bottom-0 grid h-25 w-23 place-content-center;
+  @apply bg-brown pt-5 text-center text-white;
+}
+.match-badge-percent {
+  @apply text-[22px] leading-none font-black;
+}
+.match-badge-text {
+  @apply text-sm leading-tight font-extrabold;
+}
+
+/* Великий, для сторінки тварини */
+.match-badge-large {
+  @apply -right-2 -bottom-2 h-36 w-35 pt-8;
+  @apply sm:-right-9 sm:h-49 sm:w-48 sm:pt-11;
+}
+.match-badge-large .match-badge-percent {
+  @apply text-4xl leading-none sm:text-[52px];
+}
+.match-badge-large .match-badge-text {
+  @apply sm:text-[17px];
+}

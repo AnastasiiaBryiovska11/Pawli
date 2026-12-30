@@ -1,0 +1,155 @@
+/* Головна сторінка */
+@reference "../../index.css";
+
+/* Перший екран */
+.hero {
+  @apply grid items-center gap-12 pt-6 pb-10 lg:grid-cols-2;
+}
+.hero-title {
+  @apply sm:text-7xl xl:text-[80px];
+}
+.hero-text {
+  @apply mt-7 max-w-md text-xl sm:text-2xl;
+}
+.hero-buttons {
+  @apply mt-8 flex flex-wrap gap-4 sm:gap-6;
+}
+
+/* Чотири тварини праворуч. Розміри у відсотках, тому малюнок зменшується разом з екраном */
+.hero-animals {
+  @apply relative mx-auto aspect-square w-full max-w-[580px];
+}
+.hero-animal {
+  animation: nod 6s ease-in-out infinite;
+  @apply absolute flex origin-bottom items-end justify-center motion-reduce:animate-none;
+}
+.hero-animal img {
+  @apply w-[74%];
+}
+/* Тварини по черзі хитають головами. --tilt - кут нахилу */
+@keyframes nod {
+  50% {
+    transform: rotate(var(--tilt, 3deg));
+  }
+}
+.hero-dog {
+  @apply top-[23%] left-[12%] aspect-[1.08] w-[65%] bg-beige;
+  --tilt: -2deg;
+}
+.hero-cat {
+  @apply top-0 left-0 aspect-[.88] w-[31%] bg-[#ffe0bf];
+  animation-delay: -2s;
+}
+.hero-rabbit {
+  @apply top-0 right-0 aspect-[.82] w-[34%] bg-[#cfab82];
+  --tilt: -3deg;
+  animation-delay: -3s;
+}
+.hero-rabbit img {
+  @apply w-[80%];
+}
+.hero-bird {
+  @apply right-0 bottom-0 aspect-[.94] w-[30%] bg-[#ffcf9c];
+  animation-delay: -4s;
+}
+.hero-bird img {
+  @apply w-[78%];
+}
+
+/* «Вони вже чекають на тебе» */
+.waiting {
+  @apply pt-6 pb-16;
+}
+.waiting-top {
+  @apply mb-9 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3;
+}
+
+/* «Не вгадуй. Порівняй» */
+.match-banner {
+  @apply grid items-center gap-12 py-10 md:grid-cols-[minmax(0,340px)_1fr] md:gap-20;
+}
+.match-banner-head {
+  @apply mx-auto flex aspect-[.9] w-full max-w-[340px] flex-col items-center justify-center;
+  @apply bg-sand pt-14 text-brown;
+}
+.match-banner-percent {
+  @apply text-8xl leading-none font-black;
+}
+.match-banner-label {
+  @apply mt-2 text-xl font-extrabold;
+}
+.match-banner-title {
+  @apply sm:text-6xl;
+}
+.match-banner-text {
+  @apply mt-5 max-w-lg;
+}
+.home-button {
+  @apply mt-8;
+}
+
+/* «Шлях додому» */
+.steps {
+  @apply pt-6 pb-14;
+}
+.steps-list {
+  @apply mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4;
+}
+.step {
+  @apply relative;
+}
+.step-top {
+  @apply flex h-39 items-end;
+}
+.step-head {
+  @apply flex items-center justify-center text-5xl font-black;
+}
+.step-cat {
+  @apply h-31 w-31 bg-[#ffe0bf] pt-7;
+}
+.step-dog {
+  @apply h-31 w-33 bg-beige pt-6;
+}
+.step-rabbit {
+  @apply h-39 w-33 bg-[#cfab82] pt-10;
+}
+.step-bird {
+  @apply h-33 w-32 bg-[#ffcf9c] pt-7;
+}
+.step-title {
+  @apply mt-5 text-2xl leading-tight font-black;
+}
+.step-text {
+  @apply mt-1.5 max-w-64;
+}
+
+/* Пунктир видно лише тоді, коли всі кроки в один ряд */
+.step-path {
+  @apply absolute top-14 -right-8 left-34 hidden h-10 w-[calc(100%-6.5rem)] lg:block;
+  @apply overflow-visible fill-none stroke-sand stroke-[7];
+}
+
+/* «Хто про них дбає» */
+.home-shelters {
+  @apply pt-6 pb-24;
+}
+.home-shelters-list {
+  @apply mt-9 grid gap-8 md:grid-cols-2 lg:grid-cols-3;
+}
+.home-shelter-city {
+  @apply mt-1 font-extrabold;
+}
+.home-shelter-text {
+  @apply mt-1;
+}
+.home-shelter-link {
+  @apply mt-4 inline-block;
+}
+
+/* Останній заклик: тварини визирають з-за пагорба */
+.final-call {
+  @apply text-center;
+}
+.final-call-text {
+  @apply px-5 pt-3 pb-10;
+}
