@@ -1,7 +1,7 @@
 # Pawli
 
 Платформа усиновлення тварин із притулків.
-React, TypeScript, Vite, Tailwind CSS, Node.js, Express, PostgreSQL (Supabase).
+React, TypeScript, Create React App, Tailwind CSS, Node.js, Express, PostgreSQL (Supabase).
 
 ## Запуск
 
@@ -20,7 +20,7 @@ npm run dev
 ```
 cd frontend
 npm install
-npm run dev
+npm start
 ```
 
 Сайт: http://localhost:5173, перевірка API: http://localhost:3000/api/health
@@ -31,17 +31,23 @@ npm run dev
 ## Підключення Supabase
 
 1. Створи проєкт на supabase.com.
-2. У SQL Editor створи 12 таблиць за ER-діаграмою v18.
+2. У SQL Editor створи 12 таблиць за ER-діаграмою v18, потім виконай SQL, який замінює числові коди словами.
 3. У папці `backend` скопіюй `.env.example` у `.env`, встав адресу проєкту і секретний ключ.
 4. Перезапусти backend. У терміналі має з'явитися «Дані: Supabase».
 5. Додай тестові притулки й тварин: `npm run seed пароль` у папці `backend`.
    Пароль придумай сама, щонайменше 8 символів. Команду запускають один раз.
 
+Фото тварин лежать у Supabase Storage, у папці (bucket) `animals`. Backend створить її сам, коли збереже перше фото.
+
 Файл `.env` не можна публікувати: у ньому ключ із повним доступом до бази.
 
 ## Збірка
 
-`npm run build` у кожній папці; `npm start` у `backend` запускає зібраний сервер.
+`npm run build` у кожній папці. Готовий сайт з'являється в `frontend/build`, готовий сервер - у `backend/dist`.
+`npm start` у `backend` запускає зібраний сервер, а у `frontend` - сайт для розробки.
+
+Порт сайту 5173 записаний у команді `start` у `frontend/package.json`, бо порт 3000 займає backend.
+На Netlify адресу backend задає змінна `REACT_APP_API_URL`.
 
 ## API
 
@@ -58,10 +64,18 @@ npm run dev
 | `PUT /api/account` | зміна своїх даних: ім'я, телефон, місто, для притулку ще адреса й опис |
 | `GET /api/account/applications` | запити, які людина надіслала |
 | `GET /api/account/requests` | запити на тварин цього акаунта |
+| `GET /api/account/requests/:id` | один запит: контакти людини, її відповіді, історія статусів |
+| `PUT /api/account/requests/:id` | рішення власника: статус, час знайомства, коментар |
+| `POST /api/applications` | подання запиту на усиновлення |
 | `GET /api/account/animals` | тварини цього акаунта з усіма статусами |
+| `POST /api/account/animals` | додавання тварини: поля форми і, за бажанням, файл `photo` |
+| `GET /api/account/animals/:id` | одна своя тварина, також прихована |
+| `PUT /api/account/animals/:id` | зміна даних своєї тварини; файл `photo` замінює старе фото |
 | `GET /api/account/answers` | відповіді для підбору або `null` |
-| `GET /api/animals` | доступні тварини; фільтри `species`, `shelter`, `sex`, `children`, `search` |
+| `PUT /api/account/answers` | збереження відповідей на питання підбору |
+| `GET /api/match` | тварини від найбільшого збігу до найменшого, для людини, яка пройшла підбір |
+| `GET /api/animals` | доступні тварини; фільтри `species`, `shelter`, `sex`, `children`, `search`. Людині, яка пройшла підбір, ще й `match` із відсотком |
 | `GET /api/animals/:id` | профіль тварини |
-| `GET /api/shelters` | перевірені притулки |
+| `GET /api/shelters` | притулки |
 | `GET /api/shelters/:id` | один притулок |
 | `GET /api/species` | типи тварин |

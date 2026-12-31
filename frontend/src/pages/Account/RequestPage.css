@@ -1,0 +1,37 @@
+/* Один запит у кабінеті власника */
+
+.request-top {
+  @apply mt-4 flex flex-wrap items-center gap-x-6 gap-y-3;
+}
+/* Пісочну мітку «Новий» на пісочному тлі не видно, тому тут вона біла */
+.request-top .status-badge-sand {
+  @apply bg-white;
+}
+
+/* Про людину ліворуч, рішення праворуч */
+.request-columns {
+  @apply grid grid-cols-1 items-start gap-13 lg:grid-cols-[1fr_560px];
+}
+.request-person {
+  @apply grid min-w-0 grid-cols-1 gap-10;
+}
+.request-answers {
+  @apply mt-3 grid gap-2;
+}
+.request-answers div {
+  @apply flex flex-wrap gap-x-2;
+}
+.request-answers dd {
+  @apply font-extrabold;
+}
+.request-history {
+  @apply mt-3 grid gap-1;
+}
+
+/* Картка «Рішення» */
+.decision-fields {
+  @apply mt-4 grid grid-cols-1 gap-5;
+}
+.decision-comment {
+  @apply whitespace-pre-line [overflow-wrap:anywhere];
+}

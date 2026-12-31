@@ -1,0 +1,43 @@
+/* Сторінка однієї тварини */
+
+/* Верх: фото, ім'я, опис і кнопка */
+.animal-top {
+  @apply mt-5 grid items-center gap-10 lg:grid-cols-[500px_1fr] lg:gap-22;
+}
+
+/* На широкому екрані фото заходить на нижню хвилю, як у макеті. relative тримає його поверх хвилі */
+.animal-top-photo {
+  @apply relative mx-auto w-full max-w-[500px] lg:-mb-25;
+}
+.animal-top-text {
+  @apply min-w-0;
+}
+.animal-name {
+  @apply break-words;
+}
+.animal-name-short {
+  @apply sm:text-7xl xl:text-[102px];
+}
+.animal-warning {
+  @apply mt-4 text-xl font-black;
+}
+.animal-description {
+  @apply mt-5 max-w-lg;
+}
+.apply-button {
+  @apply mt-7 text-center sm:py-5 sm:text-[22px]/[1.4];
+}
+.apply-closed {
+  @apply mt-7 text-xl font-black;
+}
+.apply-link {
+  @apply mt-2 inline-block;
+}
+
+/* Низ: таблиця «Про тварину» і картка «Хто віддає» */
+.animal-details {
+  @apply grid items-start gap-12 pt-12 pb-10 lg:grid-cols-[520px_1fr] lg:gap-23;
+}
+.animal-owner {
+  @apply lg:mt-19;
+}

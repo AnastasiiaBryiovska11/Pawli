@@ -1,0 +1,17 @@
+/* Коло «Додати фото» */
+
+.photo-field {
+  @apply relative grid size-[210px] cursor-pointer place-items-center overflow-hidden rounded-full bg-beige;
+}
+.photo-field-preview {
+  @apply size-full object-cover;
+}
+.photo-field-empty {
+  @apply grid justify-items-center gap-4 font-extrabold;
+}
+.photo-field-empty svg {
+  @apply size-11 fill-none stroke-current stroke-[5];
+}
+.photo-field-error {
+  @apply mt-2 block;
+}

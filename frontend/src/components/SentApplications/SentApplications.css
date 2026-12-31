@@ -1,0 +1,32 @@
+/* «Мої запити» */
+
+.applications {
+  @apply mt-3;
+}
+.applications-empty {
+  @apply mt-3 pt-6;
+}
+.applications-button {
+  @apply mt-5;
+}
+.application {
+  @apply flex gap-6 py-6;
+}
+.application-photo {
+  @apply size-20 shrink-0 rounded-full sm:size-28;
+}
+.application-text {
+  @apply min-w-0;
+}
+.application-top {
+  @apply flex flex-wrap items-center gap-x-5 gap-y-1;
+}
+.application-name a {
+  @apply hover:underline;
+}
+.application-line {
+  @apply mt-1;
+}
+.application-report {
+  @apply mt-1 inline-block;
+}

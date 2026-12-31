@@ -1,0 +1,16 @@
+/* Пісочна смуга з хвилями вгорі кабінету */
+
+.account-header {
+  @apply flex flex-wrap items-center justify-between gap-8 py-4;
+}
+.account-header-text {
+  @apply min-w-0;
+}
+.account-header-title {
+  @apply break-words sm:text-6xl;
+}
+
+/* На широкому екрані фото трохи заходить на хвилі, як у макеті */
+.account-header-photo {
+  @apply lg:-my-10 lg:mr-20;
+}

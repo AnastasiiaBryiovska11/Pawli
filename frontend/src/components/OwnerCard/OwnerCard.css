@@ -1,0 +1,20 @@
+/* Картка «Хто віддає» */
+
+.owner-card-label {
+  @apply font-extrabold;
+}
+.owner-card-name {
+  @apply mt-1 break-words;
+}
+.owner-card-address {
+  @apply mt-2;
+}
+.owner-card-phone {
+  @apply mt-1;
+}
+.owner-card-phone a {
+  @apply hover:underline;
+}
+.owner-card-link {
+  @apply mt-2 inline-block;
+}

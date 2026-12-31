@@ -18,10 +18,6 @@ if (!password || password.length < 8) stop("Додай пароль, щонай�
 const created: string[] = [];
 
 try {
-  // У новій базі id інші, тому шукаємо тип за назвою
-  const { data: species, error: speciesError } = await supabase.from("species").select("id, name");
-  if (speciesError) throw speciesError;
-
   for (const { email, name, city, phone, address, description } of shelters) {
     const { data, error } = await supabase.auth.admin.createUser({ email, password, email_confirm: true });
     if (error) throw error.code === "email_exists" ? new Error(`${email} уже є в базі`) : error;
@@ -36,7 +32,7 @@ try {
 
   const rows = animals.map(({ id, species: type, owner, photos, ...animal }) => ({
     ...animal,
-    species_id: species.find((s) => s.name === type.name)?.id,
+    species_code: type.code,
     owner_id: created[shelters.findIndex((s) => s.id === owner.id)],
   }));
   const { error } = await supabase.from("animals").insert(rows);

@@ -1,0 +1,14 @@
+/* Підбір: запрошення увійти і результат */
+
+.match-intro {
+  @apply mt-5;
+}
+.match-button {
+  @apply mt-6;
+}
+.match-note {
+  @apply mt-3;
+}
+.match-other-species {
+  @apply mb-9;
+}

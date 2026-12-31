@@ -4,11 +4,13 @@ export type Role = "user" | "shelter" | "admin";
 export type ShelterStatus = "pending" | "approved" | "rejected";
 export type AnimalStatus = "available" | "reserved" | "adopted" | "hidden";
 
-/** Стать: 0 дівчинка, 1 хлопчик */
-export type Sex = 0 | 1;
+// Варіанти, які зберігаються в базі словами. Українські підписи до них - у lib/format.ts у frontend.
+export type Sex = "female" | "male";
+export type Size = "small" | "medium" | "large";
+export type ActivityLevel = "low" | "medium" | "high";
 
 export interface Species {
-  id: number;
+  code: string; // dog, cat, rabbit, parrot
   name: string;
 }
 
@@ -37,7 +39,7 @@ export interface Account {
   // Адреса й опис є лише у притулку
   address: string | null;
   description: string | null;
-  // Стан перевірки, є лише у притулку
+  // Є лише у притулку. На сайті видно притулки зі статусом approved
   shelter_status: ShelterStatus | null;
 }
 
@@ -60,12 +62,12 @@ export interface Animal {
   sex: Sex;
   birth_date: string;
   color: string | null;
-  size: number; // 1 маленький, 2 середній, 3 великий
+  size: Size;
   vaccinated: boolean;
   sterilized: boolean;
   description: string;
   // Критерії для підбору. null означає, що власник цього не вказав.
-  activity_level: number | null; // 1 низький, 2 помірний, 3 високий
+  activity_level: ActivityLevel | null;
   indoor: boolean | null;
   trained: boolean | null;
   good_with_children: boolean | null;
@@ -76,15 +78,38 @@ export interface Animal {
   // Власником може бути і притулок, і звичайна людина
   owner: { id: string; name: string; city: string | null; role: Role };
   photos: { url: string }[];
+  // Є лише тоді, коли тварин дивиться людина, яка пройшла підбір
+  match?: Match;
 }
 
-/** Відповіді людини на питання підбору. Що означає кожне число, написано в lib/format.ts у frontend. */
+/** Відповіді людини на питання підбору. */
 export interface MatchAnswers {
-  housing: number;
-  home_time: number;
-  experience_level: number;
+  housing: "flat" | "house" | "other";
+  home_time: "all_day" | "most_of_day" | "evenings" | "rarely";
+  care_time: "under_1h" | "1_2h" | "3_4h" | "over_4h";
+  activity_level: ActivityLevel;
+  experience_level: "first_pet" | "had_before" | "has_now";
   has_children: boolean;
+  // Окремого питання немає: true, якщо experience_level дорівнює has_now
   has_pets: boolean;
+  preferred_species: "dog" | "cat" | "other" | "any";
+  preferred_age: "baby" | "young" | "adult" | "senior" | "any";
+  special_needs: boolean;
+}
+
+/** Збіг людини з твариною. У базі не зберігається, backend рахує його щоразу. */
+export interface Match {
+  percent: number;
+  not_for_children: boolean;
+}
+
+/** Відповідь сторінці підбору. */
+export interface MatchResult {
+  // false, якщо людина ще не відповіла на питання
+  answered: boolean;
+  // true, якщо тварин потрібного типу немає і тут усі інші
+  other_species: boolean;
+  animals: Animal[];
 }
 
 /** Запит на усиновлення разом із твариною і тим, хто його надіслав. */
@@ -99,4 +124,14 @@ export interface Application {
   cancel_reason: { name: string } | null;
   user: { id: string; name: string };
   animal: Animal;
+}
+
+/** Один запит на сторінці власника: ще й контакти людини, її відповіді та історія статусів. */
+export interface ApplicationDetails extends Application {
+  motivation: string;
+  preferred_time: string;
+  user: { id: string; name: string; phone: string | null; city: string | null; email: string };
+  // null, якщо людина не проходила підбір
+  answers: MatchAnswers | null;
+  history: { id: number; changed_at: string; status: { name: string } }[];
 }

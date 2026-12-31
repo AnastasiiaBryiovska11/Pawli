@@ -1,0 +1,14 @@
+/* Каталог: блок фільтрів */
+
+.catalog-filters {
+  @apply my-8 grid items-end gap-4 rounded-2xl bg-mist p-4 sm:grid-cols-2 lg:grid-cols-4;
+}
+.catalog-filter-label {
+  @apply mb-1 block text-sm;
+}
+.catalog-checkbox {
+  @apply flex items-center gap-3 py-2.5;
+}
+.catalog-checkbox input {
+  @apply size-5 accent-leash;
+}

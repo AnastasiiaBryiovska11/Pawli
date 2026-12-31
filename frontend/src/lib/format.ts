@@ -1,4 +1,4 @@
-import type { MatchAnswers, Sex } from "../types";
+import type { ActivityLevel, Animal, MatchAnswers, Sex, Size } from "../types";
 
 const rules = new Intl.PluralRules("uk");
 
@@ -17,16 +17,34 @@ export function formatAge(birthDate: string, now = new Date()): string {
   return plural(Math.floor(months / 12), "рік", "роки", "років");
 }
 
-export const formatSex = (sex: Sex) => (sex === 1 ? "Хлопчик" : "Дівчинка");
+// Ліворуч слово, яке лежить у базі, праворуч підпис на сайті.
+// Record не дасть забути варіант: без підпису код не збереться.
+const sexes: Record<Sex, string> = { male: "Хлопчик", female: "Дівчинка" };
+const sizes: Record<Size, string> = { small: "Маленький", medium: "Середній", large: "Великий" };
+const activityLevels: Record<ActivityLevel, string> = { low: "Низька", medium: "Середня", high: "Висока" };
 
-/** Розмір у базі - число від 1 до 3 */
-export const formatSize = (size: number) => ["Маленький", "Середній", "Великий"][size - 1];
+export const formatSex = (sex: Sex) => sexes[sex];
+export const formatSize = (size: Size) => sizes[size];
+
+/** Перетворює підписи на варіанти для форми: { value: "small", label: "Маленький" } */
+const toOptions = (labels: Record<string, string>) =>
+  Object.entries(labels).map(([value, label]) => ({ value, label }));
+
+export const sexOptions = toOptions(sexes);
+export const sizeOptions = toOptions(sizes);
+export const activityOptions = toOptions(activityLevels);
 
 export const formatCount = (n: number) => plural(n, "тварина", "тварини", "тварин");
 
 /** Тип тварини для картки: "собака", "кролик", а для котів ще й "кішка" */
 export function formatSpecies(name: string, sex: Sex): string {
-  return name === "Кіт" && sex === 0 ? "кішка" : name.toLowerCase();
+  return name === "Кіт" && sex === "female" ? "кішка" : name.toLowerCase();
+}
+
+/** Хто віддає тварину: "Притулок «Теплий дім», Львів" або "Віддає: Олена, Київ" */
+export function formatOwner({ role, name, city }: Animal["owner"]): string {
+  const owner = role === "shelter" ? `Притулок «${name}»` : `Віддає: ${name}`;
+  return city ? `${owner}, ${city}` : owner;
 }
 
 /** День і місяць: "27 грудня" */
@@ -40,16 +58,40 @@ export function formatMeeting(date: string): string {
   return `${weekday[0].toUpperCase()}${weekday.slice(1)}, ${formatDay(date)}, ${time}`;
 }
 
-// Відповіді на питання підбору. У базі лежить номер варіанта, рахуючи від 1.
-const housing = ["Квартира", "Приватний будинок", "Інше"];
-const homeTime = ["Майже весь день", "Більшу частину дня", "Переважно ввечері", "Майже весь день поза домом"];
-const experience = ["Це буде перша тварина", "Були раніше", "Є зараз"];
+/** Час із бази для поля з календарем: "2027-01-09T12:00" за годинником на цьому комп'ютері */
+export function toDateTimeInput(date: string): string {
+  const local = new Date(date);
+  local.setMinutes(local.getMinutes() - local.getTimezoneOffset());
+  return local.toISOString().slice(0, 16);
+}
+
+// Відповіді на питання підбору
+const housing: Record<MatchAnswers["housing"], string> = {
+  flat: "Квартира",
+  house: "Приватний будинок",
+  other: "Інше",
+};
+const homeTime: Record<MatchAnswers["home_time"], string> = {
+  all_day: "Майже весь день",
+  most_of_day: "Більшу частину дня",
+  evenings: "Переважно ввечері",
+  rarely: "Майже весь день поза домом",
+};
+// Ті самі варіанти для питань підбору
+export const housingOptions = toOptions(housing);
+export const homeTimeOptions = toOptions(homeTime);
+
+const experience: Record<MatchAnswers["experience_level"], string> = {
+  first_pet: "Це буде перша тварина",
+  had_before: "Були раніше",
+  has_now: "Є зараз",
+};
 
 /** Готові рядки «питання, відповідь» для картки в кабінеті */
 export const formatAnswers = (answers: MatchAnswers) => [
-  ["Житло", housing[answers.housing - 1]],
-  ["Час удома", homeTime[answers.home_time - 1]],
-  ["Досвід із тваринами", experience[answers.experience_level - 1]],
+  ["Житло", housing[answers.housing]],
+  ["Час удома", homeTime[answers.home_time]],
+  ["Досвід із тваринами", experience[answers.experience_level]],
   ["Діти", answers.has_children ? "Є" : "Немає"],
   ["Інші тварини", answers.has_pets ? "Є" : "Немає"],
 ];

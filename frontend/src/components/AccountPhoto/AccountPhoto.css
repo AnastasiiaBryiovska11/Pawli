@@ -1,0 +1,16 @@
+/* Фото людини: маленьке в шапці, велике в кабінеті */
+
+.account-photo {
+  @apply size-14 rounded-[50%] object-cover;
+}
+.account-photo-large {
+  @apply h-61 w-67;
+}
+
+/* Замість великого фото, якщо його немає */
+.account-photo-empty {
+  @apply grid h-61 w-67 place-items-center rounded-[50%] bg-sky text-white;
+}
+.account-photo-empty-icon {
+  @apply scale-[2];
+}

@@ -1,0 +1,40 @@
+/* Картка з котячими вушками. Форма зафарбована кольором тексту (bg-current) */
+
+.ear-card {
+  @apply relative isolate h-full;
+}
+.ear-card-shape {
+  @apply absolute inset-0 -z-10 flex flex-col;
+}
+.ear-card-white {
+  @apply text-white;
+}
+.ear-card-sand {
+  @apply text-sand;
+}
+.ear-card-beige {
+  @apply text-beige;
+}
+.ear-card-brown {
+  @apply text-brown;
+}
+.ear-card-top {
+  @apply flex;
+}
+.ear-card-ear {
+  @apply h-28 w-[98px] shrink-0 fill-current;
+}
+
+/* Праве вухо - це віддзеркалене ліве */
+.ear-card-ear-right {
+  @apply -scale-x-100;
+}
+.ear-card-forehead {
+  @apply -mx-px mt-[54px] flex-1 bg-current;
+}
+.ear-card-body {
+  @apply -mt-px flex-1 rounded-b-[52px] bg-current;
+}
+.ear-card-content {
+  @apply px-9 pt-21 pb-14;
+}
