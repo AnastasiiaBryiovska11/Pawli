@@ -1,5 +1,4 @@
 /* Запити на тварин власника */
-@reference "../../index.css";
 
 .request-filters {
   @apply mb-7;

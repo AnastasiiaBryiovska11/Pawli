@@ -1,5 +1,4 @@
 /* Описи силуетів нічого не малюють, тому не займають місця */
-@reference "../../index.css";
 
 .head-shape-defs {
   @apply absolute;

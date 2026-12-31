@@ -1,5 +1,4 @@
 /* Тварини цього акаунта в кабінеті */
-@reference "../../index.css";
 
 .own-animals-top {
   @apply flex flex-wrap items-center justify-between gap-4;

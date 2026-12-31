@@ -1,5 +1,4 @@
 /* «Мої запити» */
-@reference "../../index.css";
 
 .applications {
   @apply mt-3;

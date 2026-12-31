@@ -1,5 +1,4 @@
 /* Коло «Додати фото» */
-@reference "../../index.css";
 
 .photo-field {
   @apply relative grid size-[210px] cursor-pointer place-items-center overflow-hidden rounded-full bg-beige;
@@ -11,7 +10,7 @@
   @apply grid justify-items-center gap-4 font-extrabold;
 }
 .photo-field-empty svg {
-  @apply size-11 fill-none stroke-current stroke-5;
+  @apply size-11 fill-none stroke-current stroke-[5];
 }
 .photo-field-error {
   @apply mt-2 block;

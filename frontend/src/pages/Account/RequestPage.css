@@ -1,5 +1,4 @@
 /* Один запит у кабінеті власника */
-@reference "../../index.css";
 
 .request-top {
   @apply mt-4 flex flex-wrap items-center gap-x-6 gap-y-3;
@@ -34,5 +33,5 @@
   @apply mt-4 grid grid-cols-1 gap-5;
 }
 .decision-comment {
-  @apply whitespace-pre-line wrap-anywhere;
+  @apply whitespace-pre-line [overflow-wrap:anywhere];
 }

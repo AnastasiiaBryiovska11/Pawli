@@ -1,5 +1,4 @@
 /* Картка з котячими вушками. Форма зафарбована кольором тексту (bg-current) */
-@reference "../../index.css";
 
 .ear-card {
   @apply relative isolate h-full;

@@ -1,5 +1,4 @@
 /* Пісочна смуга з хвилями вгорі кабінету */
-@reference "../../index.css";
 
 .account-header {
   @apply flex flex-wrap items-center justify-between gap-8 py-4;

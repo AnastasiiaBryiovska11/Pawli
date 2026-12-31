@@ -5,10 +5,13 @@
 читабельний код без зайвих абстракцій. Працюй за етапами: не роби наступний без її згоди.
 
 ## Стек (затверджено, не змінювати без згоди)
-- Frontend: React + TypeScript, Vite, Tailwind CSS -> Netlify
+- Frontend: React + TypeScript, Create React App (react-scripts 5.0.1), Tailwind CSS 3 -> Netlify
 - Backend: Node.js + Express + TypeScript, REST API -> Render
 - База: PostgreSQL на Supabase; вхід через Supabase Auth, фото в Supabase Storage
-- Лише TypeScript, без JavaScript-файлів
+- Лише TypeScript. Єдиний виняток - `frontend/tailwind.config.js`: Create React App шукає саме `.js`
+- У frontend не оновлювати TypeScript до 5+ і Tailwind до 4+: react-scripts 5.0.1 з ними не працює
+- `overrides` у `frontend/package.json` тримає webpack 5.112.2: версії від 5.114 на Windows дають хибні попередження «written outside of output.path»
+- Порт сайту 5173 задає команда `start` у `frontend/package.json`, адреса backend - в `api/client.ts`. На 5173 налаштовані CORS і вхід через Google
 
 ## Архітектура
 React -> Express -> Supabase. Frontend НЕ звертається до бази напряму.
@@ -68,13 +71,13 @@ React -> Express -> Supabase. Frontend НЕ звертається до бази
 
 ## Стилі
 - У `className` лише короткі назви класів за змістом (`animal-card-name`), без списків утиліт Tailwind
-- Утиліти Tailwind пишемо в CSS-файлах через `@apply`. Першим рядком такого файлу йде `@reference "../../index.css";`
+- Утиліти Tailwind пишемо в CSS-файлах через `@apply`.
 - Спільне для кількох сторінок (`button`, `card-title`, `animal-grid`, `form-label`, `sand-background`) - у `frontend/src/index.css`.
   Перед новим класом перевір, чи там уже немає такого
 - Назва починається з назви компонента чи сторінки, бо класи діють на весь сайт. CSS-файл імпортуємо останнім
 
 ## Дизайн
-- Макет - файл Figma «Pawli: головна сторінка». Кольори і шрифт (Nunito) - у `frontend/src/index.css`
+- Макет - файл Figma «Pawli: головна сторінка». Кольори і шрифт (Nunito) - у `frontend/tailwind.config.js`
 - Готові частини: `Wave` (хвиля), `EarCard` (картка з вушками), `HeadShape` (силует голови), `Logo`
 - Перенесено: головна, шапка, підвал, `AnimalCard`, вхід, реєстрація, кабінети, «Додати тварину» (редагування має таку саму форму), підбір, сторінка тварини, запити. Решта сторінок ще має стару розмітку
 

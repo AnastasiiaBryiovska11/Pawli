@@ -1,5 +1,4 @@
 /* Форма тварини: додавання і редагування */
-@reference "../../index.css";
 
 .animal-form-fields {
   @apply grid gap-x-12 gap-y-5 sm:grid-cols-2;

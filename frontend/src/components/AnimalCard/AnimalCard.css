@@ -1,5 +1,4 @@
 /* Картка тварини */
-@reference "../../index.css";
 
 .animal-card {
   @apply text-center;

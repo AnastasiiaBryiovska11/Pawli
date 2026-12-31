@@ -1,5 +1,4 @@
 /* Тимчасова заглушка сторінки */
-@reference "../../index.css";
 
 .page-plan {
   @apply max-w-2xl;

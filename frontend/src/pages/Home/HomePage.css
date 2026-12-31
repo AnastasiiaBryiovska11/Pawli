@@ -1,5 +1,4 @@
 /* Головна сторінка */
-@reference "../../index.css";
 
 /* Перший екран */
 .hero {
@@ -79,7 +78,7 @@
   @apply mt-2 text-xl font-extrabold;
 }
 .match-banner-title {
-  @apply sm:text-6xl;
+  @apply sm:text-6xl sm:leading-tight;
 }
 .match-banner-text {
   @apply mt-5 max-w-lg;

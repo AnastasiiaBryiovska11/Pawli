@@ -1,5 +1,4 @@
 /* Вкладки в кабінеті притулку */
-@reference "../../index.css";
 
 .shelter-tabs {
   @apply mt-4 items-center;

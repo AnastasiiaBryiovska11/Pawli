@@ -1,5 +1,4 @@
 /* Картка «Хто віддає» */
-@reference "../../index.css";
 
 .owner-card-label {
   @apply font-extrabold;

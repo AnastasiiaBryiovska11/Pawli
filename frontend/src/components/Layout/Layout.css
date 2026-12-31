@@ -1,5 +1,4 @@
 /* Каркас сайту: шапка, вміст, підвал */
-@reference "../../index.css";
 
 .layout {
   @apply flex min-h-dvh flex-col overflow-x-clip;

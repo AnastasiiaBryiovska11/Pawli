@@ -1,5 +1,4 @@
 /* Хвиля між секціями. Перший колір у назві - тло над хвилею, останній - сама хвиля */
-@reference "../../index.css";
 
 .wave {
   @apply -mb-px block h-14 w-full fill-current sm:h-25;

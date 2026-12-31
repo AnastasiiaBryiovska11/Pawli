@@ -1,31 +1,9 @@
-/* theme(static) і @theme static лишають у збірці всі змінні Tailwind, бо їх беруть і CSS-файли сторінок */
-@import "tailwindcss" theme(static);
+/* Кольори і шрифт Pawli лежать у tailwind.config.js. Зміниш там - зміниться на всьому сайті. */
 @import "@fontsource-variable/nunito";
 
-/* Кольори та шрифт Pawli. Зміниш тут - зміниться на всьому сайті. */
-@theme static {
-  --color-brown: #593a24;
-  --color-sand: #eec390;
-  --color-beige: #f2e3d2;
-  --color-berry: #cf2f63;
-
-  /* Кола під фото тварин */
-  --color-sky: #a9d3f5;
-  --color-peach: #ffc3a1;
-  --color-pink: #f7b6cf;
-  --color-leaf: #bfe6cb;
-
-  /* Назви зі старого дизайну. Приберемо, коли перенесемо решту сторінок. */
-  --color-ink: var(--color-brown);
-  --color-muted: var(--color-brown);
-  --color-leash: var(--color-brown);
-  --color-tag: var(--color-sand);
-  --color-mist: var(--color-beige);
-  --color-line: var(--color-sand);
-
-  --font-sans: "Nunito Variable", sans-serif;
-  --font-display: "Nunito Variable", sans-serif;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 @layer base {
   body {
@@ -35,10 +13,10 @@
     @apply text-4xl leading-none font-black tracking-tight text-balance sm:text-5xl;
   }
   h2 {
-    @apply text-4xl leading-tight font-black tracking-tight text-balance sm:text-5xl;
+    @apply text-4xl leading-tight font-black tracking-tight text-balance sm:text-5xl sm:leading-tight;
   }
   :focus-visible {
-    @apply outline-3 outline-offset-4 outline-current;
+    @apply outline-[3px] outline-offset-4 outline-current;
   }
 }
 
@@ -120,7 +98,7 @@
   }
   /* Довга пошта чи текст без пробілів переноситься і не виходить за край */
   .fact dd {
-    @apply min-w-0 whitespace-pre-line wrap-anywhere;
+    @apply min-w-0 whitespace-pre-line [overflow-wrap:anywhere];
   }
 
   /* Тварини */
@@ -166,6 +144,6 @@
   }
   /* Рамка навколо кнопки чи картки, коли поле всередині вибрано з клавіатури */
   .focus-frame:has(:focus-visible) {
-    @apply outline-3 outline-offset-4 outline-brown;
+    @apply outline-[3px] outline-offset-4 outline-brown;
   }
 }

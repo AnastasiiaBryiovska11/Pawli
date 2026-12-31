@@ -1,5 +1,4 @@
 /* Відсоток збігу в кутку фото */
-@reference "../../index.css";
 
 .match-badge {
   @apply absolute right-0 bottom-0 grid h-25 w-23 place-content-center;

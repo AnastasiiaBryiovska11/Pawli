@@ -1,7 +1,7 @@
 # Pawli
 
 Платформа усиновлення тварин із притулків.
-React, TypeScript, Vite, Tailwind CSS, Node.js, Express, PostgreSQL (Supabase).
+React, TypeScript, Create React App, Tailwind CSS, Node.js, Express, PostgreSQL (Supabase).
 
 ## Запуск
 
@@ -20,7 +20,7 @@ npm run dev
 ```
 cd frontend
 npm install
-npm run dev
+npm start
 ```
 
 Сайт: http://localhost:5173, перевірка API: http://localhost:3000/api/health
@@ -43,7 +43,11 @@ npm run dev
 
 ## Збірка
 
-`npm run build` у кожній папці; `npm start` у `backend` запускає зібраний сервер.
+`npm run build` у кожній папці. Готовий сайт з'являється в `frontend/build`, готовий сервер - у `backend/dist`.
+`npm start` у `backend` запускає зібраний сервер, а у `frontend` - сайт для розробки.
+
+Порт сайту 5173 записаний у команді `start` у `frontend/package.json`, бо порт 3000 займає backend.
+На Netlify адресу backend задає змінна `REACT_APP_API_URL`.
 
 ## API
 

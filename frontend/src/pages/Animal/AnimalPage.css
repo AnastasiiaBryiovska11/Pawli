@@ -1,5 +1,4 @@
 /* Сторінка однієї тварини */
-@reference "../../index.css";
 
 /* Верх: фото, ім'я, опис і кнопка */
 .animal-top {
@@ -26,7 +25,7 @@
   @apply mt-5 max-w-lg;
 }
 .apply-button {
-  @apply mt-7 text-center sm:py-5 sm:text-[22px];
+  @apply mt-7 text-center sm:py-5 sm:text-[22px]/[1.4];
 }
 .apply-closed {
   @apply mt-7 text-xl font-black;

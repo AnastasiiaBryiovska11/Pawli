@@ -1,5 +1,4 @@
 /* Кнопка входу через Google */
-@reference "../../index.css";
 
 .google-button {
   @apply inline-flex items-center gap-3 pl-4 text-xl;

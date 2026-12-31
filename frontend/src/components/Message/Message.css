@@ -1,5 +1,4 @@
 /* Повідомлення про завантаження, помилку або порожній список */
-@reference "../../index.css";
 
 .message {
   @apply py-10 text-lg text-muted;

@@ -1,5 +1,4 @@
 /* Сторінка 404 */
-@reference "../../index.css";
 
 .not-found-text {
   @apply mt-4 text-lg;
