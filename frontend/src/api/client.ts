@@ -1,7 +1,6 @@
 import type { Session } from "../types";
 
-// Адреса backend: на Netlify її задає змінна, на своєму комп'ютері це порт 3000
-const BASE_URL = process.env.REACT_APP_API_URL ?? "http://localhost:3000";
+const BASE_URL = import.meta.env.VITE_API_URL ?? "";
 const SESSION_KEY = "pawli-session";
 
 // Токени зберігаємо в браузері, щоб після оновлення сторінки не входити знову.
@@ -46,9 +45,7 @@ async function requestNewSession(): Promise<boolean> {
 async function request<T>(path: string, init: RequestInit): Promise<T> {
   let response = await send(path, init);
   // 401 при збереженій сесії означає, що минула година і токен застарів
-  if (response.status === 401 && getSession()) {
-    // Якщо замінити токен не вдалося, сесію стерто і запит піде як від гостя: каталог однаково відкриється
-    await refreshSession();
+  if (response.status === 401 && getSession() && (await refreshSession())) {
     response = await send(path, init);
   }
   const body = await response.json().catch(() => null);
@@ -71,12 +68,6 @@ function sendJson<T>(method: "POST" | "PUT", path: string, data: unknown) {
 
 /** Надсилає дані на backend: apiPost<Account>("/auth/login", { email, password }) */
 export const apiPost = <T>(path: string, data: unknown) => sendJson<T>("POST", path, data);
-
-/** Надсилає форму разом із файлом. Content-Type браузер ставить сам. */
-export const apiPostForm = <T>(path: string, form: FormData) => request<T>(path, { method: "POST", body: form });
-
-/** Те саме для даних, які вже є. */
-export const apiPutForm = <T>(path: string, form: FormData) => request<T>(path, { method: "PUT", body: form });
 
 /** Замінює дані, які вже є: apiPut<Who>("/account", { name, phone, city }) */
 export const apiPut = <T>(path: string, data: unknown) => sendJson<T>("PUT", path, data);

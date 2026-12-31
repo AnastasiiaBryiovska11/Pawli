@@ -5,39 +5,24 @@
 читабельний код без зайвих абстракцій. Працюй за етапами: не роби наступний без її згоди.
 
 ## Стек (затверджено, не змінювати без згоди)
-- Frontend: React + TypeScript, Create React App (react-scripts 5.0.1), Tailwind CSS 3 -> Netlify
+- Frontend: React + TypeScript, Vite, Tailwind CSS -> Netlify
 - Backend: Node.js + Express + TypeScript, REST API -> Render
 - База: PostgreSQL на Supabase; вхід через Supabase Auth, фото в Supabase Storage
-- Лише TypeScript. Єдиний виняток - `frontend/tailwind.config.js`: Create React App шукає саме `.js`
-- У frontend не оновлювати TypeScript до 5+ і Tailwind до 4+: react-scripts 5.0.1 з ними не працює
-- `overrides` у `frontend/package.json` тримає webpack 5.112.2: версії від 5.114 на Windows дають хибні попередження «written outside of output.path»
-- Порт сайту 5173 задає команда `start` у `frontend/package.json`, адреса backend - в `api/client.ts`. На 5173 налаштовані CORS і вхід через Google
+- Лише TypeScript, без JavaScript-файлів
 
 ## Архітектура
 React -> Express -> Supabase. Frontend НЕ звертається до бази напряму.
 Секретний ключ Supabase є лише у backend/.env. Права доступу перевіряє backend.
 
 - `frontend/src/pages` - сторінки, `components` - спільні компоненти, `api`, `hooks`, `lib`
-- Кожен компонент має свою папку: `AnimalCard/AnimalCard.tsx` і поруч `AnimalCard.css`. Сторінки згруповані за темою
-  (`pages/Auth`, `pages/Account`), у групи може бути один спільний CSS-файл
 - `backend/src/routes` - адреси API, `services` - логіка й запити до бази, `middleware`
 - `backend/src/data/demo.ts` - демо-дані, працюють, поки не задано ключі Supabase
-- База в Supabase створена за ER-діаграмою v18 (12 таблиць), потім числові коди замінено словами. `database/schema.sql` і `seed.sql` старі,
+- База в Supabase створена за ER-діаграмою v18 (12 таблиць). `database/schema.sql` і `seed.sql` старі,
   тестові дані записує `npm run seed` у backend (`src/seed.ts`)
 - Вхід: `services/auth.ts` і `middleware/auth.ts` у backend, `hooks/useAuth.tsx` у frontend
 - Кабінет: `routes/account.ts` у backend, адреси `/account...` у frontend за `RequireAccount`. Чиї дані показати,
   backend визначає за токеном. Вигляд `/account` залежить від ролі
-- Підбір: `services/match.ts` у backend (ваги й правила), `PUT /api/account/answers`, `GET /api/match`. Каталог додає
-  тваринам поле `match`, якщо ввійшла людина з відповідями. Питання - `lib/questions.ts` у frontend
-- Запити: `services/applications.ts` і `middleware/applicationForm.ts` у backend, `ApplyPage` (подати) і `RequestPage`
-  (рішення власника) у frontend. Статус тварини backend виводить із запитів: знайомство чи схвалено - reserved,
-  усиновлено - adopted, інакше available. Ім'я й телефон із форми запиту зберігаються в `accounts`
-- Фото тварин: `services/photos.ts` кладе файл у bucket `animals` (публічний), а в `animal_photos` пише посилання.
-  Форму з файлом розбирає multer у `middleware/animalForm.ts`, там само перевірка полів
 - Поля в API називаються як колонки в базі (snake_case)
-- Варіанти в `animals` і `match_answers` лежать у базі англійськими словами (`small`, `flat`), а не числами.
-  Набір слів тримає CHECK у базі, підписи українською - у `frontend/src/lib/format.ts`.
-  Тип тварини - `animals.species_code`, це `species.code` (dog, cat, rabbit, parrot)
 - Типи є в `backend/src/types.ts` і `frontend/src/types.ts`, змінювати разом
 
 ## Модулі
@@ -49,11 +34,11 @@ React -> Express -> Supabase. Frontend НЕ звертається до бази
 6. Притулки та контакти
 
 ## Ролі
-- Гість: каталог, притулки
-- `user`: ще підбір, заявки та звіти
+- Гість: каталог, підбір, притулки
+- `user`: ще заявки та звіти
 - `shelter`: заявки, тварини і звіти ЛИШЕ свого притулку. Реєструється сам притулок,
-  на сайті його видно одразу, без перевірки (`shelters.status` = approved)
-- `admin`: адміністратор системи. Через сайт цю роль отримати не можна
+  на сайті його видно після перевірки (`shelters.status` = approved)
+- `admin`: перевіряє притулки. Через сайт цю роль отримати не можна
 - Тварин можуть виставляти і притулки, і звичайні користувачі (`animals.owner_id`)
 
 ## Правила
@@ -61,43 +46,30 @@ React -> Express -> Supabase. Frontend НЕ звертається до бази
   до завершення можливі rejected (притулок) і cancelled (користувач)
 - Після adopted: тварина отримує статус adopted, решта активних заявок на неї -> rejected
 - Звіт може додати лише автор заявки зі статусом adopted
-- Схвалити можна лише один запит на тварину. Після adopted, rejected і cancelled запит не змінюється
 - Кожна зміна статусу записується в application_history
-- Підбір: спершу фільтр за типом тварини, потім сумісність = Σ(вага × оцінка) / Σ(ваг) × 100 %.
-  Критерій зі значенням null у тварини пропускається. Показуємо лише відсоток, без пояснення критеріїв. Відсоток у базі не зберігається,
-  лише в `applications.match_percent` під час подання запиту. Для дітей є окреме попередження
-- Питання підбору людина проходить один раз, потім може змінити відповіді з кабінету
+- Підбір: спершу відсіяти несумісних, потім сумісність = Σ(вага × оцінка) / Σ(ваг) × 100 %.
+  Критерій зі значенням null у тварини пропускається. Результат показувати з поясненням
 - Чату немає, замість нього коментар притулку до заявки
 
-## Стилі
-- У `className` лише короткі назви класів за змістом (`animal-card-name`), без списків утиліт Tailwind
-- Утиліти Tailwind пишемо в CSS-файлах через `@apply`.
-- Спільне для кількох сторінок (`button`, `card-title`, `animal-grid`, `form-label`, `sand-background`) - у `frontend/src/index.css`.
-  Перед новим класом перевір, чи там уже немає такого
-- Назва починається з назви компонента чи сторінки, бо класи діють на весь сайт. CSS-файл імпортуємо останнім
-
 ## Дизайн
-- Макет - файл Figma «Pawli: головна сторінка». Кольори і шрифт (Nunito) - у `frontend/tailwind.config.js`
+- Макет - файл Figma «Pawli: головна сторінка». Кольори і шрифт (Nunito) - у `frontend/src/index.css`
 - Готові частини: `Wave` (хвиля), `EarCard` (картка з вушками), `HeadShape` (силует голови), `Logo`
-- Перенесено: головна, шапка, підвал, `AnimalCard`, вхід, реєстрація, кабінети, «Додати тварину» (редагування має таку саму форму), підбір, сторінка тварини, запити. Решта сторінок ще має стару розмітку
+- Перенесено: головна, шапка, підвал, `AnimalCard`, вхід, реєстрація, кабінети. Решта сторінок ще має стару розмітку
 
 ## Етапи
 1. [x] Кістяк: сторінки, API читання, схема бази, демо-дані
    [x] Створити проєкт Supabase і підключити
 2. [x] Реєстрація і вхід через пошту й пароль
    [x] Вхід через Google: `services/google.ts` у backend, `GoogleCallbackPage` у frontend
+   [ ] Перевірка притулків адміністратором
 3. [ ] Каталог, профіль, притулки: доробити, додати фото
-4. [x] Підбір: 9 питань (`MatchQuestionsPage`), результат (`MatchPage`), відсоток на картках і сторінці тварини
-   [x] Запис `match_percent` разом із поданням запиту, етап 5
+4. [ ] Підбір
 5. [ ] Заявки та кабінет користувача
    [x] Кабінет людини: `AccountPage`, `EditAccountPage`
-   [x] Подання запиту: `ApplyPage`, `RequestSentPage`
-   [ ] Скасування запиту
+   [ ] Подання і скасування запиту
 6. [ ] Адмін-панель притулку
    [x] Списки запитів і тварин: `AccountPage`, `AccountAnimalsPage`
-   [x] Додати тварину з фото: `AddAnimalPage`
-   [x] Сторінка одного запиту: `RequestPage`
-   [x] Редагування тварини: `EditAnimalPage`, поля спільні з додаванням у `components/AnimalForm`
+   [ ] Сторінка одного запиту (`RequestPage`) і форма тварини (`AnimalFormPage`), зараз заглушки
 7. [ ] Звіти про адаптацію
 8. [ ] Тестування, Netlify і Render
 9. [ ] Записка, діаграми, презентація

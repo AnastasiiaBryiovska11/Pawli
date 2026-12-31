@@ -1,8 +1,0 @@
-/* Логотип */
-
-.logo {
-  @apply shrink-0 rounded-full;
-}
-.logo-image {
-  @apply size-20 rounded-full bg-white;
-}

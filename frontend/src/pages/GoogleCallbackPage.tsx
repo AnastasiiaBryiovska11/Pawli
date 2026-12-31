@@ -1,0 +1,37 @@
+import { useEffect, useRef, useState } from "react";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
+import { AuthCard } from "../components/AuthCard";
+import { useAuth } from "../hooks/useAuth";
+import { takeVerifier } from "../lib/google";
+
+/** Сюди людина повертається від Google. В адресі є одноразовий код, його міняємо на вхід. */
+export function GoogleCallbackPage() {
+  const [params] = useSearchParams();
+  const { account, new_user, signIn } = useAuth();
+  const [error, setError] = useState("");
+  // Під час розробки React запускає ефект двічі, а код діє лише один раз
+  const started = useRef(false);
+
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+
+    const code = params.get("code");
+    const verifier = takeVerifier();
+    if (!code || !verifier) {
+      setError("Вхід через Google не завершено. Спробуй ще раз.");
+      return;
+    }
+    signIn("/auth/google/finish", { code, verifier }).catch((err: Error) => setError(err.message));
+  }, []);
+
+  if (account) return <Navigate to="/account" replace />;
+  if (new_user) return <Navigate to="/register" replace />;
+
+  return (
+    <AuthCard title="Вхід через Google" animal="cat" width="max-w-[560px]">
+      <p role="status" className="mt-5">{error || "Зачекай, перевіряємо вхід…"}</p>
+      {error && <Link to="/login" className="button mt-6">Повернутися до входу</Link>}
+    </AuthCard>
+  );
+}

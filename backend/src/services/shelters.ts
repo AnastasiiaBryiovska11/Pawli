@@ -15,7 +15,7 @@ interface ShelterRow {
 /** Складає дані з двох таблиць в один об'єкт. */
 const toShelter = ({ account, ...shelter }: ShelterRow): Shelter => ({ ...shelter, ...account });
 
-/** Показуємо притулки зі статусом approved. Його отримує кожен новий притулок. */
+/** Показуємо лише притулки, які перевірив адміністратор. */
 export async function listShelters(): Promise<Shelter[]> {
   if (!supabase) return demoShelters;
   const { data, error } = await supabase

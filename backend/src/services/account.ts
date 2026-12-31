@@ -26,20 +26,9 @@ export async function updateAccount(user: User, { shelter, ...account }: Account
 export async function getAnswers(userId: string): Promise<MatchAnswers | null> {
   const { data, error } = await db()
     .from("match_answers")
-    .select(
-      "housing, home_time, care_time, activity_level, experience_level, has_children, has_pets, " +
-        "preferred_species, preferred_age, special_needs",
-    )
+    .select("housing, home_time, experience_level, has_children, has_pets")
     .eq("user_id", userId)
     .maybeSingle<MatchAnswers>();
   if (error) throw error;
   return data;
-}
-
-/** Зберігає відповіді. У людини один рядок: перший раз він створюється, далі оновлюється. */
-export async function saveAnswers(userId: string, answers: MatchAnswers) {
-  const { error } = await db()
-    .from("match_answers")
-    .upsert({ user_id: userId, ...answers, updated_at: new Date().toISOString() });
-  if (error) throw error;
 }

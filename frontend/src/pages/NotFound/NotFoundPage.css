@@ -1,8 +1,0 @@
-/* Сторінка 404 */
-
-.not-found-text {
-  @apply mt-4 text-lg;
-}
-.not-found-button {
-  @apply mt-6;
-}
