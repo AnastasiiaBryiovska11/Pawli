@@ -1,8 +1,0 @@
-/* Вкладки в кабінеті притулку */
-
-.shelter-tabs {
-  @apply mt-4 items-center;
-}
-.shelter-tabs-edit {
-  @apply sm:ml-3;
-}

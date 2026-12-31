@@ -1,9 +1,6 @@
-import type { Request, RequestHandler } from "express";
-import { supabase } from "../config/supabase.js";
+import type { RequestHandler } from "express";
 import { getUserByToken } from "../services/auth.js";
 import { HttpError } from "./errors.js";
-
-const readToken = (req: Request) => req.headers.authorization?.match(/^Bearer (.+)$/)?.[1];
 
 /**
  * Пускає далі лише тих, хто ввійшов. У res.locals кладе:
@@ -11,17 +8,9 @@ const readToken = (req: Request) => req.headers.authorization?.match(/^Bearer (.
  * who.account дорівнює null, поки людина не завершила реєстрацію після Google.
  */
 export const requireAuth: RequestHandler = async (req, res, next) => {
-  const token = readToken(req);
+  const token = req.headers.authorization?.match(/^Bearer (.+)$/)?.[1];
   if (!token) throw new HttpError(401, "Спершу увійди");
   Object.assign(res.locals, await getUserByToken(token));
-  next();
-};
-
-/** Пускає всіх, але якщо людина ввійшла, теж кладе user і who. Для сторінок, відкритих і гостям. */
-export const optionalAuth: RequestHandler = async (req, res, next) => {
-  const token = readToken(req);
-  // На демо-даних входу немає, тому токен ігноруємо
-  if (supabase && token) Object.assign(res.locals, await getUserByToken(token));
   next();
 };
 

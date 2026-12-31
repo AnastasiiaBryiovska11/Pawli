@@ -1,12 +1,9 @@
 import { Router } from "express";
-import { animalData, readPhoto } from "../middleware/animalForm.js";
-import { applicationDecision } from "../middleware/applicationForm.js";
 import { requireAccount, requireAuth } from "../middleware/auth.js";
-import { checkLength, HttpError, optional, parseId, text } from "../middleware/errors.js";
-import { matchAnswers } from "../middleware/matchForm.js";
-import { type AccountData, getAnswers, saveAnswers, updateAccount } from "../services/account.js";
-import { createAnimal, getOwnAnimal, listOwnAnimals, updateAnimal } from "../services/animals.js";
-import { decide, getReceived, listReceived, listSent } from "../services/applications.js";
+import { HttpError, text } from "../middleware/errors.js";
+import { type AccountData, getAnswers, updateAccount } from "../services/account.js";
+import { listOwnAnimals } from "../services/animals.js";
+import { listReceived, listSent } from "../services/applications.js";
 import type { Account } from "../types.js";
 
 // Особистий кабінет. Чиї дані показати, визначаємо за токеном, а не за адресою,
@@ -14,8 +11,16 @@ import type { Account } from "../types.js";
 export const accountRouter = Router();
 accountRouter.use(requireAuth, requireAccount);
 
+/** Необов'язкове поле: порожній рядок записуємо в базу як null. */
+function optional(value: unknown): string | null {
+  return typeof value === "string" && value.trim() ? value.trim() : null;
+}
+
 function accountData(body: Record<string, unknown> | undefined, role: Account["role"]): AccountData {
-  checkLength(body);
+  // Довжину обмежуємо, щоб у базу не потрапив випадково вставлений величезний текст
+  if (Object.values(body ?? {}).some((value) => typeof value === "string" && value.length > 2000)) {
+    throw new HttpError(400, "Текст надто довгий, залиш до 2000 символів");
+  }
   if (role !== "shelter") {
     return { name: text(body, "name", "Ім’я"), phone: optional(body?.phone), city: optional(body?.city) };
   }
@@ -43,53 +48,12 @@ accountRouter.get("/requests", async (_req, res) => {
   res.json(await listReceived(res.locals.account.id));
 });
 
-// GET /api/account/requests/5 - один запит із контактами людини та її відповідями
-accountRouter.get("/requests/:id", async (req, res) => {
-  res.json(await getReceived(res.locals.account.id, parseId(req.params.id)));
-});
-
-// PUT /api/account/requests/5 - рішення власника: статус, час знайомства, коментар
-accountRouter.put("/requests/:id", async (req, res) => {
-  const ownerId = res.locals.account.id;
-  const id = parseId(req.params.id);
-  await decide(ownerId, id, applicationDecision(req.body));
-  res.json(await getReceived(ownerId, id));
-});
-
 // GET /api/account/animals - тварини, яких вона виставила
 accountRouter.get("/animals", async (_req, res) => {
   res.json(await listOwnAnimals(res.locals.account.id));
 });
 
-// POST /api/account/animals - «Додати тварину». Власника беремо з токена, а не з форми,
-// тому записати тварину на чужий акаунт не можна.
-accountRouter.post("/animals", readPhoto, async (req, res) => {
-  res.status(201).json(await createAnimal(res.locals.account.id, animalData(req.body), req.file));
-});
-
-// GET /api/account/animals/5 - одна своя тварина для форми редагування
-accountRouter.get("/animals/:id", async (req, res) => {
-  res.json(await getOwnAnimal(res.locals.account.id, parseId(req.params.id)));
-});
-
-// PUT /api/account/animals/5 - «Редагувати тварину». Без нового фото лишається старе.
-accountRouter.put("/animals/:id", readPhoto, async (req, res) => {
-  const ownerId = res.locals.account.id;
-  const id = parseId(req.params.id);
-  await updateAnimal(ownerId, id, animalData(req.body), req.file);
-  res.json(await getOwnAnimal(ownerId, id));
-});
-
 // GET /api/account/answers - відповіді для підбору або null
 accountRouter.get("/answers", async (_req, res) => {
   res.json(await getAnswers(res.locals.account.id));
-});
-
-// PUT /api/account/answers - зберегти відповіді на питання підбору
-accountRouter.put("/answers", async (req, res) => {
-  const { account } = res.locals;
-  if (account.role !== "user") throw new HttpError(403, "Підбір працює лише для людей, які шукають тварину");
-  const answers = matchAnswers(req.body);
-  await saveAnswers(account.id, answers);
-  res.json(answers);
 });

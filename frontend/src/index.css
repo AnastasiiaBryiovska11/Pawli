@@ -1,9 +1,37 @@
-/* Кольори і шрифт Pawli лежать у tailwind.config.js. Зміниш там - зміниться на всьому сайті. */
+@import "tailwindcss";
 @import "@fontsource-variable/nunito";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Кольори та шрифт Pawli. Зміниш тут - зміниться на всьому сайті. */
+@theme {
+  --color-brown: #593a24;
+  --color-sand: #eec390;
+  --color-beige: #f2e3d2;
+  --color-berry: #cf2f63;
+
+  /* Кола під фото тварин */
+  --color-sky: #a9d3f5;
+  --color-peach: #ffc3a1;
+  --color-pink: #f7b6cf;
+  --color-leaf: #bfe6cb;
+
+  /* Назви зі старого дизайну. Приберемо, коли перенесемо решту сторінок. */
+  --color-ink: var(--color-brown);
+  --color-muted: var(--color-brown);
+  --color-leash: var(--color-brown);
+  --color-tag: var(--color-sand);
+  --color-mist: var(--color-beige);
+  --color-line: var(--color-sand);
+
+  --font-sans: "Nunito Variable", sans-serif;
+  --font-display: "Nunito Variable", sans-serif;
+
+  --animate-nod: nod 6s ease-in-out infinite;
+  @keyframes nod {
+    50% {
+      transform: rotate(var(--tilt, 3deg));
+    }
+  }
+}
 
 @layer base {
   body {
@@ -13,137 +41,37 @@
     @apply text-4xl leading-none font-black tracking-tight text-balance sm:text-5xl;
   }
   h2 {
-    @apply text-4xl leading-tight font-black tracking-tight text-balance sm:text-5xl sm:leading-tight;
+    @apply text-4xl leading-tight font-black tracking-tight text-balance sm:text-5xl;
   }
   :focus-visible {
-    @apply outline-[3px] outline-offset-4 outline-current;
+    @apply outline-3 outline-offset-4 outline-current;
   }
 }
 
-/* Спільні класи: те, що повторюється на кількох сторінках.
-   Вигляд однієї сторінки чи компонента лежить у CSS-файлі поруч із ним. */
 @layer components {
-  /* Кнопки */
   .button,
   .button-light {
-    @apply inline-block cursor-pointer rounded-full bg-brown px-7 py-3.5 font-extrabold text-white;
-    @apply transition-transform hover:scale-105 motion-reduce:transition-none;
-  }
-  .button:disabled {
-    @apply opacity-60;
-  }
-  .button-medium {
-    @apply px-9 text-xl;
-  }
-  .button-large {
-    @apply px-9 py-4 text-xl;
+    @apply inline-block cursor-pointer rounded-full bg-brown px-7 py-3.5 font-extrabold text-white transition-transform hover:scale-105 motion-reduce:transition-none;
   }
   /* Велика світла кнопка на кольоровому тлі */
   .button-light {
     @apply bg-beige px-9 py-4 text-xl text-brown;
   }
-  /* Кнопка-вкладка, фільтр або варіант відповіді. Вибрана темна:
-     це видно з aria-current, aria-pressed або з перемикача всередині */
+  /* Кнопка-вкладка або фільтр. Вибрана темна: це видно з aria-current чи aria-pressed */
   .pill {
     @apply inline-block cursor-pointer rounded-full border-2 border-brown bg-white px-6 py-3 font-extrabold;
   }
   .pill[aria-current="page"],
-  .pill[aria-pressed="true"],
-  .pill:has(:checked) {
+  .pill[aria-pressed="true"] {
     @apply bg-brown text-white;
   }
-  .pill-group {
-    @apply flex flex-wrap gap-3;
-  }
-
-  /* Текст */
   .text-link {
-    @apply cursor-pointer font-extrabold underline decoration-2 underline-offset-4 hover:decoration-4;
+    @apply font-extrabold underline decoration-2 underline-offset-4 hover:decoration-4;
   }
-  .section-title {
-    @apply sm:text-[44px];
-  }
-  .card-title {
-    @apply text-3xl leading-tight font-black;
-  }
-  .large-text {
-    @apply text-xl sm:text-[22px]/[1.5];
-  }
-
-  /* Розташування і тло */
   .container-page {
     @apply mx-auto w-full max-w-[1220px] px-5 sm:px-8;
   }
-  /* Вміст під пісочною смугою: кабінет і результат підбору */
-  .page-content {
-    @apply pt-4 pb-12;
-  }
-  .sand-background {
-    @apply bg-sand;
-  }
-  .brown-background {
-    @apply bg-brown text-white;
-  }
-  /* Рядок списку з пісочною лінією зверху */
-  .sand-line {
-    @apply border-t-2 border-sand;
-  }
-
-  /* Таблиця «назва, значення»: про тварину, про людину */
-  .facts {
-    @apply mt-4;
-  }
-  .fact {
-    @apply grid grid-cols-[9rem_1fr] gap-4 py-3.5 font-extrabold sm:grid-cols-[204px_1fr];
-  }
-  /* Довга пошта чи текст без пробілів переноситься і не виходить за край */
-  .fact dd {
-    @apply min-w-0 whitespace-pre-line [overflow-wrap:anywhere];
-  }
-
-  /* Тварини */
-  .animal-grid {
-    @apply grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4;
-  }
-  .animal-grid-three {
-    @apply lg:grid-cols-3;
-  }
-  .photo-circle {
-    @apply aspect-square w-full rounded-full;
-  }
-
-  /* Форми */
   .field {
-    @apply w-full rounded-3xl border-2 border-brown bg-white px-5 py-3 placeholder:text-brown/70;
-  }
-  .form-label {
-    @apply mb-2 block font-extrabold;
-  }
-  .form-body {
-    @apply mt-6;
-  }
-  .form-grid {
-    @apply grid gap-x-6 gap-y-5;
-  }
-  .form-grid-two {
-    @apply sm:grid-cols-2;
-  }
-  /* Поле на обидві колонки */
-  .form-wide {
-    @apply sm:col-span-2;
-  }
-  .form-actions {
-    @apply mt-6 flex flex-wrap items-center gap-6;
-  }
-  .form-message {
-    @apply mt-4 block;
-  }
-  /* Прозорий перемикач на всю кнопку чи картку: працюють клавіатура і перевірка required */
-  .radio-cover {
-    @apply absolute inset-0 cursor-pointer opacity-0;
-  }
-  /* Рамка навколо кнопки чи картки, коли поле всередині вибрано з клавіатури */
-  .focus-frame:has(:focus-visible) {
-    @apply outline-[3px] outline-offset-4 outline-brown;
+    @apply w-full rounded-3xl border-2 border-brown bg-white px-5 py-3;
   }
 }
