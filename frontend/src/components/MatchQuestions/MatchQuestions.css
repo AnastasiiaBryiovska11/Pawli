@@ -1,7 +1,7 @@
 /* Питання підбору */
 
 .questions {
-  @apply pt-6 pb-12 text-center;
+  @apply pt-3 pb-8 text-center sm:pt-6 sm:pb-12;
 }
 
 /* Голови котів показують, скільки питань пройдено */
@@ -18,13 +18,13 @@
   @apply mt-3 font-extrabold;
 }
 .questions-title {
-  @apply mx-auto mt-2 max-w-4xl outline-none;
+  @apply mx-auto mt-2 max-w-4xl outline-none max-sm:text-3xl max-sm:leading-tight;
 }
 .questions-options {
-  @apply mt-10 flex flex-wrap justify-center gap-x-8 gap-y-6;
+  @apply mt-5 flex flex-wrap justify-center gap-x-8 gap-y-3 sm:mt-10 sm:gap-y-6;
 }
 .question-card {
-  @apply relative w-full max-w-90 rounded-[52px] sm:w-[calc(50%-1rem)];
+  @apply relative w-full max-w-90 rounded-[28px] sm:w-[calc(50%-1rem)] sm:rounded-[52px];
   @apply transition-transform hover:scale-[1.03] motion-reduce:transition-none;
 }
 
@@ -35,6 +35,20 @@
 .question-card-quarter {
   @apply lg:w-[calc((100%-6rem)/4)];
 }
+/* На телефоні картка і вушка вдвічі менші, щоб усі відповіді було видно майже без гортання */
+.question-card .ear-card-ear {
+  @apply max-sm:h-14 max-sm:w-[49px];
+}
+.question-card .ear-card-forehead {
+  @apply max-sm:mt-[27px];
+}
+.question-card .ear-card-body {
+  @apply max-sm:rounded-b-[28px];
+}
+.question-card .ear-card-content {
+  @apply max-sm:pt-11 max-sm:pb-4;
+}
+
 .question-card-input {
   @apply z-10;
 }
@@ -45,7 +59,7 @@
   @apply text-white;
 }
 .questions-buttons {
-  @apply mt-10 grid items-center gap-5 sm:grid-cols-[1fr_auto_1fr];
+  @apply mt-6 grid items-center gap-4 sm:mt-10 sm:gap-5 sm:grid-cols-[1fr_auto_1fr];
 }
 .questions-next {
   @apply sm:col-start-2;

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { AnimalCard } from "../../components/AnimalCard/AnimalCard";
 import { EarCard } from "../../components/EarCard/EarCard";
@@ -20,6 +21,10 @@ export function CatalogPage() {
 
   const search = params.get("search") ?? "";
   const city = params.get("city") ?? "";
+
+  // На телефоні фільтри сховано під кнопкою. На широкому екрані вони відкриті завжди, це робить CSS
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const usedFilters = ["species", "sex", "city", "children"].filter((name) => params.get(name)).length;
 
   function setFilter(name: string, value: string) {
     setParams(
@@ -86,7 +91,15 @@ export function CatalogPage() {
       </section>
 
       <div className="container-page page-content catalog">
-        <aside className="catalog-filters">
+        <button
+          type="button"
+          aria-expanded={filtersOpen}
+          onClick={() => setFiltersOpen(!filtersOpen)}
+          className="button catalog-filters-button"
+        >
+          {filtersOpen ? "Сховати фільтри" : usedFilters > 0 ? `Фільтри: ${usedFilters}` : "Фільтри"}
+        </button>
+        <aside className={filtersOpen ? "catalog-filters" : "catalog-filters catalog-filters-closed"}>
           <EarCard color="beige">
             <h2 className="card-title">Фільтри</h2>
             <div className="catalog-filters-list">

@@ -44,6 +44,7 @@ React -> Express -> Supabase. Frontend НЕ звертається до бази
   Поки стовпця в базі немає, `checkTerms` у `services/animals.ts` зберігає тварину без нього
 - Каталог: фільтри лежать в адресі сторінки, `CatalogPage` передає їх у `GET /api/animals` (кілька значень через кому: `species=dog,cat`),
   відбирає backend. Список типів - `GET /api/species`, міст - `GET /api/animals/cities`, місто - це `accounts.city` власника.
+  На телефоні фільтри сховано під кнопкою (`catalog-filters-closed`), на ширшому екрані вони відкриті завжди.
   У `index.tsx` у `BrowserRouter` стоїть `useTransitions={false}`, щоб галочки й пошук оновлювалися одразу
 - Головна: тварин (до 12, `AnimalSlider`) і притулки гортає спільний `Slider` через `scrollBy()`, картки він отримує як `children`. Сітка `AnimalGrid` лишається на сторінках притулку й людини
 - Притулки: у списку `GET /api/shelters` є ще фото (`avatar_url`) і типи доступних тварин (`species`).
@@ -101,6 +102,7 @@ React -> Express -> Supabase. Frontend НЕ звертається до бази
 - Спільне для кількох сторінок (`button`, `card-title`, `animal-grid`, `form-label`, `sand-background`) - у `frontend/src/index.css`.
   Перед новим класом перевір, чи там уже немає такого
 - Назва починається з назви компонента чи сторінки, бо класи діють на весь сайт. CSS-файл імпортуємо останнім
+- Вигляд для телефона: префікс `max-sm:` (вужче за 640px) або базовий клас плюс `sm:` для ширших. На телефоні `.animal-grid` має дві колонки
 
 ## Дизайн
 - Макет - файл Figma «Pawli: головна сторінка». Кольори і шрифт (Nunito) - у `frontend/tailwind.config.js`

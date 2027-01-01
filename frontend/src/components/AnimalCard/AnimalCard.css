@@ -24,3 +24,20 @@
 .animal-card-owner {
   @apply mt-1;
 }
+
+/* На телефоні в сітці по дві картки в ряд, тому текст і котик зі збігом менші */
+.animal-grid .animal-card {
+  @apply min-w-0 max-sm:text-base max-sm:leading-snug;
+}
+.animal-grid .animal-card-name {
+  @apply [overflow-wrap:anywhere] max-sm:mt-3 max-sm:text-2xl;
+}
+.animal-grid .match-badge {
+  @apply max-sm:h-18 max-sm:w-17 max-sm:pt-4;
+}
+.animal-grid .match-badge-percent {
+  @apply max-sm:text-lg max-sm:leading-none;
+}
+.animal-grid .match-badge-text {
+  @apply max-sm:text-xs max-sm:leading-tight;
+}

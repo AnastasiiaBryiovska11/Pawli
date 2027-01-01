@@ -43,5 +43,5 @@
   @apply -mt-px flex-1 rounded-b-[52px] bg-current;
 }
 .ear-card-content {
-  @apply px-9 pt-21 pb-14;
+  @apply px-6 pt-21 pb-10 sm:px-9 sm:pb-14;
 }
