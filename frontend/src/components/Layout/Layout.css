@@ -1,11 +1,15 @@
 /* Каркас сайту: шапка, вміст, підвал */
-@reference "../../index.css";
 
 .layout {
   @apply flex min-h-dvh flex-col overflow-x-clip;
 }
 .header {
-  @apply flex items-center justify-between gap-4 py-5;
+  @apply flex items-center justify-between gap-4 py-1;
+}
+
+/* Дзвіночок і кнопка праворуч. relative: від цього блока відкривається список сповіщень */
+.header-actions {
+  @apply relative flex items-center gap-2 sm:gap-4;
 }
 
 /* Фото людини в шапці, посилання на кабінет */

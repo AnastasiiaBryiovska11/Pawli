@@ -1,5 +1,4 @@
 /* Сторінка однієї тварини */
-@reference "../../index.css";
 
 /* Верх: фото, ім'я, опис і кнопка */
 .animal-top {
@@ -26,7 +25,7 @@
   @apply mt-5 max-w-lg;
 }
 .apply-button {
-  @apply mt-7 text-center sm:py-5 sm:text-[22px];
+  @apply mt-7 text-center sm:py-5 sm:text-[22px]/[1.4];
 }
 .apply-closed {
   @apply mt-7 text-xl font-black;
@@ -35,10 +34,14 @@
   @apply mt-2 inline-block;
 }
 
-/* Низ: таблиця «Про тварину» і картка «Хто віддає» */
+/* Низ: таблиця «Про тварину», картки «Хто віддає» і «Умови передачі» */
 .animal-details {
   @apply grid items-start gap-12 pt-12 pb-10 lg:grid-cols-[520px_1fr] lg:gap-23;
 }
 .animal-owner {
-  @apply lg:mt-19;
+  @apply grid gap-8 lg:mt-19;
+}
+/* Текст показуємо з тими самими абзацами, з якими його написали */
+.animal-terms {
+  @apply mt-3 whitespace-pre-line [overflow-wrap:anywhere];
 }

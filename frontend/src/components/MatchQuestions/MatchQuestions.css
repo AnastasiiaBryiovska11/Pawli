@@ -1,5 +1,4 @@
 /* Питання підбору */
-@reference "../../index.css";
 
 .questions {
   @apply pt-6 pb-12 text-center;

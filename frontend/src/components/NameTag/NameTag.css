@@ -1,5 +1,4 @@
 /* Жетон з іменем */
-@reference "../../index.css";
 
 .name-tag {
   @apply inline-flex items-center gap-2 rounded-full bg-tag py-1.5 pr-4 pl-2.5 font-display font-semibold;

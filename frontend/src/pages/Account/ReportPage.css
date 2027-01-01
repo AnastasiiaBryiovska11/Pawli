@@ -1,0 +1,22 @@
+/* Звіт про адаптацію */
+
+.report-last {
+  @apply mt-2;
+}
+.report-fields {
+  @apply mt-5 grid gap-5;
+}
+
+/* Питання стоїть над кнопками, а не ліворуч від них */
+.report-fields .choice-row {
+  @apply grid-cols-1;
+}
+
+/* Замість кола з форми тварини невеликий квадрат із круглими кутами */
+.report-fields .photo-field {
+  @apply size-35 rounded-[32px] border-2 border-brown bg-white;
+}
+/* Підпис «Фото» вже є над полем, тому тут видно лише плюс */
+.report-fields .photo-field-empty span {
+  @apply sr-only;
+}

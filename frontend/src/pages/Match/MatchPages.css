@@ -1,5 +1,4 @@
 /* Підбір: запрошення увійти і результат */
-@reference "../../index.css";
 
 .match-intro {
   @apply mt-5;

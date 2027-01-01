@@ -1,5 +1,4 @@
 /* Картка «Мої відповіді» */
-@reference "../../index.css";
 
 .my-answers-note {
   @apply mt-3 text-base;

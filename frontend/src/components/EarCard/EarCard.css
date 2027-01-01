@@ -1,5 +1,4 @@
 /* Картка з котячими вушками. Форма зафарбована кольором тексту (bg-current) */
-@reference "../../index.css";
 
 .ear-card {
   @apply relative isolate h-full;
@@ -29,6 +28,13 @@
 /* Праве вухо - це віддзеркалене ліве */
 .ear-card-ear-right {
   @apply -scale-x-100;
+}
+/* Під фото вушка немає: відрізаємо все, що вище за верхній край картки */
+.ear-card-ear-cut {
+  clip-path: inset(54px 0 0 0);
+}
+.ear-card-photo {
+  @apply absolute -top-6 right-0 h-30 w-32 overflow-hidden rounded-full;
 }
 .ear-card-forehead {
   @apply -mx-px mt-[54px] flex-1 bg-current;

@@ -1,5 +1,4 @@
 /* Один запит у кабінеті власника */
-@reference "../../index.css";
 
 .request-top {
   @apply mt-4 flex flex-wrap items-center gap-x-6 gap-y-3;
@@ -34,5 +33,28 @@
   @apply mt-4 grid grid-cols-1 gap-5;
 }
 .decision-comment {
-  @apply whitespace-pre-line wrap-anywhere;
+  @apply whitespace-pre-line [overflow-wrap:anywhere];
+}
+
+/* Звіти про адаптацію під карткою «Рішення» */
+.request-reports {
+  @apply mt-10;
+}
+.request-reports-empty {
+  @apply mt-3;
+}
+.request-reports ul {
+  @apply mt-4;
+}
+.request-report {
+  @apply flex flex-col gap-5 py-5 sm:flex-row;
+}
+.request-report-photo {
+  @apply size-35 shrink-0 rounded-[32px] object-cover;
+}
+.request-report-text {
+  @apply min-w-0 whitespace-pre-line [overflow-wrap:anywhere];
+}
+.request-report-title {
+  @apply mb-1 font-extrabold;
 }

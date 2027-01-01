@@ -1,5 +1,4 @@
 /* Вхід, реєстрація і повернення від Google */
-@reference "../../index.css";
 
 .auth-login {
   @apply grid gap-5;

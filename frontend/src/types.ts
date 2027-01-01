@@ -26,6 +26,13 @@ export interface Shelter {
   email?: string;
 }
 
+/** Притулок у списку: ще й фото та типи тварин, які зараз чекають на дім. */
+export interface ShelterListItem extends Shelter {
+  // Фото з Google. null, якщо притулок зареєструвався поштою
+  avatar_url: string | null;
+  species: string[]; // коди: dog, cat, rabbit, parrot
+}
+
 /** Той, хто ввійшов на сайт. */
 export interface Account {
   id: string;
@@ -73,6 +80,8 @@ export interface Animal {
   good_with_children: boolean | null;
   good_with_pets: boolean | null;
   has_special_needs: boolean;
+  // Вимоги того, хто віддає: договір, сітки на вікнах тощо. null, якщо їх немає
+  transfer_terms: string | null;
   status: AnimalStatus;
   species: Species;
   // Власником може бути і притулок, і звичайна людина
@@ -112,6 +121,18 @@ export interface MatchResult {
   animals: Animal[];
 }
 
+/** Як тварина почувається в новому домі: 1 погано, 2 важко, 3 звикає, 4 добре, 5 чудово. */
+export type Mood = 1 | 2 | 3 | 4 | 5;
+
+/** Звіт про адаптацію. Людина може надіслати їх кілька. */
+export interface Report {
+  id: number;
+  mood: Mood;
+  description: string;
+  photo_url: string | null;
+  created_at: string;
+}
+
 /** Запит на усиновлення разом із твариною і тим, хто його надіслав. */
 export interface Application {
   id: number;
@@ -124,6 +145,8 @@ export interface Application {
   cancel_reason: { name: string } | null;
   user: { id: string; name: string };
   animal: Animal;
+  // Найновіший іде першим. Поки тварину не усиновлено, список порожній
+  reports: Report[];
 }
 
 /** Один запит на сторінці власника: ще й контакти людини, її відповіді та історія статусів. */
@@ -134,4 +157,18 @@ export interface ApplicationDetails extends Application {
   // null, якщо людина не проходила підбір
   answers: MatchAnswers | null;
   history: { id: number; changed_at: string; status: { name: string } }[];
+}
+
+/** Що сталося: новий запит на мою тварину, новий звіт про неї або змінився статус мого запиту. */
+export type NotificationType = "new_request" | "new_report" | "status_changed";
+
+/** Сповіщення для дзвіночка в шапці. Готового тексту в базі немає, його складає lib/format.ts у frontend. */
+export interface Notification {
+  id: number;
+  type: NotificationType;
+  is_read: boolean;
+  created_at: string;
+  // Який статус поставили. Є лише для status_changed
+  status: { name: string } | null;
+  application: { id: number; user: { name: string }; animal: { name: string } };
 }

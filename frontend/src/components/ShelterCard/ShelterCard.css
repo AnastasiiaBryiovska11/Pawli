@@ -1,0 +1,26 @@
+/* Картка притулку на головній */
+
+/* Відступ зверху, щоб довга назва не заходила на фото */
+.shelter-card-name {
+  @apply mt-3 break-words;
+}
+.shelter-card-city {
+  @apply mt-1 font-extrabold;
+}
+.shelter-card-species {
+  @apply mt-1;
+}
+.shelter-card-link {
+  @apply mt-4 inline-block;
+}
+
+/* Фото в колі або бежеве тло зі значком */
+.shelter-card-photo {
+  @apply h-full w-full object-cover;
+}
+.shelter-card-photo-empty {
+  @apply grid h-full w-full place-items-center bg-beige;
+}
+.shelter-card-photo-empty svg {
+  @apply w-[42%];
+}

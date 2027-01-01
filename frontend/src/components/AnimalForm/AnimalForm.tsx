@@ -113,6 +113,17 @@ export function AnimalForm({ animal, submitText, save }: Props) {
               required
             />
           </label>
+          <label className="form-wide">
+            <span className="form-label">Умови передачі</span>
+            <textarea
+              name="transfer_terms"
+              rows={3}
+              maxLength={2000}
+              defaultValue={animal?.transfer_terms ?? ""}
+              placeholder="Наприклад: сітки на вікнах, договір, привеземо самі. Можна лишити порожнім"
+              className="field"
+            />
+          </label>
         </div>
 
         <div className="animal-form-choices">

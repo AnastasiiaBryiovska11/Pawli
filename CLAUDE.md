@@ -5,10 +5,13 @@
 читабельний код без зайвих абстракцій. Працюй за етапами: не роби наступний без її згоди.
 
 ## Стек (затверджено, не змінювати без згоди)
-- Frontend: React + TypeScript, Vite, Tailwind CSS -> Netlify
+- Frontend: React + TypeScript, Create React App (react-scripts 5.0.1), Tailwind CSS 3 -> Netlify
 - Backend: Node.js + Express + TypeScript, REST API -> Render
 - База: PostgreSQL на Supabase; вхід через Supabase Auth, фото в Supabase Storage
-- Лише TypeScript, без JavaScript-файлів
+- Лише TypeScript. Єдиний виняток - `frontend/tailwind.config.js`: Create React App шукає саме `.js`
+- У frontend не оновлювати TypeScript до 5+ і Tailwind до 4+: react-scripts 5.0.1 з ними не працює
+- `overrides` у `frontend/package.json` тримає webpack 5.112.2: версії від 5.114 на Windows дають хибні попередження «written outside of output.path»
+- Порт сайту 5173 задає команда `start` у `frontend/package.json`, адреса backend - в `api/client.ts`. На 5173 налаштовані CORS і вхід через Google
 
 ## Архітектура
 React -> Express -> Supabase. Frontend НЕ звертається до бази напряму.
@@ -19,7 +22,7 @@ React -> Express -> Supabase. Frontend НЕ звертається до бази
   (`pages/Auth`, `pages/Account`), у групи може бути один спільний CSS-файл
 - `backend/src/routes` - адреси API, `services` - логіка й запити до бази, `middleware`
 - `backend/src/data/demo.ts` - демо-дані, працюють, поки не задано ключі Supabase
-- База в Supabase створена за ER-діаграмою v18 (12 таблиць), потім числові коди замінено словами. `database/schema.sql` і `seed.sql` старі,
+- База в Supabase створена за ER-діаграмою v18 (12 таблиць), потім числові коди замінено словами, додано `notifications` і стовпець `animals.transfer_terms`. `database/schema.sql` і `seed.sql` старі,
   тестові дані записує `npm run seed` у backend (`src/seed.ts`)
 - Вхід: `services/auth.ts` і `middleware/auth.ts` у backend, `hooks/useAuth.tsx` у frontend
 - Кабінет: `routes/account.ts` у backend, адреси `/account...` у frontend за `RequireAccount`. Чиї дані показати,
@@ -29,8 +32,17 @@ React -> Express -> Supabase. Frontend НЕ звертається до бази
 - Запити: `services/applications.ts` і `middleware/applicationForm.ts` у backend, `ApplyPage` (подати) і `RequestPage`
   (рішення власника) у frontend. Статус тварини backend виводить із запитів: знайомство чи схвалено - reserved,
   усиновлено - adopted, інакше available. Ім'я й телефон із форми запиту зберігаються в `accounts`
+- Звіти: `services/reports.ts` і `middleware/reportForm.ts` у backend, `ReportPage` у frontend. `mood` - число від 1 (погано) до 5 (чудово),
+  підписи у `lib/format.ts`. До одного запиту можна надіслати кілька звітів, у кожному одне фото за бажанням (`photo_url`)
+- Сповіщення: таблиця `notifications`, `services/notifications.ts` у backend, `NotificationBell` у frontend. Запис створює `notify`
+  після нового запиту, звіту чи зміни статусу. Помилка сповіщення саму дію не зупиняє. Дзвіночок питає backend кожні 30 секунд
 - Фото тварин: `services/photos.ts` кладе файл у bucket `animals` (публічний), а в `animal_photos` пише посилання.
   Форму з файлом розбирає multer у `middleware/animalForm.ts`, там само перевірка полів
+- Умови передачі: необов'язковий текст `animals.transfer_terms`, поле в `AnimalForm`, картка на `AnimalPage` лише коли він є.
+  Поки стовпця в базі немає, `checkTerms` у `services/animals.ts` зберігає тварину без нього
+- Головна: ряд тварин `AnimalSlider` показує до 12 тварин, стрілочки гортають його через `scrollBy()`. Сітка `AnimalGrid` лишається в каталозі й на сторінці притулку
+- Притулки: у списку `GET /api/shelters` є ще фото з Google (`avatar_url`, з auth.users) і типи доступних тварин (`species`).
+  На головній їх показує `ShelterCard`. Окремого поля для фото притулку в базі немає
 - Поля в API називаються як колонки в базі (snake_case)
 - Варіанти в `animals` і `match_answers` лежать у базі англійськими словами (`small`, `flat`), а не числами.
   Набір слів тримає CHECK у базі, підписи українською - у `frontend/src/lib/format.ts`.
@@ -68,13 +80,13 @@ React -> Express -> Supabase. Frontend НЕ звертається до бази
 
 ## Стилі
 - У `className` лише короткі назви класів за змістом (`animal-card-name`), без списків утиліт Tailwind
-- Утиліти Tailwind пишемо в CSS-файлах через `@apply`. Першим рядком такого файлу йде `@reference "../../index.css";`
+- Утиліти Tailwind пишемо в CSS-файлах через `@apply`.
 - Спільне для кількох сторінок (`button`, `card-title`, `animal-grid`, `form-label`, `sand-background`) - у `frontend/src/index.css`.
   Перед новим класом перевір, чи там уже немає такого
 - Назва починається з назви компонента чи сторінки, бо класи діють на весь сайт. CSS-файл імпортуємо останнім
 
 ## Дизайн
-- Макет - файл Figma «Pawli: головна сторінка». Кольори і шрифт (Nunito) - у `frontend/src/index.css`
+- Макет - файл Figma «Pawli: головна сторінка». Кольори і шрифт (Nunito) - у `frontend/tailwind.config.js`
 - Готові частини: `Wave` (хвиля), `EarCard` (картка з вушками), `HeadShape` (силует голови), `Logo`
 - Перенесено: головна, шапка, підвал, `AnimalCard`, вхід, реєстрація, кабінети, «Додати тварину» (редагування має таку саму форму), підбір, сторінка тварини, запити. Решта сторінок ще має стару розмітку
 
@@ -95,7 +107,7 @@ React -> Express -> Supabase. Frontend НЕ звертається до бази
    [x] Додати тварину з фото: `AddAnimalPage`
    [x] Сторінка одного запиту: `RequestPage`
    [x] Редагування тварини: `EditAnimalPage`, поля спільні з додаванням у `components/AnimalForm`
-7. [ ] Звіти про адаптацію
+7. [x] Звіти про адаптацію: `ReportPage`, власник бачить їх на `RequestPage`
 8. [ ] Тестування, Netlify і Render
 9. [ ] Записка, діаграми, презентація
 

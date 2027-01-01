@@ -1,5 +1,4 @@
 /* Логотип */
-@reference "../../index.css";
 
 .logo {
   @apply shrink-0 rounded-full;

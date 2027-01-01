@@ -24,6 +24,8 @@ export function GoogleCallbackPage() {
       return;
     }
     signIn("/auth/google/finish", { code, verifier }).catch((err: Error) => setError(err.message));
+    // Код від Google діє один раз, тому ефект запускаємо лише під час відкриття сторінки
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (account) return <Navigate to="/account" replace />;

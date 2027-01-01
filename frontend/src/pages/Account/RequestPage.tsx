@@ -8,7 +8,7 @@ import { Message } from "../../components/Message/Message";
 import { ApplicationBadge } from "../../components/StatusBadge/StatusBadge";
 import { useApi } from "../../hooks/useApi";
 import { useForm } from "../../hooks/useForm";
-import { formatAnswers, formatDay, formatMeeting, toDateTimeInput } from "../../lib/format";
+import { formatAnswers, formatDay, formatMeeting, formatReport, toDateTimeInput } from "../../lib/format";
 import type { ApplicationDetails } from "../../types";
 import "./RequestPage.css";
 
@@ -51,6 +51,7 @@ export function RequestPage() {
             {/* Після 5, 6 і 7 (усиновлено, відхилено, скасовано) змінити вже нічого не можна */}
             {status.id < ADOPTED ? <DecisionForm request={request} /> : <FinalDecision request={request} />}
           </EarCard>
+          {status.id === ADOPTED && <Reports request={request} />}
         </div>
       </div>
     </>
@@ -107,6 +108,27 @@ function Person({ request }: { request: ApplicationDetails }) {
         </ul>
       </section>
     </div>
+  );
+}
+
+/** Звіти про адаптацію: як тварині в новому домі. Найновіший угорі. */
+function Reports({ request: { user, reports } }: { request: ApplicationDetails }) {
+  return (
+    <section className="request-reports">
+      <h2 className="card-title">Звіти про адаптацію</h2>
+      {reports.length === 0 && <p className="request-reports-empty">{user.name} ще не розповідає, як справи.</p>}
+      <ul>
+        {reports.map((report) => (
+          <li key={report.id} className="sand-line request-report">
+            {report.photo_url && <img src={report.photo_url} alt="Фото зі звіту" className="request-report-photo" />}
+            <div className="request-report-text">
+              <h3 className="request-report-title">{formatReport(report)}</h3>
+              <p>{report.description}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

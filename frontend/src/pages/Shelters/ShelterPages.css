@@ -1,5 +1,4 @@
 /* Список притулків і сторінка одного притулку */
-@reference "../../index.css";
 
 .shelters {
   @apply mt-8 divide-y divide-line border-y border-line;

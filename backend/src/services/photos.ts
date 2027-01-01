@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { db } from "./auth.js";
 
-// Самі файли лежать у Supabase Storage, а в таблиці animal_photos є лише посилання на них.
+// Самі файли лежать у Supabase Storage, а в таблицях animal_photos і adaptation_reports є лише посилання на них.
 const BUCKET = "animals";
 
 /** Дозволені формати і розширення файлу для кожного. */
@@ -34,6 +34,15 @@ async function upload(path: string, photo: Photo) {
     ({ error } = await send());
   }
   if (error) throw error;
+}
+
+/** Зберігає фото до звіту про адаптацію. remove прибирає файл, якщо сам звіт не записався. */
+export async function uploadReportPhoto(applicationId: number, photo: Photo) {
+  const path = `reports/${applicationId}/${randomUUID()}.${PHOTO_TYPES[photo.mimetype]}`;
+  await upload(path, photo);
+
+  const storage = db().storage.from(BUCKET);
+  return { url: storage.getPublicUrl(path).data.publicUrl, remove: () => storage.remove([path]) };
 }
 
 async function getMainPhoto(animalId: number) {

@@ -1,5 +1,4 @@
 /* Тварини, які визирають з-за коричневого пагорба */
-@reference "../../index.css";
 
 .animals-hill {
   @apply flex items-end justify-center gap-4 sm:gap-8;

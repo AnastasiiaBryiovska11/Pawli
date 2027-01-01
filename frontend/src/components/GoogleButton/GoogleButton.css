@@ -1,12 +1,19 @@
 /* Кнопка входу через Google */
-@reference "../../index.css";
 
 .google-button {
-  @apply inline-flex items-center gap-3 pl-4 text-xl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-left: 16px;
+  font-size: 20px;
 }
+
+/* Біле коло з емблемою: кольорову емблему Google дозволяє ставити лише на біле тло */
 .google-button-logo {
-  @apply grid size-8 place-items-center rounded-full bg-white;
-}
-.google-button-logo svg {
-  @apply size-5;
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border-radius: 50%;
+  background: white;
 }

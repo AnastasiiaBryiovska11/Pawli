@@ -1,4 +1,4 @@
-import type { ActivityLevel, Animal, MatchAnswers, Sex, Size } from "../types";
+import type { ActivityLevel, Animal, MatchAnswers, Mood, Notification, Report, Sex, Size } from "../types";
 
 const rules = new Intl.PluralRules("uk");
 
@@ -41,6 +41,18 @@ export function formatSpecies(name: string, sex: Sex): string {
   return name === "Кіт" && sex === "female" ? "кішка" : name.toLowerCase();
 }
 
+const speciesPlural: Record<string, string> = { dog: "собаки", cat: "коти", rabbit: "кролики", parrot: "папуги" };
+
+/** Кого віддає притулок: "Собаки й коти", "Собаки, коти й кролики" */
+export function formatSpeciesList(codes: string[]): string {
+  // Порядок беремо зі списку вище, щоб у всіх притулків він був однаковий
+  const names = Object.keys(speciesPlural).filter((code) => codes.includes(code)).map((code) => speciesPlural[code]);
+  if (names.length === 0) return "Зараз тварин немає";
+  const last = names.pop()!;
+  const text = names.length > 0 ? `${names.join(", ")} й ${last}` : last;
+  return text[0].toUpperCase() + text.slice(1);
+}
+
 /** Хто віддає тварину: "Притулок «Теплий дім», Львів" або "Віддає: Олена, Київ" */
 export function formatOwner({ role, name, city }: Animal["owner"]): string {
   const owner = role === "shelter" ? `Притулок «${name}»` : `Віддає: ${name}`;
@@ -51,11 +63,28 @@ export function formatOwner({ role, name, city }: Animal["owner"]): string {
 export const formatDay = (date: string) =>
   new Date(date).toLocaleDateString("uk", { day: "numeric", month: "long" });
 
+// Як тварина звикає до нового дому. У базі лежить число від 1 до 5
+const moods: Record<Mood, string> = { 1: "Погано", 2: "Важко", 3: "Звикає", 4: "Добре", 5: "Чудово" };
+export const moodOptions = toOptions(moods);
+
+/** Коротко про звіт: "20 грудня, звикає" */
+export const formatReport = ({ created_at, mood }: Report) => `${formatDay(created_at)}, ${moods[mood].toLowerCase()}`;
+
+/** День і час: "9 січня, 12:00" */
+export const formatDayTime = (date: string) =>
+  `${formatDay(date)}, ${new Date(date).toLocaleTimeString("uk", { hour: "2-digit", minute: "2-digit" })}`;
+
+/** Текст сповіщення: що сталося і з якою твариною */
+export function formatNotification({ type, status, application: { user, animal } }: Notification): string {
+  if (type === "new_request") return `${user.name} хоче забрати тварину «${animal.name}»`;
+  if (type === "new_report") return `${user.name} розповідає, як звикає «${animal.name}»`;
+  return `Твій запит на тварину «${animal.name}»: ${status?.name.toLowerCase()}`;
+}
+
 /** Час знайомства: "Субота, 9 січня, 12:00" */
 export function formatMeeting(date: string): string {
   const weekday = new Date(date).toLocaleDateString("uk", { weekday: "long" });
-  const time = new Date(date).toLocaleTimeString("uk", { hour: "2-digit", minute: "2-digit" });
-  return `${weekday[0].toUpperCase()}${weekday.slice(1)}, ${formatDay(date)}, ${time}`;
+  return `${weekday[0].toUpperCase()}${weekday.slice(1)}, ${formatDayTime(date)}`;
 }
 
 /** Час із бази для поля з календарем: "2027-01-09T12:00" за годинником на цьому комп'ютері */

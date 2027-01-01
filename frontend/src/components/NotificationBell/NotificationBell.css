@@ -1,0 +1,43 @@
+/* Дзвіночок у шапці і список сповіщень */
+
+.bell-button {
+  @apply relative cursor-pointer rounded-full p-2 transition-transform hover:scale-105 motion-reduce:transition-none;
+}
+.bell-icon {
+  @apply h-10 w-auto;
+}
+/* Кількість непрочитаних */
+.bell-count {
+  @apply absolute right-0 top-0 min-w-6 rounded-full bg-berry px-1.5 text-center text-sm/6 font-extrabold text-white;
+}
+
+/* Список стоїть під шапкою праворуч. На телефоні він не ширший за екран */
+.bell-panel {
+  @apply absolute right-0 top-full z-20 mt-2 w-[min(25rem,calc(100vw-2.5rem))];
+  @apply rounded-[2rem] border-2 border-brown bg-white p-5;
+}
+.bell-top {
+  @apply flex flex-wrap items-baseline justify-between gap-x-4;
+}
+.bell-title {
+  @apply text-2xl leading-tight sm:text-2xl sm:leading-tight;
+}
+.bell-read-all {
+  @apply text-base;
+}
+.bell-empty {
+  @apply mt-3;
+}
+.bell-list {
+  @apply mt-3 grid max-h-96 gap-2 overflow-y-auto;
+}
+.bell-item {
+  @apply block rounded-3xl px-4 py-3 text-base leading-snug [overflow-wrap:anywhere] hover:bg-beige;
+}
+/* Непрочитане */
+.bell-item-new {
+  @apply bg-sand font-extrabold hover:bg-sand;
+}
+.bell-time {
+  @apply mt-1 block text-sm font-semibold;
+}

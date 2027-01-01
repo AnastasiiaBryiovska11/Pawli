@@ -1,5 +1,4 @@
 /* Питання з кнопками в один рядок */
-@reference "../../index.css";
 
 .choice-row {
   @apply grid items-center gap-x-6 gap-y-2 sm:grid-cols-[232px_1fr];

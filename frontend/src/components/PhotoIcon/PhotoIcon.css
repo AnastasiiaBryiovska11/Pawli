@@ -1,0 +1,8 @@
+/* Білий значок картинки на місці, де ще немає фото */
+
+.photo-icon {
+  @apply w-1/4 fill-none stroke-white stroke-[4];
+}
+.photo-icon circle {
+  @apply fill-white stroke-none;
+}

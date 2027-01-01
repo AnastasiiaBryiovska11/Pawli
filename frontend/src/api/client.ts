@@ -1,6 +1,7 @@
 import type { Session } from "../types";
 
-const BASE_URL = import.meta.env.VITE_API_URL ?? "";
+// Адреса backend: на Netlify її задає змінна, на своєму комп'ютері це порт 3000
+const BASE_URL = process.env.REACT_APP_API_URL ?? "http://localhost:3000";
 const SESSION_KEY = "pawli-session";
 
 // Токени зберігаємо в браузері, щоб після оновлення сторінки не входити знову.

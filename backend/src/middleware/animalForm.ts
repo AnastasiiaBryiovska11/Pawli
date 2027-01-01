@@ -58,5 +58,6 @@ export function animalData(body: Body): NewAnimal {
     good_with_children: yesNoUnknown(body, "good_with_children", "Ладнає з дітьми"),
     good_with_pets: yesNoUnknown(body, "good_with_pets", "Ладнає з тваринами"),
     has_special_needs: yesNo(body, "has_special_needs", "Особливий догляд"),
+    transfer_terms: optional(body?.transfer_terms),
   };
 }

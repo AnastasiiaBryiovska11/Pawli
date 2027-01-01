@@ -5,8 +5,8 @@ import "./AuthCard.css";
 
 interface Props {
   title: string;
-  /** Хто визирає з-за картки */
-  animal: "cat" | "dog";
+  /** Хто визирає з-за картки: назва малюнка в public/animals, така сама, як код типу тварини */
+  animal: string;
   /** Ширина картки, самі розміри в AuthCard.css */
   width: "small" | "medium" | "large" | "wide";
   children: ReactNode;

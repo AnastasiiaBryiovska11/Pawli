@@ -1,5 +1,4 @@
 /* Запит на усиновлення і «Запит надіслано» */
-@reference "../../index.css";
 
 /* Форма ліворуч, картка тварини праворуч */
 .apply-columns {
@@ -18,7 +17,7 @@
   @apply size-37 rounded-full;
 }
 .apply-animal-name {
-  @apply mt-3 wrap-anywhere;
+  @apply mt-3 [overflow-wrap:anywhere];
 }
 .apply-next-title {
   @apply mt-5 text-xl font-extrabold;

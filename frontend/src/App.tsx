@@ -48,8 +48,8 @@ export function App() {
           <Route path="animals" element={<AccountAnimalsPage />} />
           <Route path="animals/new" element={<AddAnimalPage />} />
           <Route path="animals/:id" element={<EditAnimalPage />} />
+          <Route path="applications/:id/report" element={<ReportPage />} />
           <Route path="requests/:id" element={<RequestPage />} />
-          <Route path="report" element={<ReportPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>
