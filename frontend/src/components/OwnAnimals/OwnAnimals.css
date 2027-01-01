@@ -10,13 +10,13 @@
   @apply mt-9;
 }
 .own-animal {
-  @apply text-center;
+  @apply min-w-0 text-center max-sm:text-base;
 }
 .own-animal-photo {
   @apply mx-auto max-w-60;
 }
 .own-animal-name {
-  @apply mt-3;
+  @apply mt-3 [overflow-wrap:anywhere] max-sm:text-2xl;
 }
 .own-animal-info {
   @apply mb-2;

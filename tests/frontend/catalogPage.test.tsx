@@ -51,6 +51,16 @@ test("фільтри потрапляють в адресу сторінки і 
   await waitFor(() => expect(callsTo("GET /animals?search=М")).toHaveLength(1));
 });
 
+test("на телефоні кнопка відкриває фільтри і показує, скільки їх вибрано", async () => {
+  const person = openSite("/animals?species=dog&city=Львів", null, {
+    "GET /animals?species=dog&city=Львів": [],
+  });
+  const button = await screen.findByRole("button", { name: "Фільтри: 2" });
+  expect(button).toHaveAttribute("aria-expanded", "false");
+  await person.click(button);
+  expect(screen.getByRole("button", { name: "Сховати фільтри" })).toHaveAttribute("aria-expanded", "true");
+});
+
 test("посилання з фільтром відкриває вже відфільтрований каталог", async () => {
   openSite("/animals?species=cat&children=true", null, { "GET /animals?species=cat&children=true": [] });
   expect(await screen.findByLabelText("Коти")).toBeChecked();

@@ -1,7 +1,7 @@
 /* Пісочна смуга з хвилями вгорі кабінету, сторінки притулку й людини */
 
 .account-header {
-  @apply flex flex-wrap items-center justify-between gap-8 py-4 lg:flex-nowrap;
+  @apply flex flex-wrap items-center justify-between gap-5 py-4 sm:gap-8 lg:flex-nowrap;
 }
 .account-header-text {
   @apply min-w-0;

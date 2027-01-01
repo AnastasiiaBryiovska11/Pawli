@@ -55,6 +55,10 @@
   .pill-group {
     @apply flex flex-wrap gap-3;
   }
+  /* На телефоні кнопки вужчі, щоб в один рядок їх стало більше */
+  .pill-group .pill {
+    @apply max-sm:px-4 max-sm:text-base;
+  }
 
   /* Текст */
   .text-link {
@@ -94,7 +98,7 @@
     @apply mt-4;
   }
   .fact {
-    @apply grid grid-cols-[9rem_1fr] gap-4 py-3.5 font-extrabold sm:grid-cols-[204px_1fr];
+    @apply grid grid-cols-[7rem_1fr] gap-3 py-3.5 font-extrabold max-sm:text-base sm:grid-cols-[204px_1fr] sm:gap-4;
   }
   /* Довга пошта чи текст без пробілів переноситься і не виходить за край */
   .fact dd {
@@ -103,7 +107,7 @@
 
   /* Тварини */
   .animal-grid {
-    @apply grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4;
+    @apply grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-8 sm:gap-y-12 lg:grid-cols-4;
   }
   .animal-grid-three {
     @apply lg:grid-cols-3;

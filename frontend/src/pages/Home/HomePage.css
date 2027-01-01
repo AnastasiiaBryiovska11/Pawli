@@ -92,13 +92,14 @@
   @apply pt-6 pb-14;
 }
 .steps-list {
-  @apply mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4;
+  @apply mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-4;
 }
+/* На телефоні голова стоїть ліворуч від тексту, на ширшому екрані над ним */
 .step {
-  @apply relative;
+  @apply relative max-sm:grid max-sm:grid-cols-[8.25rem_1fr] max-sm:gap-x-5;
 }
 .step-top {
-  @apply flex h-39 items-end;
+  @apply flex items-end max-sm:row-span-2 max-sm:justify-center sm:h-39;
 }
 .step-head {
   @apply flex items-center justify-center text-5xl font-black;
@@ -116,7 +117,7 @@
   @apply h-33 w-32 bg-[#ffcf9c] pt-7;
 }
 .step-title {
-  @apply mt-5 text-2xl leading-tight font-black;
+  @apply text-2xl leading-tight font-black max-sm:self-end sm:mt-5;
 }
 .step-text {
   @apply mt-1.5 max-w-64;

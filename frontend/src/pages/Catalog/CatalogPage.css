@@ -2,7 +2,7 @@
 
 /* Пісочна смуга: ліворуч заголовок, праворуч пошук і підбір */
 .catalog-header {
-  @apply grid items-center gap-8 py-2 lg:grid-cols-[1fr_520px];
+  @apply grid items-center gap-5 py-2 sm:gap-8 lg:grid-cols-[1fr_520px];
 }
 .catalog-title {
   @apply mt-3 sm:text-6xl xl:text-7xl;
@@ -11,7 +11,7 @@
   @apply mt-3 min-h-8 text-xl;
 }
 .catalog-tools {
-  @apply grid justify-items-start gap-6 lg:justify-items-end;
+  @apply grid justify-items-start gap-4 sm:gap-6 lg:justify-items-end;
 }
 .catalog-search {
   @apply flex w-full items-center gap-4 rounded-full bg-white px-7;
@@ -26,10 +26,17 @@
 
 /* Ліворуч фільтри, праворуч тварини. На телефоні фільтри стоять над тваринами */
 .catalog {
-  @apply grid items-start gap-12 lg:grid-cols-[264px_1fr];
+  @apply grid items-start gap-7 sm:gap-12 lg:grid-cols-[264px_1fr];
 }
 .catalog-filters .ear-card-content {
   @apply px-8 pt-18 pb-10;
+}
+/* На телефоні фільтри відкриває кнопка, щоб тварин було видно одразу */
+.catalog-filters-button {
+  @apply w-full sm:hidden;
+}
+.catalog-filters-closed {
+  @apply max-sm:hidden;
 }
 /* На телефоні дві колонки: у першій тип, у другій стать і місто */
 .catalog-filters-list {
@@ -59,7 +66,7 @@
 
 /* Стрілочку малюємо самі, бо в кожному браузері вона своя */
 .catalog-city {
-  @apply w-full cursor-pointer appearance-none truncate rounded-full bg-white bg-no-repeat py-2.5 pl-5 pr-10;
+  @apply w-full cursor-pointer appearance-none truncate rounded-full bg-white bg-no-repeat py-2.5 pl-4 pr-8 sm:pl-5 sm:pr-10;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23593a24' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5.5l5 5 5-5'/%3E%3C/svg%3E");
   background-position: right 1rem center;
 }

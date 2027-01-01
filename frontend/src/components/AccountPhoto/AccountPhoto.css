@@ -4,13 +4,13 @@
   @apply size-14 rounded-[50%] object-cover;
 }
 .account-photo-large {
-  @apply h-61 w-67;
+  @apply h-36 w-40 sm:h-61 sm:w-67;
 }
 
 /* Замість великого фото, якщо його немає */
 .account-photo-empty {
-  @apply grid h-61 w-67 place-items-center rounded-[50%] bg-sky text-white;
+  @apply grid h-36 w-40 place-items-center sm:h-61 sm:w-67 rounded-[50%] bg-sky text-white;
 }
 .account-photo-empty-icon {
-  @apply scale-[2];
+  @apply scale-125 sm:scale-[2];
 }
