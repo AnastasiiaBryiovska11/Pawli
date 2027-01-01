@@ -12,7 +12,7 @@ import "./Layout.css";
 const headerLinks = [
   { to: "/animals", label: "Тварини" },
   { to: "/match", label: "Підбір" },
-  { to: "/shelters", label: "Притулки" },
+  //{ to: "/shelters", label: "Притулки" },
 ];
 // У підвалі ще й кабінет: у шапці на нього веде фото людини
 const footerLinks = [...headerLinks, { to: "/account", label: "Мій кабінет" }];

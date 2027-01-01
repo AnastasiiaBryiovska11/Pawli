@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["jest", "node"],
+    "paths": {
+      "react": ["../frontend/node_modules/@types/react"],
+      "react/*": ["../frontend/node_modules/@types/react/*"],
+      "react-router-dom": ["../frontend/node_modules/react-router-dom"]
+    }
+  },
+  "include": ["backend", "frontend", "../frontend/src/react-app-env.d.ts"]
+}

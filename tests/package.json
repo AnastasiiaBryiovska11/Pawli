@@ -1,0 +1,114 @@
+{
+  "name": "pawli-tests",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "jest",
+    "test:backend": "jest --selectProjects backend",
+    "test:frontend": "jest --selectProjects frontend",
+    "coverage": "jest --coverage",
+    "types": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.0",
+    "@babel/preset-env": "^7.29.0",
+    "@babel/preset-react": "^7.28.0",
+    "@babel/preset-typescript": "^7.28.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/jest": "^30.0.0",
+    "@types/supertest": "^7.2.0",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "supertest": "^7.3.2",
+    "typescript": "^5.9.3"
+  },
+  "jest": {
+    "rootDir": "..",
+    "projects": [
+      {
+        "displayName": "backend",
+        "rootDir": "..",
+        "roots": [
+          "<rootDir>/tests/backend"
+        ],
+        "testEnvironment": "node",
+        "transform": {
+          "\\.tsx?$": [
+            "babel-jest",
+            {
+              "presets": [
+                [
+                  "@babel/preset-env",
+                  {
+                    "targets": {
+                      "node": "current"
+                    }
+                  }
+                ],
+                "@babel/preset-typescript"
+              ]
+            }
+          ]
+        },
+        "moduleNameMapper": {
+          "config/supabase\\.js$": "<rootDir>/tests/backend/helpers/fakeSupabase.ts",
+          "^(\\.{1,2}/.*)\\.js$": "$1"
+        },
+        "setupFiles": [
+          "<rootDir>/tests/backend/helpers/noNetwork.ts"
+        ]
+      },
+      {
+        "displayName": "frontend",
+        "rootDir": "..",
+        "roots": [
+          "<rootDir>/tests/frontend"
+        ],
+        "testEnvironment": "jsdom",
+        "transform": {
+          "\\.tsx?$": [
+            "babel-jest",
+            {
+              "presets": [
+                [
+                  "@babel/preset-env",
+                  {
+                    "targets": {
+                      "node": "current"
+                    }
+                  }
+                ],
+                [
+                  "@babel/preset-react",
+                  {
+                    "runtime": "automatic"
+                  }
+                ],
+                "@babel/preset-typescript"
+              ]
+            }
+          ]
+        },
+        "moduleNameMapper": {
+          "\\.css$": "<rootDir>/tests/frontend/helpers/emptyStyles.ts",
+          "^(react|react-dom|react-router-dom)(/.*)?$": "<rootDir>/frontend/node_modules/$1$2"
+        },
+        "setupFilesAfterEnv": [
+          "<rootDir>/tests/frontend/helpers/setup.ts"
+        ]
+      }
+    ],
+    "collectCoverageFrom": [
+      "backend/src/**/*.ts",
+      "frontend/src/**/*.{ts,tsx}",
+      "!**/*.d.ts"
+    ],
+    "coverageProvider": "v8",
+    "coverageReporters": [
+      "text"
+    ]
+  }
+}
