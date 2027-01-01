@@ -22,8 +22,8 @@ React -> Express -> Supabase. Frontend НЕ звертається до бази
   (`pages/Auth`, `pages/Account`), у групи може бути один спільний CSS-файл
 - `backend/src/routes` - адреси API, `services` - логіка й запити до бази, `middleware`
 - `backend/src/data/demo.ts` - демо-дані, працюють, поки не задано ключі Supabase
-- База в Supabase створена за ER-діаграмою v18 (12 таблиць), потім числові коди замінено словами, додано `notifications` і стовпці `animals.transfer_terms` та `accounts.photo_url`. `database/schema.sql` і `seed.sql` старі,
-  тестові дані записує `npm run seed` у backend (`src/seed.ts`)
+- База в Supabase створена за ER-діаграмою v18 (12 таблиць), потім числові коди замінено словами, додано `notifications` і стовпці `animals.transfer_terms` та `accounts.photo_url`. Для нової бази все це
+  вже є в `database/schema.sql` (таблиці) і `seed.sql` (довідники), тестові притулки й тварин записує `npm run seed` у backend (`src/seed.ts`)
 - Вхід: `services/auth.ts` і `middleware/auth.ts` у backend, `hooks/useAuth.tsx` у frontend
 - Кабінет: `routes/account.ts` у backend, адреси `/account...` у frontend за `RequireAccount`. Чиї дані показати,
   backend визначає за токеном. Вигляд `/account` залежить від ролі
@@ -57,6 +57,9 @@ React -> Express -> Supabase. Frontend НЕ звертається до бази
   Мотивацію із запитів і відповіді підбору адміну не віддаємо
 - Незатверджені й заблоковані притулки: `listClosedShelterIds` у `services/shelters.ts`, за ним `services/animals.ts` прибирає їхніх тварин
   з каталогу, підбору і сторінки тварини. Приховування тварини - `animals.status` = hidden, після повернення статус рахує `getAnimalStatus`
+- Тести: окрема папка `tests` зі своїм `package.json` (Jest 30, Supertest, React Testing Library), запуск `npm test` у ній. Базу замінює
+  `tests/backend/helpers/fakeSupabase.ts`: після нових таблиць, стовпців чи видів запитів до Supabase його треба доповнити.
+  Babel лишати 7: версія 8 потребує новішого Node.js. Опис - `tests/README.md`
 - Поля в API називаються як колонки в базі (snake_case)
 - Варіанти в `animals` і `match_answers` лежать у базі англійськими словами (`small`, `flat`), а не числами.
   Набір слів тримає CHECK у базі, підписи українською - у `frontend/src/lib/format.ts`.
@@ -124,6 +127,7 @@ React -> Express -> Supabase. Frontend НЕ звертається до бази
    [x] Кабінет адміна: `AdminPage`, `AdminSheltersPage`, `AdminAnimalsPage`
 7. [x] Звіти про адаптацію: `ReportPage`, власник бачить їх на `RequestPage`
 8. [ ] Тестування, Netlify і Render
+   [x] Автоматичні тести: папка `tests`
 9. [ ] Записка, діаграми, презентація
 
 ## Вимоги викладача, які не можна зламати

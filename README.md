@@ -31,8 +31,9 @@ npm start
 ## Підключення Supabase
 
 1. Створи проєкт на supabase.com.
-2. У SQL Editor створи 12 таблиць за ER-діаграмою v18, потім виконай SQL, який замінює числові коди словами,
-   SQL, який створює таблицю сповіщень `notifications`, і SQL, який додає в `animals` стовпець `transfer_terms`.
+2. У SQL Editor встав вміст файлу `database/schema.sql` і натисни Run: він створить 13 таблиць.
+   Потім так само запусти `database/seed.sql`: він заповнить довідники (ролі, типи тварин, статуси запитів).
+   Ці файли лише для нової порожньої бази. У базі, де таблиці вже є, їх запускати не треба.
 3. У папці `backend` скопіюй `.env.example` у `.env`, встав адресу проєкту і секретний ключ.
 4. Перезапусти backend. У терміналі має з'явитися «Дані: Supabase».
 5. Додай тестові притулки й тварин: `npm run seed пароль` у папці `backend`.
@@ -61,6 +62,17 @@ returning name, role;
 
 Порт сайту 5173 записаний у команді `start` у `frontend/package.json`, бо порт 3000 займає backend.
 На Netlify адресу backend задає змінна `REACT_APP_API_URL`.
+
+## Тести
+
+```
+cd tests
+npm install
+npm test
+```
+
+Перед цим має бути виконано `npm install` у `backend` і `frontend`. До бази Supabase тести не звертаються.
+Що саме вони перевіряють, описано в `tests/README.md`.
 
 ## API
 
