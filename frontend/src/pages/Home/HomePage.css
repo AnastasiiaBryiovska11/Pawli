@@ -60,7 +60,7 @@
   @apply pt-6 pb-16;
 }
 .waiting-top {
-  @apply mb-9 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3;
+  @apply mb-6 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3;
 }
 
 /* «Не вгадуй. Порівняй» */
@@ -133,16 +133,8 @@
   @apply pt-6 pb-24;
 }
 .home-shelters-list {
-  @apply mt-9 grid gap-8 md:grid-cols-2 lg:grid-cols-3;
-}
-.home-shelter-city {
-  @apply mt-1 font-extrabold;
-}
-.home-shelter-text {
-  @apply mt-1;
-}
-.home-shelter-link {
-  @apply mt-4 inline-block;
+  /* Фото виступає над карткою, тому між рядами більший відступ */
+  @apply mt-14 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3;
 }
 
 /* Останній заклик: тварини визирають з-за пагорба */

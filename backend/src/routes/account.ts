@@ -4,9 +4,12 @@ import { applicationDecision } from "../middleware/applicationForm.js";
 import { requireAccount, requireAuth } from "../middleware/auth.js";
 import { checkLength, HttpError, optional, parseId, text } from "../middleware/errors.js";
 import { matchAnswers } from "../middleware/matchForm.js";
+import { newReport } from "../middleware/reportForm.js";
 import { type AccountData, getAnswers, saveAnswers, updateAccount } from "../services/account.js";
 import { createAnimal, getOwnAnimal, listOwnAnimals, updateAnimal } from "../services/animals.js";
-import { decide, getReceived, listReceived, listSent } from "../services/applications.js";
+import { decide, getReceived, getSent, listReceived, listSent } from "../services/applications.js";
+import { listNotifications, markRead } from "../services/notifications.js";
+import { createReport } from "../services/reports.js";
 import type { Account } from "../types.js";
 
 // Особистий кабінет. Чиї дані показати, визначаємо за токеном, а не за адресою,
@@ -36,6 +39,19 @@ accountRouter.put("/", async (req, res) => {
 // GET /api/account/applications - запити, які надіслала ця людина
 accountRouter.get("/applications", async (_req, res) => {
   res.json(await listSent(res.locals.account.id));
+});
+
+// GET /api/account/applications/5 - один свій запит із твариною і звітами
+accountRouter.get("/applications/:id", async (req, res) => {
+  res.json(await getSent(res.locals.account.id, parseId(req.params.id)));
+});
+
+// POST /api/account/applications/5/reports - звіт про адаптацію. Фото необов'язкове
+accountRouter.post("/applications/:id/reports", readPhoto, async (req, res) => {
+  const userId = res.locals.account.id;
+  const id = parseId(req.params.id);
+  await createReport(userId, id, newReport(req.body), req.file);
+  res.status(201).json(await getSent(userId, id));
 });
 
 // GET /api/account/requests - запити, які надіслали на її тварин
@@ -78,6 +94,25 @@ accountRouter.put("/animals/:id", readPhoto, async (req, res) => {
   const id = parseId(req.params.id);
   await updateAnimal(ownerId, id, animalData(req.body), req.file);
   res.json(await getOwnAnimal(ownerId, id));
+});
+
+// GET /api/account/notifications - останні сповіщення для дзвіночка
+accountRouter.get("/notifications", async (_req, res) => {
+  res.json(await listNotifications(res.locals.account.id));
+});
+
+// PUT /api/account/notifications/read - позначити прочитаними всі
+accountRouter.put("/notifications/read", async (_req, res) => {
+  const { id } = res.locals.account;
+  await markRead(id);
+  res.json(await listNotifications(id));
+});
+
+// PUT /api/account/notifications/5/read - позначити прочитаним одне
+accountRouter.put("/notifications/:id/read", async (req, res) => {
+  const { id } = res.locals.account;
+  await markRead(id, parseId(req.params.id));
+  res.json(await listNotifications(id));
 });
 
 // GET /api/account/answers - відповіді для підбору або null

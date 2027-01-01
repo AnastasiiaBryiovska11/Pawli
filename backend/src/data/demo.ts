@@ -28,11 +28,11 @@ export const shelters: Required<Shelter>[] = [
 ];
 
 // s - номер типу, h - номер притулку зі списків вище
-type Row = Omit<Animal, "species" | "owner" | "photos" | "status"> & { s: number; h: number };
+type Row = Omit<Animal, "species" | "owner" | "photos" | "status" | "transfer_terms"> & { s: number; h: number; transfer_terms?: string };
 
 const rows: Row[] = [
   { id: 1, s: 1, h: 1, name: "Барні", breed: "Метис лабрадора", sex: "male", birth_date: "2023-04-10", color: "Палевий", size: "large", vaccinated: true, sterilized: true, description: "Барні чекає на родину понад пів року. Товариський, любить гратися з м'ячем і довго гуляти. Знає команди «сидіти» і «поруч».", activity_level: "high", indoor: true, trained: true, good_with_children: true, good_with_pets: true, has_special_needs: false },
-  { id: 2, s: 2, h: 1, name: "Мурка", breed: null, sex: "female", birth_date: "2021-08-01", color: "Сіра", size: "small", vaccinated: true, sterilized: true, description: "Мурка спокійна й любить тишу. Звикла до життя у квартирі й охайно користується лотком.", activity_level: "low", indoor: true, trained: true, good_with_children: true, good_with_pets: false, has_special_needs: false },
+  { id: 2, s: 2, h: 1, name: "Мурка", breed: null, sex: "female", birth_date: "2021-08-01", color: "Сіра", size: "small", vaccinated: true, sterilized: true, description: "Мурка спокійна й любить тишу. Звикла до життя у квартирі й охайно користується лотком.", activity_level: "low", indoor: true, trained: true, good_with_children: true, good_with_pets: false, has_special_needs: false, transfer_terms: "Лише у квартиру з сітками на вікнах. Підписуємо договір, привозимо самі." },
   { id: 3, s: 1, h: 2, name: "Грім", breed: "Німецька вівчарка", sex: "male", birth_date: "2020-02-15", color: "Чорно-рудий", size: "large", vaccinated: true, sterilized: false, description: "Грім відданий, але насторожений до незнайомців. Потребує подвір'я і господаря, який уже мав великих собак.", activity_level: "high", indoor: false, trained: true, good_with_children: false, good_with_pets: false, has_special_needs: false },
   { id: 4, s: 2, h: 2, name: "Сірко", breed: "Метис британця", sex: "male", birth_date: "2025-05-20", color: "Сірий", size: "small", vaccinated: true, sterilized: false, description: "Молодий допитливий кіт, якого знайшли біля школи. Здоровий і щеплений.", activity_level: "medium", indoor: true, trained: true, good_with_children: true, good_with_pets: true, has_special_needs: false },
   { id: 5, s: 3, h: 3, name: "Пушинка", breed: "Карликовий кролик", sex: "female", birth_date: "2025-01-12", color: "Біла", size: "small", vaccinated: true, sterilized: false, description: "Пушинка лагідна і трохи полохлива. Їсть із рук, любить щодня бігати по кімнаті.", activity_level: "medium", indoor: true, trained: null, good_with_children: true, good_with_pets: false, has_special_needs: false },
@@ -43,6 +43,8 @@ const rows: Row[] = [
 export const animals: Animal[] = rows.map(({ s, h, ...row }) => {
   const { id, name, city } = shelters[h - 1];
   return {
+    // Умови передачі є не в усіх, у решти буде null
+    transfer_terms: null,
     ...row,
     status: "available",
     species: species[s - 1],

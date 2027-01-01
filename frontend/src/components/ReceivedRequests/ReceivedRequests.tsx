@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useApi } from "../../hooks/useApi";
-import { formatDay } from "../../lib/format";
+import { formatDay, formatReport } from "../../lib/format";
 import type { Application } from "../../types";
 import { AnimalPhoto } from "../AnimalPhoto/AnimalPhoto";
 import { Message } from "../Message/Message";
@@ -50,12 +50,13 @@ export function ReceivedRequests() {
 
       {shown.length === 0 && <Message>Запитів із таким статусом немає.</Message>}
       <ul>
-        {shown.map(({ id, animal, user, status, match_percent, created_at }) => (
+        {shown.map(({ id, animal, user, status, match_percent, created_at, reports }) => (
           <li key={id} className="sand-line request">
             <AnimalPhoto animal={animal} className="request-photo" />
             <div className="request-text">
               <h3 className="request-name">{animal.name}</h3>
               <p className="request-user">{status.id === 5 ? `Новий дім: ${user.name}` : `${user.name} хоче забрати`}</p>
+              {reports[0] && <p>Останній звіт: {formatReport(reports[0])}</p>}
             </div>
             {/* На телефоні це один рядок під ім'ям, на широкому екрані окремі колонки */}
             <div className="request-details">

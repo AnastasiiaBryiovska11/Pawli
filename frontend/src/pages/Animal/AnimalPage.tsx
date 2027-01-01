@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { AnimalPhoto } from "../../components/AnimalPhoto/AnimalPhoto";
+import { EarCard } from "../../components/EarCard/EarCard";
 import { MatchBadge } from "../../components/MatchBadge/MatchBadge";
 import { Message } from "../../components/Message/Message";
 import { OwnerCard } from "../../components/OwnerCard/OwnerCard";
@@ -69,7 +70,16 @@ export function AnimalPage() {
             ))}
           </dl>
         </section>
-        <div className="animal-owner"><OwnerCard owner={animal.owner} /></div>
+        <div className="animal-owner">
+          <OwnerCard owner={animal.owner} />
+          {/* Власник міг не писати умов, тоді картки немає */}
+          {animal.transfer_terms && (
+            <EarCard color="beige">
+              <h2 className="card-title">Умови передачі</h2>
+              <p className="animal-terms">{animal.transfer_terms}</p>
+            </EarCard>
+          )}
+        </div>
       </div>
     </article>
   );

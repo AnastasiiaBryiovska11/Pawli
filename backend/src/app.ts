@@ -26,7 +26,6 @@ app.use("/api/applications", applicationsRouter);
 app.use("/api/match", matchRouter);
 app.use("/api/shelters", sheltersRouter);
 app.use("/api/species", speciesRouter);
-// Далі з'явиться: /api/reports
 
 app.use(notFound);
 app.use(errorHandler);

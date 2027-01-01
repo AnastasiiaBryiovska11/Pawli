@@ -4,9 +4,10 @@ import { getAnswers } from "./account.js";
 import { ANIMAL_FIELDS, getAnimal } from "./animals.js";
 import { db } from "./auth.js";
 import { calculateMatch } from "./match.js";
+import { notify } from "./notifications.js";
 
 // Номери з таблиці application_statuses
-const STATUS = { new: 1, inReview: 2, meeting: 3, approved: 4, adopted: 5, rejected: 6 };
+export const STATUS = { new: 1, inReview: 2, meeting: 3, approved: 4, adopted: 5, rejected: 6 };
 // Запит ще не завершено, тому його статус можна змінити
 const ACTIVE = [STATUS.new, STATUS.inReview, STATUS.meeting, STATUS.approved];
 
@@ -17,7 +18,8 @@ const APPLICATION_FIELDS = `
   id, match_percent, meeting_at, owner_comment, created_at,
   status:application_statuses!status_id(id, name),
   cancel_reason:cancel_reasons(name),
-  animal:animals!inner(${ANIMAL_FIELDS})
+  animal:animals!inner(${ANIMAL_FIELDS}),
+  reports:adaptation_reports(id, mood, description, photo_url, created_at)
 `;
 
 /** Знаходить запити, у яких колонка column дорівнює id. Найновіші йдуть першими. */
@@ -29,6 +31,7 @@ async function listApplications(column: "user_id" | "animal.owner_id", id: strin
     .order("created_at", { ascending: false })
     // Головне фото тварини йде першим
     .order("is_main", { referencedTable: "animal.photos", ascending: false })
+    .order("id", { referencedTable: "reports", ascending: false })
     .overrideTypes<Application[], { merge: false }>();
   if (error) throw error;
   return data;
@@ -36,6 +39,21 @@ async function listApplications(column: "user_id" | "animal.owner_id", id: strin
 
 /** Запити, які людина надіслала сама. */
 export const listSent = (userId: string) => listApplications("user_id", userId);
+
+/** Один запит, який людина надіслала сама. Чужий запит для неї не існує, тому 404. */
+export async function getSent(userId: string, id: number): Promise<Application> {
+  const { data, error } = await db()
+    .from("applications")
+    .select(`${APPLICATION_FIELDS}, user:accounts!user_id(id, name)`)
+    .eq("id", id)
+    .eq("user_id", userId)
+    .order("is_main", { referencedTable: "animal.photos", ascending: false })
+    .order("id", { referencedTable: "reports", ascending: false })
+    .maybeSingle<Application>();
+  if (error) throw error;
+  if (!data) throw new HttpError(404, "Запит не знайдено");
+  return data;
+}
 
 /** Запити на тварин цього власника. Чужих запитів він не бачить. */
 export const listReceived = (ownerId: string) => listApplications("animal.owner_id", ownerId);
@@ -53,6 +71,7 @@ export async function getReceived(ownerId: string, id: number): Promise<Applicat
     .eq("animal.owner_id", ownerId)
     .order("is_main", { referencedTable: "animal.photos", ascending: false })
     .order("id", { referencedTable: "history" })
+    .order("id", { referencedTable: "reports", ascending: false })
     .maybeSingle<ApplicationDetails>();
   if (error) throw error;
   if (!data) throw new HttpError(404, "Запит не знайдено");
@@ -98,17 +117,22 @@ export async function createApplication(account: Account, form: NewApplication):
   if (error) throw error;
 
   await addHistory([data.id], STATUS.new, account.id);
+  await notify([{ account_id: animal.owner.id, application_id: data.id, type: "new_request" }]);
   return data;
 }
+
+/** Каже людям, що статус їхнього запиту змінився. */
+const notifyStatus = (rows: { id: number; user_id: string }[], status_id: number) =>
+  notify(rows.map((row) => ({ account_id: row.user_id, application_id: row.id, type: "status_changed", status_id })));
 
 /** Власник тварини вирішує, що робити із запитом. */
 export async function decide(ownerId: string, id: number, decision: Decision) {
   const { data: current, error } = await db()
     .from("applications")
-    .select("status_id, animal_id, animal:animals!inner(owner_id)")
+    .select("status_id, animal_id, user_id, animal:animals!inner(owner_id)")
     .eq("id", id)
     .eq("animal.owner_id", ownerId)
-    .maybeSingle<{ status_id: number; animal_id: number }>();
+    .maybeSingle<{ status_id: number; animal_id: number; user_id: string }>();
   if (error) throw error;
   if (!current) throw new HttpError(404, "Запит не знайдено");
 
@@ -125,8 +149,11 @@ export async function decide(ownerId: string, id: number, decision: Decision) {
   if (updateError) throw updateError;
   if (updated.length === 0) throw new HttpError(409, "Цей запит уже завершено, змінити його не можна");
 
-  // Якщо змінився лише коментар чи час, нового рядка в історії не треба
-  if (status_id !== current.status_id) await addHistory([id], status_id, ownerId);
+  // Якщо змінився лише коментар чи час, нового рядка в історії і сповіщення не треба
+  if (status_id !== current.status_id) {
+    await addHistory([id], status_id, ownerId);
+    await notifyStatus([{ id, user_id: current.user_id }], status_id);
+  }
   if (status_id === STATUS.adopted) await rejectOthers(current.animal_id, ownerId);
   await updateAnimalStatus(current.animal_id);
 }
@@ -150,9 +177,11 @@ async function rejectOthers(animalId: number, ownerId: string) {
     .update({ status_id: STATUS.rejected })
     .eq("animal_id", animalId)
     .in("status_id", ACTIVE)
-    .select("id");
+    .select("id, user_id");
   if (error) throw error;
-  if (data.length > 0) await addHistory(data.map((row) => row.id), STATUS.rejected, ownerId);
+  if (data.length === 0) return;
+  await addHistory(data.map((row) => row.id), STATUS.rejected, ownerId);
+  await notifyStatus(data, STATUS.rejected);
 }
 
 /** Статус тварини залежить від запитів на неї: усиновлена, зарезервована або знову доступна. */

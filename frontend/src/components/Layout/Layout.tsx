@@ -4,6 +4,7 @@ import { useAuth } from "../../hooks/useAuth";
 import { AccountPhoto } from "../AccountPhoto/AccountPhoto";
 import { HeadShapeDefs } from "../HeadShape/HeadShape";
 import { Logo } from "../Logo/Logo";
+import { NotificationBell } from "../NotificationBell/NotificationBell";
 import { Wave } from "../Wave/Wave";
 import "./Layout.css";
 
@@ -32,7 +33,7 @@ export function Layout() {
   // У самому кабінеті посилання на кабінет зайве, тому там кнопка «Вийти»
   const isAccount = /^\/account(\/animals)?\/?$/.test(pathname);
   // Форми кабінету мають таке саме пісочне тло, як вхід
-  const isAccountForm = /^\/account\/(edit|animals\/[^/]+)\/?$/.test(pathname);
+  const isAccountForm = /^\/account\/(edit|animals\/[^/]+|applications\/[^/]+\/report)\/?$/.test(pathname);
 
   // Питання підбору теж на пісочному тлі, а результат на білому під пісочною смугою
   const isQuestions = /^\/match\/questions\/?$/.test(pathname);
@@ -72,7 +73,10 @@ export function Layout() {
 
       <header className="container-page header">
         <Logo />
-        {headerAction()}
+        <div className="header-actions">
+          {account && !isAuth && <NotificationBell />}
+          {headerAction()}
+        </div>
       </header>
 
       <main className={isWide ? "main" : "main main-padded container-page"}>

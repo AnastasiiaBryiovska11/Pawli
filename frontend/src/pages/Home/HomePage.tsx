@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
-import { AnimalGrid } from "../../components/AnimalGrid/AnimalGrid";
+import { AnimalSlider } from "../../components/AnimalSlider/AnimalSlider";
 import { AnimalsHill } from "../../components/AnimalsHill/AnimalsHill";
-import { EarCard } from "../../components/EarCard/EarCard";
 import { type Head, HeadShape } from "../../components/HeadShape/HeadShape";
 import { Message } from "../../components/Message/Message";
+import { ShelterCard } from "../../components/ShelterCard/ShelterCard";
 import { Wave } from "../../components/Wave/Wave";
 import { useApi } from "../../hooks/useApi";
-import type { Shelter } from "../../types";
+import type { ShelterListItem } from "../../types";
 import "./HomePage.css";
 
 const steps: { title: string; text: string; head: Head }[] = [
@@ -96,7 +96,7 @@ function WaitingAnimals() {
         <h2>Вони вже чекають на тебе</h2>
         <Link to="/animals" className="text-link">Усі тварини</Link>
       </div>
-      <AnimalGrid limit={4} columns={4} />
+      <AnimalSlider />
     </section>
   );
 }
@@ -165,7 +165,7 @@ function DottedPath({ down }: { down: boolean }) {
 }
 
 function Shelters() {
-  const { data, error } = useApi<Shelter[]>("/shelters");
+  const { data, error } = useApi<ShelterListItem[]>("/shelters");
 
   return (
     <section>
@@ -174,16 +174,16 @@ function Shelters() {
         <div className="container-page">
           <h2>Хто про них дбає</h2>
           {error && <Message>{error}</Message>}
+          {!data && !error && <Message>Завантажуємо притулки…</Message>}
+          {data?.length === 0 && (
+            <Message>
+              Тут з'являться притулки, щойно вони зареєструються.{" "}
+              <Link to="/register" className="text-link">Зареєструвати притулок</Link>
+            </Message>
+          )}
           <div className="home-shelters-list">
             {data?.slice(0, 3).map((shelter) => (
-              <EarCard key={shelter.id}>
-                <h3 className="card-title">{shelter.name}</h3>
-                <p className="home-shelter-city">{shelter.city}</p>
-                <p className="home-shelter-text">{shelter.description}</p>
-                <Link to={`/shelters/${shelter.id}`} className="text-link home-shelter-link">
-                  Переглянути притулок
-                </Link>
-              </EarCard>
+              <ShelterCard key={shelter.id} shelter={shelter} />
             ))}
           </div>
         </div>

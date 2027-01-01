@@ -86,11 +86,26 @@ export async function getAnimal(id: number): Promise<Animal | null> {
   return data;
 }
 
+/**
+ * Стовпець transfer_terms додано в базу пізніше за інші. Поки його немає, зберігаємо тварину без нього,
+ * а якщо умови вже написано, пояснюємо, чому вони не збережуться.
+ */
+async function checkTerms(data: NewAnimal): Promise<Partial<NewAnimal>> {
+  const { error } = await db().from("animals").select("transfer_terms").limit(1);
+  // 42703: такого стовпця в таблиці немає
+  if (error?.code !== "42703") return data;
+  if (data.transfer_terms) {
+    throw new HttpError(400, "Умови передачі поки не можна зберегти: у таблиці animals немає стовпця transfer_terms");
+  }
+  const { transfer_terms, ...rest } = data;
+  return rest;
+}
+
 /** Записує нову тварину, а якщо є фото, то і його. Статус available база ставить сама. */
 export async function createAnimal(ownerId: string, data: NewAnimal, photo?: Photo): Promise<{ id: number }> {
   const { data: animal, error } = await db()
     .from("animals")
-    .insert({ ...data, owner_id: ownerId })
+    .insert({ ...(await checkTerms(data)), owner_id: ownerId })
     .select("id")
     .single<{ id: number }>();
   // 23503: у таблиці species немає типу з таким кодом
@@ -113,7 +128,7 @@ export async function createAnimal(ownerId: string, data: NewAnimal, photo?: Pho
 export async function updateAnimal(ownerId: string, id: number, data: NewAnimal, photo?: Photo) {
   const { data: updated, error } = await db()
     .from("animals")
-    .update(data)
+    .update(await checkTerms(data))
     .eq("id", id)
     // Власник стоїть у самому UPDATE, тому чужу тварину змінити не можна
     .eq("owner_id", ownerId)

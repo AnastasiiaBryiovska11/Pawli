@@ -8,14 +8,11 @@ import "./AnimalGrid.css";
 interface Props {
   /** Параметри запиту, наприклад "species=dog&sex=male" */
   query?: string;
-  limit?: number;
   showCount?: boolean;
-  /** Кількість колонок на широкому екрані */
-  columns?: 3 | 4;
 }
 
 /** Завантажує тварин і показує їх сіткою карток. */
-export function AnimalGrid({ query = "", limit, showCount = false, columns = 3 }: Props) {
+export function AnimalGrid({ query = "", showCount = false }: Props) {
   const { data, error } = useApi<Animal[]>(`/animals?${query}`);
 
   if (error) return <Message>{error}</Message>;
@@ -25,8 +22,8 @@ export function AnimalGrid({ query = "", limit, showCount = false, columns = 3 }
   return (
     <>
       {showCount && <p className="animal-grid-count">{formatCount(data.length)}</p>}
-      <div className={columns === 4 ? "animal-grid" : "animal-grid animal-grid-three"}>
-        {data.slice(0, limit).map((animal) => (
+      <div className="animal-grid animal-grid-three">
+        {data.map((animal) => (
           <AnimalCard key={animal.id} animal={animal} />
         ))}
       </div>

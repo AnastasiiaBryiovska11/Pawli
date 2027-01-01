@@ -18,9 +18,3 @@
 .animal-photo-leaf {
   @apply bg-leaf;
 }
-.animal-photo-icon {
-  @apply w-1/4 fill-none stroke-white stroke-[4];
-}
-.animal-photo-icon circle {
-  @apply fill-white stroke-none;
-}

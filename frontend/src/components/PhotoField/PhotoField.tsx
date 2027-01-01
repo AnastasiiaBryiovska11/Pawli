@@ -46,7 +46,7 @@ export function PhotoField({ name, current }: Props) {
             <svg viewBox="0 0 44 44" aria-hidden="true">
               <path d="M22 3v38M3 22h38" strokeLinecap="round" />
             </svg>
-            Додати фото
+            <span>Додати фото</span>
           </span>
         )}
         <input type="file" name={name} accept={types.join(",")} onChange={handleChange} className="sr-only" />
