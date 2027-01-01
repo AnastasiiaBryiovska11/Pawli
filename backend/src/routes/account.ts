@@ -1,11 +1,11 @@
 import { Router } from "express";
-import { animalData, readPhoto } from "../middleware/animalForm.js";
+import { animalData, photoChanges, readAnimalPhotos, readPhoto } from "../middleware/animalForm.js";
 import { applicationDecision } from "../middleware/applicationForm.js";
 import { requireAccount, requireAuth } from "../middleware/auth.js";
 import { checkLength, HttpError, optional, parseId, text } from "../middleware/errors.js";
 import { matchAnswers } from "../middleware/matchForm.js";
 import { newReport } from "../middleware/reportForm.js";
-import { type AccountData, getAnswers, saveAnswers, updateAccount } from "../services/account.js";
+import { type AccountData, getAnswers, saveAccountPhoto, saveAnswers, updateAccount } from "../services/account.js";
 import { createAnimal, getOwnAnimal, listOwnAnimals, updateAnimal } from "../services/animals.js";
 import { decide, getReceived, getSent, listReceived, listSent } from "../services/applications.js";
 import { listNotifications, markRead } from "../services/notifications.js";
@@ -30,10 +30,12 @@ function accountData(body: Record<string, unknown> | undefined, role: Account["r
   };
 }
 
-// PUT /api/account - «Змінити дані»
-accountRouter.put("/", async (req, res) => {
+// PUT /api/account - «Змінити дані». Без нового фото лишається старе.
+accountRouter.put("/", readPhoto, async (req, res) => {
   const { user, account } = res.locals;
-  res.json(await updateAccount(user, accountData(req.body, account.role)));
+  const data = accountData(req.body, account.role);
+  if (req.file) await saveAccountPhoto(account, req.file);
+  res.json(await updateAccount(user, data));
 });
 
 // GET /api/account/applications - запити, які надіслала ця людина
@@ -79,8 +81,8 @@ accountRouter.get("/animals", async (_req, res) => {
 
 // POST /api/account/animals - «Додати тварину». Власника беремо з токена, а не з форми,
 // тому записати тварину на чужий акаунт не можна.
-accountRouter.post("/animals", readPhoto, async (req, res) => {
-  res.status(201).json(await createAnimal(res.locals.account.id, animalData(req.body), req.file));
+accountRouter.post("/animals", readAnimalPhotos, async (req, res) => {
+  res.status(201).json(await createAnimal(res.locals.account.id, animalData(req.body), photoChanges(req)));
 });
 
 // GET /api/account/animals/5 - одна своя тварина для форми редагування
@@ -88,11 +90,11 @@ accountRouter.get("/animals/:id", async (req, res) => {
   res.json(await getOwnAnimal(res.locals.account.id, parseId(req.params.id)));
 });
 
-// PUT /api/account/animals/5 - «Редагувати тварину». Без нового фото лишається старе.
-accountRouter.put("/animals/:id", readPhoto, async (req, res) => {
+// PUT /api/account/animals/5 - «Редагувати тварину». Без нового головного фото лишається старе.
+accountRouter.put("/animals/:id", readAnimalPhotos, async (req, res) => {
   const ownerId = res.locals.account.id;
   const id = parseId(req.params.id);
-  await updateAnimal(ownerId, id, animalData(req.body), req.file);
+  await updateAnimal(ownerId, id, animalData(req.body), photoChanges(req));
   res.json(await getOwnAnimal(ownerId, id));
 });
 

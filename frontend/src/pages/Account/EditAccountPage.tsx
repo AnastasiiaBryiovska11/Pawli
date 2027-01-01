@@ -1,9 +1,11 @@
 import { Link, useNavigate } from "react-router-dom";
 import { AuthCard } from "../../components/AuthCard/AuthCard";
 import { Field } from "../../components/Field/Field";
+import { PhotoField } from "../../components/PhotoField/PhotoField";
 import { useAccount } from "../../components/RequireAccount/RequireAccount";
 import { useAuth } from "../../hooks/useAuth";
 import { useForm } from "../../hooks/useForm";
+import "./EditAccountPage.css";
 
 /** «Змінити дані». Пошти тут немає: вона належить входу, а не профілю. */
 export function EditAccountPage() {
@@ -12,14 +14,23 @@ export function EditAccountPage() {
   const navigate = useNavigate();
   const isShelter = account.role === "shelter";
 
-  const { message, sending, handleSubmit } = useForm(async (data) => {
-    await updateAccount(data);
+  const { message, sending, handleSubmit } = useForm(async (_data, form) => {
+    // Через фото надсилаємо саму форму, а не JSON
+    await updateAccount(form);
     navigate("/account");
   });
 
   return (
     <AuthCard title="Змінити дані" animal={isShelter ? "dog" : "cat"} width={isShelter ? "large" : "medium"}>
       <form onSubmit={handleSubmit} className="form-body">
+        <div className="edit-account-photo">
+          <PhotoField name="photo" current={account.photo_url ?? undefined} />
+          <p>
+            {isShelter
+              ? "Фото або логотип. Його побачать на головній і на сторінці притулку."
+              : "Твоє фото. Його бачать усі на сторінці з твоїми тваринами. Поки не додаси своє, там буде фото з Google, якщо воно є."}
+          </p>
+        </div>
         <div className={isShelter ? "form-grid form-grid-two" : "form-grid"}>
           <Field
             label={isShelter ? "Назва притулку" : "Ім’я"}

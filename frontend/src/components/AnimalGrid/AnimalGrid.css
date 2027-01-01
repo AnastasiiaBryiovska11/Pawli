@@ -1,5 +1,6 @@
 /* Сітка карток. Сама сітка .animal-grid спільна, вона в index.css */
 
-.animal-grid-count {
-  @apply mb-4 text-muted;
+/* Заголовок над сіткою на сторінках притулку й людини */
+.animal-grid-title {
+  @apply mb-9;
 }

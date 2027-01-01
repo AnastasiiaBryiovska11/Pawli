@@ -132,9 +132,22 @@
 .home-shelters {
   @apply pt-6 pb-24;
 }
-.home-shelters-list {
-  /* Фото виступає над карткою, тому між рядами більший відступ */
-  @apply mt-14 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3;
+.home-shelters-slider {
+  @apply mt-4;
+}
+/* Видно 1, 2 або 3 картки. Відступ зверху для фото, яке виступає над карткою */
+.home-shelters-slider .slider-list {
+  @apply auto-cols-[100%] pt-10 md:auto-cols-[calc((100%-2rem)/2)] lg:auto-cols-[calc((100%-4rem)/3)];
+}
+/* Стрілочки посередині картки, на телефоні ближче до краю, щоб не закривали текст */
+.home-shelters-slider .slider-arrow {
+  @apply top-1/2;
+}
+.home-shelters-slider .slider-back {
+  @apply max-sm:-left-4;
+}
+.home-shelters-slider .slider-forward {
+  @apply max-sm:-right-4;
 }
 
 /* Останній заклик: тварини визирають з-за пагорба */

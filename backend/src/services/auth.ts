@@ -20,6 +20,8 @@ interface AccountRow {
   name: string;
   phone: string | null;
   city: string | null;
+  // undefined, поки стовпця в базі ще немає
+  photo_url?: string | null;
   shelter: { status: ShelterStatus; address: string; description: string } | null;
 }
 
@@ -36,19 +38,21 @@ export async function whoIs(user: User): Promise<Who> {
   const email = user.email!;
   const { data, error } = await db()
     .from("accounts")
-    .select("id, role, name, phone, city, shelter:shelters(status, address, description)")
+    // Зірочка замість списку: вхід працює і тоді, коли стовпець photo_url ще не додано
+    .select("*, shelter:shelters(status, address, description)")
     .eq("id", user.id)
     .maybeSingle<AccountRow>();
   if (error) throw error;
   // Ім'я приходить від Google, його підставимо у форму «Заверши реєстрацію»
   if (!data) return { account: null, new_user: { name: user.user_metadata.full_name ?? "", email } };
 
-  const { shelter, ...row } = data;
+  const { id, role, name, phone, city, shelter } = data;
+  const photo_url = data.photo_url ?? null;
   const account: Account = {
-    ...row,
-    email,
+    id, role, name, phone, city, email,
+    photo_url,
     // Посилання на фото Google передає під час входу
-    avatar_url: user.user_metadata.avatar_url ?? null,
+    avatar_url: photo_url ?? user.user_metadata.avatar_url ?? null,
     address: shelter?.address ?? null,
     description: shelter?.description ?? null,
     shelter_status: shelter?.status ?? null,
@@ -63,8 +67,8 @@ async function createAccount(id: string, { address, ...account }: Profile) {
   if (error) throw error;
 
   if (account.role === "shelter") {
-    // Перевірки немає: притулок одразу видно на сайті
-    const { error } = await db().from("shelters").insert({ id, address, status: "approved" });
+    // pending: на сайті притулок з'явиться, коли його затвердить адмін
+    const { error } = await db().from("shelters").insert({ id, address, status: "pending" });
     if (error) {
       // Прибираємо половину даних, щоб можна було спробувати ще раз
       await db().from("accounts").delete().eq("id", id);

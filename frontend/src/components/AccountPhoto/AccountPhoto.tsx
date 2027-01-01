@@ -8,7 +8,7 @@ interface Props {
   large?: boolean;
 }
 
-/** Фото з Google. Якщо фото немає або воно не завантажилося, показує іконку людини. */
+/** Фото людини чи притулку: своє або з Google. Якщо фото немає або воно не завантажилося, показує іконку людини. */
 export function AccountPhoto({ url, large = false }: Props) {
   const [failed, setFailed] = useState(false);
 

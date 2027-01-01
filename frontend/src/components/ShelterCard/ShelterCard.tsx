@@ -20,8 +20,8 @@ export function ShelterCard({ shelter }: { shelter: ShelterListItem }) {
   );
 }
 
-/** Фото з Google. Якщо його немає або воно не завантажилося, показує значок картинки. */
-function ShelterPhoto({ url }: { url: string | null }) {
+/** Фото притулку для картки і списку адміна: своє або фото з Google. Якщо його немає або воно не завантажилося, показує значок картинки. */
+export function ShelterPhoto({ url }: { url: string | null }) {
   const [failed, setFailed] = useState(false);
 
   if (!url || failed) {

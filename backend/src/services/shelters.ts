@@ -1,12 +1,13 @@
 import { supabase } from "../config/supabase.js";
 import { animals as demoAnimals, shelters as demoShelters } from "../data/demo.js";
 import type { AnimalStatus, Shelter, ShelterListItem } from "../types.js";
+import { getGooglePhoto } from "./photos.js";
 
-// Назва, місто й телефон лежать в accounts, адреса й опис у shelters
-const SHELTER_FIELDS = "id, address, description, account:accounts(name, city, phone)";
+// Назва, місто, телефон і фото лежать в accounts, адреса й опис у shelters
+const SHELTER_FIELDS = "id, address, description, account:accounts(*)";
 // Для списку ще й тварини притулку, щоб показати, кого він віддає
 const LIST_FIELDS =
-  "id, address, description, account:accounts(name, city, phone, animals!owner_id(species_code, status))";
+  "id, address, description, account:accounts(*, animals!owner_id(species_code, status))";
 
 type OwnAnimal = { species_code: string; status: AnimalStatus };
 
@@ -14,7 +15,8 @@ interface ShelterRow {
   id: string;
   address: string;
   description: string;
-  account: { name: string; city: string; phone: string };
+  // photo_url немає, поки стовпець не додано в базу
+  account: { name: string; city: string; phone: string; photo_url?: string | null };
 }
 
 interface ShelterListRow extends ShelterRow {
@@ -27,15 +29,32 @@ const availableSpecies = (animals: OwnAnimal[]) => [
 ];
 
 /** Складає дані з двох таблиць в один об'єкт. */
-const toShelter = ({ account, ...shelter }: ShelterRow): Shelter => ({ ...shelter, ...account });
+const toShelter = ({ id, address, description, account }: ShelterRow, googlePhoto: string | null = null): Shelter => ({
+  id,
+  name: account.name,
+  city: account.city,
+  phone: account.phone,
+  address,
+  description,
+  // Своє фото важливіше за фото з Google
+  avatar_url: account.photo_url ?? googlePhoto,
+});
 
-/** Фото з Google лежить в auth.users, а не в accounts. Якщо його не вдалося взяти, список однаково покажемо. */
-async function getAvatar(id: string): Promise<string | null> {
-  const { data } = await supabase!.auth.admin.getUserById(id);
-  return data.user?.user_metadata.avatar_url ?? null;
+/**
+ * id притулків, які адмін ще не затвердив або заблокував. Їхніх тварин на сайті теж не показуємо.
+ */
+export async function listClosedShelterIds(): Promise<string[]> {
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from("shelters")
+    .select("id")
+    .neq("status", "approved")
+    .overrideTypes<{ id: string }[], { merge: false }>();
+  if (error) throw error;
+  return data.map(({ id }) => id);
 }
 
-/** Показуємо притулки зі статусом approved. Його отримує кожен новий притулок. */
+/** Показуємо лише притулки зі статусом approved, його ставить адмін. */
 export async function listShelters(): Promise<ShelterListItem[]> {
   if (!supabase) {
     return demoShelters.map((shelter) => ({
@@ -55,17 +74,20 @@ export async function listShelters(): Promise<ShelterListItem[]> {
     .overrideTypes<ShelterListRow[], { merge: false }>();
   if (error) throw error;
   const shelters = await Promise.all(
-    data.map(async ({ account: { animals, ...account }, ...shelter }) => ({
-      ...toShelter({ ...shelter, account }),
-      avatar_url: await getAvatar(shelter.id),
-      species: availableSpecies(animals),
+    data.map(async (row) => ({
+      // Google питаємо лише тоді, коли свого фото немає
+      ...toShelter(row, row.account.photo_url ? null : await getGooglePhoto(row.id)),
+      species: availableSpecies(row.account.animals),
     })),
   );
   return shelters.sort((a, b) => a.name.localeCompare(b.name, "uk"));
 }
 
 export async function getShelter(id: string): Promise<Shelter | null> {
-  if (!supabase) return demoShelters.find((s) => s.id === id) ?? null;
+  if (!supabase) {
+    const shelter = demoShelters.find((s) => s.id === id);
+    return shelter ? { ...shelter, avatar_url: null } : null;
+  }
   const { data, error } = await supabase
     .from("shelters")
     .select(SHELTER_FIELDS)
@@ -77,5 +99,5 @@ export async function getShelter(id: string): Promise<Shelter | null> {
 
   const { data: auth, error: authError } = await supabase.auth.admin.getUserById(id);
   if (authError) throw authError;
-  return { ...toShelter(data), email: auth.user.email };
+  return { ...toShelter(data, auth.user.user_metadata.avatar_url), email: auth.user.email };
 }

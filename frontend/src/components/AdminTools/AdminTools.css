@@ -1,0 +1,15 @@
+/* Заголовок, пошук і фільтри над списком у кабінеті адміна */
+
+.admin-tools-top {
+  @apply flex flex-wrap items-center justify-between gap-x-8 gap-y-5;
+}
+.admin-search {
+  @apply flex w-full items-center gap-4 rounded-full border-2 border-brown bg-white px-6 sm:w-95;
+}
+/* Рамку навколо всього поля малює focus-frame, тому власну прибираємо */
+.admin-search-input {
+  @apply w-full min-w-0 bg-transparent py-3 outline-none placeholder:text-brown;
+}
+.admin-filters {
+  @apply mt-6 mb-7;
+}

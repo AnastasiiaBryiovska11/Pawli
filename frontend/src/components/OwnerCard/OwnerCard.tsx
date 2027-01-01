@@ -12,8 +12,18 @@ export function OwnerCard({ owner }: { owner: Animal["owner"] }) {
     <EarCard color="sand">
       <p className="owner-card-label">Хто віддає</p>
       <h2 className="card-title owner-card-name">{isShelter ? `Притулок «${owner.name}»` : owner.name}</h2>
-      {isShelter ? <ShelterContacts owner={owner} /> : owner.city && <p className="owner-card-address">{owner.city}</p>}
+      {isShelter ? <ShelterContacts owner={owner} /> : <UserInfo owner={owner} />}
     </EarCard>
+  );
+}
+
+/** Звичайна людина: лише місто. Телефону не показуємо, бо сторінку бачать усі. */
+function UserInfo({ owner }: { owner: Animal["owner"] }) {
+  return (
+    <>
+      {owner.city && <p className="owner-card-address">{owner.city}</p>}
+      <Link to={`/users/${owner.id}`} className="text-link owner-card-link">Інші тварини цієї людини</Link>
+    </>
   );
 }
 

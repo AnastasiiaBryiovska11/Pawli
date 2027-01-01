@@ -1,13 +1,25 @@
-import { useSearchParams } from "react-router-dom";
-import { AnimalGrid } from "../../components/AnimalGrid/AnimalGrid";
+import { Link, useSearchParams } from "react-router-dom";
+import { AnimalCard } from "../../components/AnimalCard/AnimalCard";
+import { EarCard } from "../../components/EarCard/EarCard";
+import { Message } from "../../components/Message/Message";
+import { SearchIcon } from "../../components/SearchIcon/SearchIcon";
+import { Wave } from "../../components/Wave/Wave";
 import { useApi } from "../../hooks/useApi";
-import type { Species } from "../../types";
+import { formatWaiting, sexOptions, toSpeciesOptions } from "../../lib/format";
+import type { Animal, Species } from "../../types";
 import "./CatalogPage.css";
 
+/** Каталог: пошук, фільтри і всі тварини, які чекають на дім. */
 export function CatalogPage() {
   // Фільтри зберігаються в адресі, тому посилання на результат можна надіслати
   const [params, setParams] = useSearchParams();
+  // Адреса змінилася - useApi сам просить у backend новий список
+  const { data: animals, error } = useApi<Animal[]>(`/animals?${params}`);
   const { data: species } = useApi<Species[]>("/species");
+  const { data: cities } = useApi<string[]>("/animals/cities");
+
+  const search = params.get("search") ?? "";
+  const city = params.get("city") ?? "";
 
   function setFilter(name: string, value: string) {
     setParams(
@@ -20,54 +32,96 @@ export function CatalogPage() {
     );
   }
 
+  /** Фільтри прибираємо, а ім'я в полі пошуку лишаємо. */
+  function resetFilters() {
+    setParams(search ? { search } : {}, { replace: true });
+  }
+
+  /** Список галочок одного фільтра. Кілька позначених лежать в адресі через кому: species=dog,cat */
+  function renderCheckboxes(name: string, options: { value: string; label: string }[]) {
+    const selected = params.get(name)?.split(",") ?? [];
+    return options.map(({ value, label }) => (
+      <label key={value} className="catalog-option">
+        <input
+          type="checkbox"
+          className="catalog-checkbox"
+          checked={selected.includes(value)}
+          onChange={(e) =>
+            setFilter(name, (e.target.checked ? [...selected, value] : selected.filter((v) => v !== value)).join(","))
+          }
+        />
+        {label}
+      </label>
+    ));
+  }
+
   return (
     <>
-      <h1>Тварини, які шукають дім</h1>
-      <div className="catalog-filters">
-        <label>
-          <span className="catalog-filter-label">Ім'я або порода</span>
-          <input
-            type="search"
-            className="field"
-            value={params.get("search") ?? ""}
-            onChange={(e) => setFilter("search", e.target.value)}
-          />
-        </label>
-        <label>
-          <span className="catalog-filter-label">Тип</span>
-          <select
-            className="field"
-            value={params.get("species") ?? ""}
-            onChange={(e) => setFilter("species", e.target.value)}
-          >
-            <option value="">Усі</option>
-            {species?.map((s) => (
-              <option key={s.code} value={s.code}>{s.name}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          <span className="catalog-filter-label">Стать</span>
-          <select
-            className="field"
-            value={params.get("sex") ?? ""}
-            onChange={(e) => setFilter("sex", e.target.value)}
-          >
-            <option value="">Будь-яка</option>
-            <option value="male">Хлопчик</option>
-            <option value="female">Дівчинка</option>
-          </select>
-        </label>
-        <label className="catalog-checkbox">
-          <input
-            type="checkbox"
-            checked={params.get("children") === "true"}
-            onChange={(e) => setFilter("children", e.target.checked ? "true" : "")}
-          />
-          Ладнає з дітьми
-        </label>
+      <section>
+        <Wave className="wave-sand" />
+        <div className="sand-background">
+          <div className="container-page catalog-header">
+            <div>
+              <Link to="/" className="text-link">На головну</Link>
+              <h1 className="catalog-title">Чекають на тебе</h1>
+              <p role="status" className="catalog-count">{animals && formatWaiting(animals.length)}</p>
+            </div>
+            <div className="catalog-tools">
+              <label className="catalog-search focus-frame">
+                <SearchIcon />
+                <input
+                  type="search"
+                  aria-label="Пошук за ім'ям або породою"
+                  placeholder="Ім'я"
+                  className="catalog-search-input"
+                  value={search}
+                  onChange={(e) => setFilter("search", e.target.value)}
+                />
+              </label>
+              <Link to="/match" className="button-light catalog-match">Підбір за стилем життя</Link>
+            </div>
+          </div>
+        </div>
+        <Wave className="wave-sand-white" />
+      </section>
+
+      <div className="container-page page-content catalog">
+        <aside className="catalog-filters">
+          <EarCard color="beige">
+            <h2 className="card-title">Фільтри</h2>
+            <div className="catalog-filters-list">
+              <fieldset className="catalog-species">
+                <legend className="catalog-filter-title">Тип</legend>
+                {renderCheckboxes("species", toSpeciesOptions(species ?? []))}
+              </fieldset>
+              <fieldset>
+                <legend className="catalog-filter-title">Стать</legend>
+                {renderCheckboxes("sex", sexOptions)}
+              </fieldset>
+              <label>
+                <span className="catalog-filter-title">Місто</span>
+                <select className="catalog-city" value={city} onChange={(e) => setFilter("city", e.target.value)}>
+                  <option value="">Усі міста</option>
+                  {/* Поки список міст завантажується, показуємо місто з адреси */}
+                  {(cities ?? (city ? [city] : [])).map((name) => <option key={name} value={name}>{name}</option>)}
+                </select>
+              </label>
+              <div className="catalog-filters-wide">
+                {renderCheckboxes("children", [{ value: "true", label: "Ладнає з дітьми" }])}
+              </div>
+            </div>
+            <button type="button" onClick={resetFilters} className="catalog-reset">Скинути фільтри</button>
+          </EarCard>
+        </aside>
+
+        <div>
+          {!animals && <Message>{error ?? "Завантажуємо тварин…"}</Message>}
+          {animals?.length === 0 && <Message>Нікого не знайдено. Спробуй змінити ім'я або фільтри.</Message>}
+          <div className="animal-grid animal-grid-three">
+            {animals?.map((animal) => <AnimalCard key={animal.id} animal={animal} />)}
+          </div>
+        </div>
       </div>
-      <AnimalGrid query={params.toString()} showCount />
     </>
   );
 }

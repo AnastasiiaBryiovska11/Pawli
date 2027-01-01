@@ -1,11 +1,11 @@
-/* Ряд тварин, який гортається вбік */
+/* Ряд карток, який гортається вбік */
 
-.animal-slider {
+.slider {
   @apply relative;
 }
 
 /* Усі картки в одному рядку. Видно 1, 2 або 4, решта схована праворуч */
-.animal-slider-list {
+.slider-list {
   @apply grid grid-flow-col gap-8 overflow-x-auto;
   @apply auto-cols-[100%] sm:auto-cols-[calc((100%-2rem)/2)] lg:auto-cols-[calc((100%-6rem)/4)];
   /* scrollBy() гортає плавно, а ряд зупиняється рівно на початку картки */
@@ -15,31 +15,31 @@
   /* Смугу прокрутки ховаємо, бо є стрілочки */
   scrollbar-width: none;
 }
-.animal-slider-list::-webkit-scrollbar {
+.slider-list::-webkit-scrollbar {
   display: none;
 }
-.animal-slider-item {
+.slider-item {
   @apply snap-start;
 }
 
 /* Круглі кнопки по боках, на висоті середини фото */
-.animal-slider-arrow {
+.slider-arrow {
   @apply absolute top-27 grid h-12 w-12 cursor-pointer place-items-center rounded-full bg-brown text-white;
   @apply transition-transform hover:scale-110 motion-reduce:transition-none;
 }
 /* Гортати в цей бік уже нічого */
-.animal-slider-arrow:disabled {
+.slider-arrow:disabled {
   @apply invisible;
 }
-.animal-slider-back {
+.slider-back {
   @apply left-0 sm:-left-6 xl:-left-14;
 }
-.animal-slider-forward {
+.slider-forward {
   @apply right-0 sm:-right-6 xl:-right-14;
 }
-.animal-slider-icon {
+.slider-icon {
   @apply h-7 w-7;
 }
-.animal-slider-back .animal-slider-icon {
+.slider-back .slider-icon {
   @apply rotate-180;
 }

@@ -32,3 +32,9 @@ export const requireAccount: RequestHandler = (_req, res, next) => {
   res.locals.account = account;
   next();
 };
+
+/** Ставимо після requireAccount. Роль щоразу береться з бази, тому підробити її в браузері не можна. */
+export const requireAdmin: RequestHandler = (_req, res, next) => {
+  if (res.locals.account.role !== "admin") throw new HttpError(403, "Ця сторінка лише для адміністратора");
+  next();
+};

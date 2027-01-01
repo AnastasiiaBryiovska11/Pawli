@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import { AccountHeader } from "../../components/AccountHeader/AccountHeader";
 import { AccountPhoto } from "../../components/AccountPhoto/AccountPhoto";
 import { Message } from "../../components/Message/Message";
@@ -15,6 +15,8 @@ import "./AccountPage.css";
 /** Кабінет. Адреса одна для всіх, а вигляд залежить від ролі. */
 export function AccountPage() {
   const { role } = useAccount();
+  // В адміна свій кабінет з іншими вкладками
+  if (role === "admin") return <Navigate to="/admin" replace />;
   return role === "shelter" ? <ShelterAccount /> : <UserAccount />;
 }
 

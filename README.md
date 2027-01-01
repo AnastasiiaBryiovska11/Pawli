@@ -42,6 +42,18 @@ npm start
 
 Файл `.env` не можна публікувати: у ньому ключ із повним доступом до бази.
 
+## Адміністратор
+
+Зареєструватися адміністратором на сайті не можна. Людина реєструється як звичайний користувач, а роль їй дають у Supabase, SQL Editor:
+
+```sql
+update accounts set role = 'admin'
+where id = (select id from auth.users where email = 'пошта@адміна')
+returning name, role;
+```
+
+Новий притулок і його тварин видно на сайті лише після того, як адміністратор його затвердить.
+
 ## Збірка
 
 `npm run build` у кожній папці. Готовий сайт з'являється в `frontend/build`, готовий сервер - у `backend/dist`.
@@ -80,6 +92,11 @@ npm start
 | `GET /api/account/answers` | відповіді для підбору або `null` |
 | `PUT /api/account/answers` | збереження відповідей на питання підбору |
 | `GET /api/match` | тварини від найбільшого збігу до найменшого, для людини, яка пройшла підбір |
+| `GET /api/admin/stats` | лише для адміна: скільки людей, притулків, тварин і запитів |
+| `GET /api/admin/shelters` | лише для адміна: усі притулки з контактами і статусом |
+| `PUT /api/admin/shelters/:id` | лише для адміна: `status` `approved` (затвердити) або `rejected` (відхилити, заблокувати) |
+| `GET /api/admin/animals` | лише для адміна: усі тварини, також приховані |
+| `PUT /api/admin/animals/:id` | лише для адміна: `hidden` `true` (приховати) або `false` (показати) |
 | `GET /api/animals` | доступні тварини; фільтри `species`, `shelter`, `sex`, `children`, `search`. Людині, яка пройшла підбір, ще й `match` із відсотком |
 | `GET /api/animals/:id` | профіль тварини |
 | `GET /api/shelters` | притулки |

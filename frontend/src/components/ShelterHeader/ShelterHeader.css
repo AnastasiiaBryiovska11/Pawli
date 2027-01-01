@@ -6,3 +6,11 @@
 .shelter-tabs-edit {
   @apply sm:ml-3;
 }
+
+/* Пояснення, чому притулку ще не видно на сайті */
+.shelter-notice {
+  @apply pb-8;
+}
+.shelter-notice-text {
+  @apply block rounded-[44px] bg-beige px-8 py-5 sm:px-10;
+}

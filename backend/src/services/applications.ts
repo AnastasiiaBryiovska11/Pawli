@@ -1,5 +1,5 @@
 import { HttpError } from "../middleware/errors.js";
-import type { Account, Application, ApplicationDetails, Decision, NewApplication } from "../types.js";
+import type { Account, AnimalStatus, Application, ApplicationDetails, Decision, NewApplication } from "../types.js";
 import { getAnswers } from "./account.js";
 import { ANIMAL_FIELDS, getAnimal } from "./animals.js";
 import { db } from "./auth.js";
@@ -185,7 +185,7 @@ async function rejectOthers(animalId: number, ownerId: string) {
 }
 
 /** Статус тварини залежить від запитів на неї: усиновлена, зарезервована або знову доступна. */
-async function updateAnimalStatus(animalId: number) {
+export async function getAnimalStatus(animalId: number): Promise<AnimalStatus> {
   const { data, error } = await db()
     .from("applications")
     .select("status_id")
@@ -194,12 +194,16 @@ async function updateAnimalStatus(animalId: number) {
   if (error) throw error;
 
   const adopted = data.some((row) => row.status_id === STATUS.adopted);
-  const status = adopted ? "adopted" : data.length > 0 ? "reserved" : "available";
+  return adopted ? "adopted" : data.length > 0 ? "reserved" : "available";
+}
+
+async function updateAnimalStatus(animalId: number) {
+  const status = await getAnimalStatus(animalId);
   // Приховану тварину не показуємо знову самі
-  const { error: animalError } = await db()
+  const { error } = await db()
     .from("animals")
     .update({ status })
     .eq("id", animalId)
     .neq("status", "hidden");
-  if (animalError) throw animalError;
+  if (error) throw error;
 }

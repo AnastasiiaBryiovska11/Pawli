@@ -1,0 +1,111 @@
+/* Кабінет адміна: «Огляд», «Притулки», «Тварини» */
+
+/* Огляд: смужка про нові притулки */
+.admin-pending {
+  @apply mb-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 rounded-[44px] bg-beige py-4 pl-8 pr-6 sm:pl-10;
+}
+.admin-pending-text {
+  @apply text-2xl font-black;
+}
+
+/* Огляд: числа в силуетах голів */
+.admin-numbers {
+  @apply mt-9 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4;
+}
+.admin-number {
+  @apply text-center;
+}
+.admin-number-head {
+  @apply mx-auto grid size-36 place-items-center pt-10 text-5xl font-black tracking-tight sm:size-50 sm:text-[64px];
+}
+.admin-number-cat {
+  @apply bg-sky;
+}
+.admin-number-dog {
+  @apply bg-peach;
+}
+/* У кролика високі вуха, тому число стоїть нижче */
+.admin-number-rabbit {
+  @apply bg-leaf pt-18;
+}
+.admin-number-bird {
+  @apply bg-pink;
+}
+.admin-number-label {
+  @apply mt-4 text-2xl font-black;
+}
+
+/* Огляд: скільки тварин знайшли дім */
+.admin-adopted {
+  @apply mt-15 pb-8;
+}
+.admin-adopted .ear-card-content {
+  @apply px-8 pb-0 text-white sm:px-16;
+}
+.admin-adopted-content {
+  @apply flex flex-wrap items-center gap-x-9 gap-y-4 lg:flex-nowrap;
+}
+.admin-adopted-number {
+  @apply text-8xl font-black tracking-tight text-sand sm:text-[120px] sm:leading-none;
+}
+.admin-adopted-text {
+  @apply min-w-0 flex-1 basis-64;
+}
+.admin-adopted-title {
+  @apply text-3xl sm:text-4xl;
+}
+.admin-adopted-note {
+  @apply mt-3 text-xl;
+}
+/* Тварини стоять на нижньому краї картки */
+.admin-adopted-animals {
+  @apply flex items-end gap-4 self-end lg:mr-8;
+}
+.admin-adopted-dog {
+  @apply w-32 sm:w-46;
+}
+.admin-adopted-cat {
+  @apply w-26 sm:w-37;
+}
+
+/* Рядок списку. На вузькому екрані все стоїть стовпчиком праворуч від фото, на широкому - окремими колонками */
+.admin-row {
+  @apply grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-6 gap-y-2 py-5;
+}
+.admin-row > * {
+  @apply max-xl:col-start-2;
+}
+.admin-row > .admin-row-photo {
+  @apply size-23 rounded-full max-xl:col-start-1 max-xl:row-span-6 max-xl:self-start max-sm:size-16;
+}
+.admin-shelter-photo {
+  @apply overflow-hidden;
+}
+.admin-shelter {
+  @apply xl:grid-cols-[92px_260fr_228fr_124fr_150fr_182px];
+}
+.admin-animal {
+  @apply xl:grid-cols-[92px_190fr_244fr_113fr_247fr_150px];
+}
+.admin-row-text {
+  @apply min-w-0 [overflow-wrap:anywhere];
+}
+.admin-row-name {
+  @apply text-2xl leading-tight font-black;
+}
+.admin-row-buttons {
+  @apply flex flex-wrap gap-2 max-xl:mt-2 xl:flex-col xl:items-end;
+}
+.admin-row-buttons button:disabled {
+  @apply opacity-60;
+}
+/* Дві кнопки одна під одною, тому вони нижчі за звичайні */
+.admin-button-small {
+  @apply min-w-39 px-6 py-2 text-center;
+}
+.admin-error {
+  @apply mb-5 block font-extrabold;
+}
+.admin-more {
+  @apply mt-6 text-center;
+}

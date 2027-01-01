@@ -1,0 +1,5 @@
+/* Плюс у колі, де можна додати фото */
+
+.plus-icon {
+  @apply size-11 fill-none stroke-current stroke-[5];
+}

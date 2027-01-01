@@ -1,5 +1,5 @@
 import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
-import { apiGet, apiPost, apiPut, getSession, saveSession } from "../api/client";
+import { apiGet, apiPost, apiPut, apiPutForm, getSession, saveSession } from "../api/client";
 import type { Session, Who } from "../types";
 
 interface Auth extends Who {
@@ -7,8 +7,8 @@ interface Auth extends Who {
   loading: boolean;
   /** Надсилає дані для входу чи реєстрації і запам'ятовує, хто ввійшов */
   signIn: (path: string, data: object) => Promise<void>;
-  /** Зберігає зміни з форми «Змінити дані» */
-  updateAccount: (data: object) => Promise<void>;
+  /** Зберігає зміни з форми «Змінити дані». Форма з фото приходить як FormData */
+  updateAccount: (data: object | FormData) => Promise<void>;
   logout: () => void;
 }
 
@@ -37,9 +37,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setWho(result);
   }
 
-  async function updateAccount(data: object) {
+  async function updateAccount(data: object | FormData) {
     // Backend повертає оновлений акаунт, тому нове ім'я одразу видно на всіх сторінках
-    setWho(await apiPut<Who>("/account", data));
+    setWho(await (data instanceof FormData ? apiPutForm<Who>("/account", data) : apiPut<Who>("/account", data)));
   }
 
   function logout() {

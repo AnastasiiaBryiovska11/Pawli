@@ -4,12 +4,12 @@ import "./AccountHeader.css";
 
 interface Props {
   title: string;
-  /** Фото праворуч, є лише в кабінеті людини */
+  /** Фото праворуч */
   photo?: ReactNode;
-  children: ReactNode;
+  children?: ReactNode;
 }
 
-/** Пісочна смуга з хвилями вгорі кабінету. */
+/** Пісочна смуга з хвилями вгорі кабінету, сторінки притулку й людини. */
 export function AccountHeader({ title, photo, children }: Props) {
   return (
     <section>
