@@ -20,6 +20,9 @@ export function AnimalPage() {
 
   if (!animal) return <div className="container-page"><Message>{error ?? "Завантажуємо профіль…"}</Message></div>;
 
+  // Перше фото головне, воно вже стоїть угорі
+  const otherPhotos = animal.photos.slice(1);
+
   const facts = [
     ["Тип", animal.species.name],
     ["Порода", animal.breed ?? "Без породи"],
@@ -44,7 +47,7 @@ export function AnimalPage() {
             {/* На широкому екрані фото заходить на нижню хвилю, як у макеті. relative тримає його поверх хвилі */}
             <div className="animal-top-photo">
               <AnimalPhoto animal={animal} className="photo-circle" />
-              {animal.match && <MatchBadge percent={animal.match.percent} large />}
+              <MatchBadge animal={animal} large />
             </div>
             <div className="animal-top-text">
               {/* Довге ім'я пишемо меншим, інакше воно розірветься посеред слова */}
@@ -57,6 +60,14 @@ export function AnimalPage() {
         </div>
       </div>
       <Wave className="wave-sand-white" />
+
+      {otherPhotos.length > 0 && (
+        <section className="container-page animal-photos" aria-label="Інші фото">
+          {otherPhotos.map((photo, index) => (
+            <img key={photo.id} src={photo.url} alt={`${animal.name}, фото ${index + 2}`} className="animal-photos-item" />
+          ))}
+        </section>
+      )}
 
       <div className="container-page animal-details">
         <section>

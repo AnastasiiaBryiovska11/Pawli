@@ -22,15 +22,24 @@ export interface Shelter {
   phone: string;
   address: string;
   description: string;
+  // Своє фото, а якщо його немає, то фото з Google. null, якщо немає жодного
+  avatar_url: string | null;
   // Лежить в auth.users, тому є лише на сторінці одного притулку
   email?: string;
 }
 
-/** Притулок у списку: ще й фото та типи тварин, які зараз чекають на дім. */
+/** Притулок у списку: ще й типи тварин, які зараз чекають на дім. */
 export interface ShelterListItem extends Shelter {
-  // Фото з Google. null, якщо притулок зареєструвався поштою
-  avatar_url: string | null;
   species: string[]; // коди: dog, cat, rabbit, parrot
+}
+
+/** Людина, яка віддає тварин. Телефону й пошти тут немає навмисно: цю сторінку бачать усі. */
+export interface PublicUser {
+  id: string;
+  name: string;
+  city: string | null;
+  // Своє фото, а якщо його немає, то фото з Google. null, якщо немає жодного
+  avatar_url: string | null;
 }
 
 /** Той, хто ввійшов на сайт. */
@@ -41,7 +50,9 @@ export interface Account {
   email: string;
   phone: string | null;
   city: string | null;
-  // Фото з Google. null, якщо людина зареєструвалася поштою.
+  // Фото, додане у формі «Змінити дані». null, якщо його немає
+  photo_url: string | null;
+  // Що показувати: своє фото, а якщо його немає, то фото з Google
   avatar_url: string | null;
   // Адреса й опис є лише у притулку
   address: string | null;
@@ -86,7 +97,8 @@ export interface Animal {
   species: Species;
   // Власником може бути і притулок, і звичайна людина
   owner: { id: string; name: string; city: string | null; role: Role };
-  photos: { url: string }[];
+  // Перше головне, воно стоїть на картках. Решта - «Інші фото»
+  photos: { id: number; url: string }[];
   // Є лише тоді, коли тварин дивиться людина, яка пройшла підбір
   match?: Match;
 }
@@ -193,10 +205,42 @@ export interface Decision {
   owner_comment: string | null;
 }
 
+/** Числа для вкладки «Огляд» в кабінеті адміна. */
+export interface AdminStats {
+  users: number;
+  shelters: number;
+  // Скільки з них чекають на затвердження
+  pending_shelters: number;
+  animals: number;
+  applications: number;
+  // Запити зі статусом «Усиновлено»
+  adopted: number;
+}
+
+/** Притулок у списку адміна. */
+export interface AdminShelter {
+  id: string;
+  name: string;
+  city: string;
+  address: string;
+  phone: string;
+  email: string | null;
+  avatar_url: string | null;
+  // pending чекає, approved видно на сайті, rejected відхилено або заблоковано
+  status: ShelterStatus;
+  created_at: string;
+  animals_count: number;
+}
+
+/** Тварина у списку адміна: ще й день, коли її додали. */
+export type AdminAnimal = Animal & { created_at: string };
+
 export interface AnimalFilters {
-  species?: string;
+  // У каталозі можна позначити кілька типів одразу, тому це список
+  species?: string[];
   shelter?: string;
-  sex?: Sex;
+  sex?: string[];
+  city?: string;
   children?: boolean;
   search?: string;
 }

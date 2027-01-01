@@ -13,7 +13,7 @@ export function AnimalCard({ animal }: { animal: Animal }) {
       <Link to={`/animals/${animal.id}`} className="animal-card-link">
         <div className="animal-card-photo">
           <AnimalPhoto animal={animal} className="photo-circle" />
-          {animal.match && <MatchBadge percent={animal.match.percent} />}
+          <MatchBadge animal={animal} />
         </div>
         <h3 className="card-title animal-card-name">{animal.name}</h3>
         <p>

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useApi } from "../../hooks/useApi";
 import { useForm } from "../../hooks/useForm";
@@ -5,6 +6,7 @@ import { activityOptions, sexOptions, sizeOptions } from "../../lib/format";
 import type { Animal, Species } from "../../types";
 import { ChoiceRow } from "../ChoiceRow/ChoiceRow";
 import { Field } from "../Field/Field";
+import { OtherPhotosField } from "../OtherPhotosField/OtherPhotosField";
 import { PhotoField } from "../PhotoField/PhotoField";
 import { useAccount } from "../RequireAccount/RequireAccount";
 import "./AnimalForm.css";
@@ -41,8 +43,11 @@ export function AnimalForm({ animal, submitText, save }: Props) {
   // Звідси прийшли і сюди повернемося: у притулку тварини на окремій вкладці
   const back = role === "shelter" ? "/account/animals" : "/account";
 
+  const [otherPhotos, setOtherPhotos] = useState<File[]>([]);
+
   // Через фото надсилаємо саму форму, а не JSON
   const { message, sending, handleSubmit } = useForm(async (_data, form) => {
+    otherPhotos.forEach((file) => form.append("photos", file));
     await save(form);
     navigate(back);
   });
@@ -71,6 +76,8 @@ export function AnimalForm({ animal, submitText, save }: Props) {
               {speciesError && <span role="status" className="animal-form-error">{speciesError}</span>}
             </label>
           </div>
+          {/* Перше фото головне, воно у великому колі вище */}
+          <OtherPhotosField saved={animal?.photos.slice(1) ?? []} files={otherPhotos} onChange={setOtherPhotos} />
           <Field
             label="Порода"
             name="breed"

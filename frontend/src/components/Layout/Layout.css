@@ -4,7 +4,21 @@
   @apply flex min-h-dvh flex-col overflow-x-clip;
 }
 .header {
-  @apply flex items-center justify-between gap-4 py-1;
+  @apply flex flex-wrap items-center justify-between gap-x-4 py-1;
+}
+
+/* Кнопки розділів. На телефоні вони окремим рядком під логотипом, з md стоять поруч із ним */
+.header-nav {
+  @apply order-last flex w-full justify-between gap-1 pb-2;
+  @apply md:order-none md:mr-auto md:w-auto md:gap-2 md:pb-0 md:pl-4;
+}
+.header-link {
+  @apply rounded-full px-3 py-2.5 text-base font-extrabold sm:px-5 sm:text-lg;
+  @apply transition-colors hover:bg-beige motion-reduce:transition-none;
+}
+/* Розділ, у якому ми зараз */
+.header-link[aria-current="page"] {
+  @apply bg-sand;
 }
 
 /* Дзвіночок і кнопка праворуч. relative: від цього блока відкривається список сповіщень */

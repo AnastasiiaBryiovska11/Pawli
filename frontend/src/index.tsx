@@ -8,7 +8,9 @@ import { AuthProvider } from "./hooks/useAuth";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <BrowserRouter>
+    {/* Без переходів React адреса оновлюється одразу: інакше в каталозі, де фільтри лежать в адресі,
+        галочки вмикалися б із запізненням, а курсор у пошуку стрибав би в кінець */}
+    <BrowserRouter useTransitions={false}>
       <AuthProvider>
         <App />
       </AuthProvider>

@@ -1,0 +1,5 @@
+/* Лупа в полі пошуку */
+
+.search-icon {
+  @apply size-6 shrink-0 fill-none stroke-current stroke-[3];
+}

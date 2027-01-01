@@ -1,4 +1,4 @@
-import type { AnimalStatus, Application } from "../../types";
+import type { AnimalStatus, Application, ShelterStatus } from "../../types";
 import "./StatusBadge.css";
 
 function Badge({ color, children }: { color: "sand" | "beige" | "brown"; children: string }) {
@@ -18,4 +18,11 @@ export function AnimalBadge({ status }: { status: AnimalStatus }) {
   if (status === "reserved") return <Badge color="brown">Знайомство призначено</Badge>;
   if (status === "adopted") return <Badge color="beige">Усиновлено</Badge>;
   return <Badge color="beige">Приховано</Badge>;
+}
+
+/** Статус притулку для адміна. */
+export function ShelterBadge({ status }: { status: ShelterStatus }) {
+  if (status === "pending") return <Badge color="brown">Чекає</Badge>;
+  if (status === "approved") return <Badge color="sand">Затверджено</Badge>;
+  return <Badge color="beige">Заблоковано</Badge>;
 }

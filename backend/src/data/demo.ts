@@ -9,7 +9,7 @@ export const species: Species[] = [
   { code: "parrot", name: "Папуга" },
 ];
 
-export const shelters: Required<Shelter>[] = [
+export const shelters: Required<Omit<Shelter, "avatar_url">>[] = [
   {
     id: "00000000-0000-4000-8000-000000000001", name: "Теплий дім", city: "Львів", address: "вул. Прикладна, 1",
     phone: "+380 00 000 00 01", email: "dim@example.com",

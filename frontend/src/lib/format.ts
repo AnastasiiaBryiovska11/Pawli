@@ -1,11 +1,14 @@
-import type { ActivityLevel, Animal, MatchAnswers, Mood, Notification, Report, Sex, Size } from "../types";
+import type { ActivityLevel, Animal, MatchAnswers, Mood, Notification, Report, Sex, Size, Species } from "../types";
 
 const rules = new Intl.PluralRules("uk");
 
-function plural(n: number, one: string, few: string, many: string): string {
+/** Потрібна форма слова без самого числа: 1 тварина, 3 тварини, 5 тварин */
+export function pluralWord(n: number, one: string, few: string, many: string): string {
   const form = rules.select(n);
-  return `${n} ${form === "one" ? one : form === "few" ? few : many}`;
+  return form === "one" ? one : form === "few" ? few : many;
 }
+
+const plural = (n: number, one: string, few: string, many: string) => `${n} ${pluralWord(n, one, few, many)}`;
 
 /** Вік за датою народження: "3 роки", "7 місяців" */
 export function formatAge(birthDate: string, now = new Date()): string {
@@ -34,14 +37,47 @@ export const sexOptions = toOptions(sexes);
 export const sizeOptions = toOptions(sizes);
 export const activityOptions = toOptions(activityLevels);
 
-export const formatCount = (n: number) => plural(n, "тварина", "тварини", "тварин");
+/** Скільки тварин у каталозі: "9 тварин чекають на дім" */
+export const formatWaiting = (n: number) =>
+  plural(n, "тварина чекає на дім", "тварини чекають на дім", "тварин чекають на дім");
+
+// Підписи в кабінеті адміна
+export const formatAnimalCount = (n: number) => plural(n, "тварина", "тварини", "тварин");
+export const formatPendingShelters = (n: number) =>
+  plural(
+    n,
+    "новий притулок чекає на затвердження",
+    "нові притулки чекають на затвердження",
+    "нових притулків чекають на затвердження",
+  );
+/** Підпис біля великого числа, тому саме число тут не повторюємо */
+export const formatAdopted = (n: number) =>
+  pluralWord(n, "тварина вже знайшла дім", "тварини вже знайшли дім", "тварин уже знайшли дім");
 
 /** Тип тварини для картки: "собака", "кролик", а для котів ще й "кішка" */
 export function formatSpecies(name: string, sex: Sex): string {
   return name === "Кіт" && sex === "female" ? "кішка" : name.toLowerCase();
 }
 
-const speciesPlural: Record<string, string> = { dog: "собаки", cat: "коти", rabbit: "кролики", parrot: "папуги" };
+const speciesPlural: Record<string, string> = {
+  dog: "собаки",
+  cat: "коти",
+  rabbit: "кролики",
+  parrot: "папуги",
+  rodent: "гризуни",
+  turtle: "черепахи",
+};
+
+const capitalize = (text: string) => text[0].toUpperCase() + text.slice(1);
+
+/** Типи для фільтра в каталозі: { value: "dog", label: "Собаки" }. Порядок такий, як у списку вище */
+export function toSpeciesOptions(species: Species[]) {
+  const order = Object.keys(speciesPlural);
+  return [...species]
+    .sort((a, b) => order.indexOf(a.code) - order.indexOf(b.code))
+    // Якщо множини для типу ще не дописали, показуємо його назву з бази
+    .map(({ code, name }) => ({ value: code, label: capitalize(speciesPlural[code] ?? name) }));
+}
 
 /** Кого віддає притулок: "Собаки й коти", "Собаки, коти й кролики" */
 export function formatSpeciesList(codes: string[]): string {
@@ -49,8 +85,7 @@ export function formatSpeciesList(codes: string[]): string {
   const names = Object.keys(speciesPlural).filter((code) => codes.includes(code)).map((code) => speciesPlural[code]);
   if (names.length === 0) return "Зараз тварин немає";
   const last = names.pop()!;
-  const text = names.length > 0 ? `${names.join(", ")} й ${last}` : last;
-  return text[0].toUpperCase() + text.slice(1);
+  return capitalize(names.length > 0 ? `${names.join(", ")} й ${last}` : last);
 }
 
 /** Хто віддає тварину: "Притулок «Теплий дім», Львів" або "Віддає: Олена, Київ" */

@@ -22,7 +22,7 @@ React -> Express -> Supabase. Frontend НЕ звертається до бази
   (`pages/Auth`, `pages/Account`), у групи може бути один спільний CSS-файл
 - `backend/src/routes` - адреси API, `services` - логіка й запити до бази, `middleware`
 - `backend/src/data/demo.ts` - демо-дані, працюють, поки не задано ключі Supabase
-- База в Supabase створена за ER-діаграмою v18 (12 таблиць), потім числові коди замінено словами, додано `notifications` і стовпець `animals.transfer_terms`. `database/schema.sql` і `seed.sql` старі,
+- База в Supabase створена за ER-діаграмою v18 (12 таблиць), потім числові коди замінено словами, додано `notifications` і стовпці `animals.transfer_terms` та `accounts.photo_url`. `database/schema.sql` і `seed.sql` старі,
   тестові дані записує `npm run seed` у backend (`src/seed.ts`)
 - Вхід: `services/auth.ts` і `middleware/auth.ts` у backend, `hooks/useAuth.tsx` у frontend
 - Кабінет: `routes/account.ts` у backend, адреси `/account...` у frontend за `RequireAccount`. Чиї дані показати,
@@ -38,11 +38,25 @@ React -> Express -> Supabase. Frontend НЕ звертається до бази
   після нового запиту, звіту чи зміни статусу. Помилка сповіщення саму дію не зупиняє. Дзвіночок питає backend кожні 30 секунд
 - Фото тварин: `services/photos.ts` кладе файл у bucket `animals` (публічний), а в `animal_photos` пише посилання.
   Форму з файлом розбирає multer у `middleware/animalForm.ts`, там само перевірка полів
+- Кілька фото: в `animal_photos` одне головне (`is_main`) і до 5 інших, `photos[0]` в API завжди головне. Форма шле головне в полі `photo`,
+  нові інші в `photos`, id прибраних у `removed_photos`. Поле - `OtherPhotosField`, показ - під шапкою `AnimalPage`
 - Умови передачі: необов'язковий текст `animals.transfer_terms`, поле в `AnimalForm`, картка на `AnimalPage` лише коли він є.
   Поки стовпця в базі немає, `checkTerms` у `services/animals.ts` зберігає тварину без нього
-- Головна: ряд тварин `AnimalSlider` показує до 12 тварин, стрілочки гортають його через `scrollBy()`. Сітка `AnimalGrid` лишається в каталозі й на сторінці притулку
-- Притулки: у списку `GET /api/shelters` є ще фото з Google (`avatar_url`, з auth.users) і типи доступних тварин (`species`).
-  На головній їх показує `ShelterCard`. Окремого поля для фото притулку в базі немає
+- Каталог: фільтри лежать в адресі сторінки, `CatalogPage` передає їх у `GET /api/animals` (кілька значень через кому: `species=dog,cat`),
+  відбирає backend. Список типів - `GET /api/species`, міст - `GET /api/animals/cities`, місто - це `accounts.city` власника.
+  У `index.tsx` у `BrowserRouter` стоїть `useTransitions={false}`, щоб галочки й пошук оновлювалися одразу
+- Головна: тварин (до 12, `AnimalSlider`) і притулки гортає спільний `Slider` через `scrollBy()`, картки він отримує як `children`. Сітка `AnimalGrid` лишається на сторінках притулку й людини
+- Притулки: у списку `GET /api/shelters` є ще фото (`avatar_url`) і типи доступних тварин (`species`).
+  На головній їх показує `ShelterCard`
+- Фото людини й притулку: `accounts.photo_url`, додають у формі «Змінити дані» (`PUT /api/account`), файл лежить у тому самому bucket.
+  `avatar_url` в API - це своє фото, а якщо його немає, то фото з Google (auth.users). Так скрізь, також на публічній сторінці людини
+- Сторінка людини, яка віддає тварин: `GET /api/users/:id` (лише `name`, `city` і `avatar_url`, без телефону й пошти) і `UserPage` у frontend.
+  Вона і `ShelterPage` мають шапку кабінету `AccountHeader`, контакти в ній - клас `account-info`
+- Кабінет адміна: `routes/admin.ts` (роль перевіряє `requireAdmin`) і `services/admin.ts` у backend, `pages/Admin` у frontend за
+  `<RequireAccount role="admin">`, адреси `/admin...`. Списки притулків і тварин мають спільні `AdminTools` (пошук, фільтр) і `useAdminList`.
+  Мотивацію із запитів і відповіді підбору адміну не віддаємо
+- Незатверджені й заблоковані притулки: `listClosedShelterIds` у `services/shelters.ts`, за ним `services/animals.ts` прибирає їхніх тварин
+  з каталогу, підбору і сторінки тварини. Приховування тварини - `animals.status` = hidden, після повернення статус рахує `getAnimalStatus`
 - Поля в API називаються як колонки в базі (snake_case)
 - Варіанти в `animals` і `match_answers` лежать у базі англійськими словами (`small`, `flat`), а не числами.
   Набір слів тримає CHECK у базі, підписи українською - у `frontend/src/lib/format.ts`.
@@ -60,9 +74,9 @@ React -> Express -> Supabase. Frontend НЕ звертається до бази
 ## Ролі
 - Гість: каталог, притулки
 - `user`: ще підбір, заявки та звіти
-- `shelter`: заявки, тварини і звіти ЛИШЕ свого притулку. Реєструється сам притулок,
-  на сайті його видно одразу, без перевірки (`shelters.status` = approved)
-- `admin`: адміністратор системи. Через сайт цю роль отримати не можна
+- `shelter`: заявки, тварини і звіти ЛИШЕ свого притулку. Реєструється сам притулок. Новий отримує `shelters.status` = pending,
+  на сайті його і його тварин видно лише після затвердження адміном (approved). rejected - відхилено або заблоковано
+- `admin`: адміністратор системи. Через сайт цю роль отримати не можна, її ставить Анастасія в базі (`accounts.role`)
 - Тварин можуть виставляти і притулки, і звичайні користувачі (`animals.owner_id`)
 
 ## Правила
@@ -88,7 +102,7 @@ React -> Express -> Supabase. Frontend НЕ звертається до бази
 ## Дизайн
 - Макет - файл Figma «Pawli: головна сторінка». Кольори і шрифт (Nunito) - у `frontend/tailwind.config.js`
 - Готові частини: `Wave` (хвиля), `EarCard` (картка з вушками), `HeadShape` (силует голови), `Logo`
-- Перенесено: головна, шапка, підвал, `AnimalCard`, вхід, реєстрація, кабінети, «Додати тварину» (редагування має таку саму форму), підбір, сторінка тварини, запити. Решта сторінок ще має стару розмітку
+- Перенесено: головна, каталог, шапка, підвал, `AnimalCard`, вхід, реєстрація, кабінети, «Додати тварину» (редагування має таку саму форму), підбір, сторінка тварини, запити. Решта сторінок ще має стару розмітку
 
 ## Етапи
 1. [x] Кістяк: сторінки, API читання, схема бази, демо-дані
@@ -107,6 +121,7 @@ React -> Express -> Supabase. Frontend НЕ звертається до бази
    [x] Додати тварину з фото: `AddAnimalPage`
    [x] Сторінка одного запиту: `RequestPage`
    [x] Редагування тварини: `EditAnimalPage`, поля спільні з додаванням у `components/AnimalForm`
+   [x] Кабінет адміна: `AdminPage`, `AdminSheltersPage`, `AdminAnimalsPage`
 7. [x] Звіти про адаптацію: `ReportPage`, власник бачить їх на `RequestPage`
 8. [ ] Тестування, Netlify і Render
 9. [ ] Записка, діаграми, презентація

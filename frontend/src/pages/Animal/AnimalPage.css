@@ -34,6 +34,14 @@
   @apply mt-2 inline-block;
 }
 
+/* «Інші фото»: ряд менших кіл під шапкою. На широкому екрані відступ, бо головне фото заходить за хвилю */
+.animal-photos {
+  @apply flex flex-wrap justify-center gap-5 pt-10 sm:gap-8 lg:pt-15;
+}
+.animal-photos-item {
+  @apply size-36 rounded-full object-cover sm:size-50;
+}
+
 /* Низ: таблиця «Про тварину», картки «Хто віддає» і «Умови передачі» */
 .animal-details {
   @apply grid items-start gap-12 pt-12 pb-10 lg:grid-cols-[520px_1fr] lg:gap-23;

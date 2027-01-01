@@ -3,7 +3,7 @@ import type { NewReport } from "../types.js";
 import { getSent, STATUS } from "./applications.js";
 import { db } from "./auth.js";
 import { notify } from "./notifications.js";
-import { type Photo, uploadReportPhoto } from "./photos.js";
+import { type Photo, uploadPhoto } from "./photos.js";
 
 /** Людина розповідає, як тварина звикає до нового дому. */
 export async function createReport(userId: string, applicationId: number, report: NewReport, photo?: Photo) {
@@ -11,7 +11,7 @@ export async function createReport(userId: string, applicationId: number, report
   const { status, animal } = await getSent(userId, applicationId);
   if (status.id !== STATUS.adopted) throw new HttpError(409, "Звіт можна надіслати, коли тварину вже усиновлено");
 
-  const file = photo && (await uploadReportPhoto(applicationId, photo));
+  const file = photo && (await uploadPhoto(`reports/${applicationId}`, photo));
   const { error } = await db()
     .from("adaptation_reports")
     .insert({ ...report, application_id: applicationId, photo_url: file?.url ?? null });

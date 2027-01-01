@@ -30,7 +30,7 @@ export function MatchQuestionsPage() {
   if (account.role !== "user") {
     return (
       <AuthCard title="Хто тобі підійде?" animal="dog" width="medium">
-        <p className="match-intro">Підбір працює для людей, які шукають тварину. В акаунті притулку він не потрібен.</p>
+        <p className="match-intro">Підбір працює для людей, які шукають тварину. В акаунтах притулку й адміністратора він не потрібен.</p>
         <Link to="/animals" className="button match-button">Переглянути тварин</Link>
       </AuthCard>
     );

@@ -4,6 +4,9 @@ import { RequireAccount } from "./components/RequireAccount/RequireAccount";
 import { AccountAnimalsPage } from "./pages/Account/AccountAnimalsPage";
 import { AccountPage } from "./pages/Account/AccountPage";
 import { AddAnimalPage } from "./pages/Account/AddAnimalPage";
+import { AdminAnimalsPage } from "./pages/Admin/AdminAnimalsPage";
+import { AdminPage } from "./pages/Admin/AdminPage";
+import { AdminSheltersPage } from "./pages/Admin/AdminSheltersPage";
 import { AnimalPage } from "./pages/Animal/AnimalPage";
 import { ApplyPage } from "./pages/Apply/ApplyPage";
 import { CatalogPage } from "./pages/Catalog/CatalogPage";
@@ -21,6 +24,7 @@ import { RequestPage } from "./pages/Account/RequestPage";
 import { RequestSentPage } from "./pages/Apply/RequestSentPage";
 import { ShelterPage } from "./pages/Shelters/ShelterPage";
 import { SheltersPage } from "./pages/Shelters/SheltersPage";
+import { UserPage } from "./pages/Users/UserPage";
 
 export function App() {
   return (
@@ -38,6 +42,7 @@ export function App() {
         <Route path="match/questions" element={<MatchQuestionsPage />} />
         <Route path="shelters" element={<SheltersPage />} />
         <Route path="shelters/:id" element={<ShelterPage />} />
+        <Route path="users/:id" element={<UserPage />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="register" element={<RegisterPage />} />
         <Route path="auth/callback" element={<GoogleCallbackPage />} />
@@ -50,6 +55,12 @@ export function App() {
           <Route path="animals/:id" element={<EditAnimalPage />} />
           <Route path="applications/:id/report" element={<ReportPage />} />
           <Route path="requests/:id" element={<RequestPage />} />
+        </Route>
+        {/* Кабінет адміна: лише для акаунта з роллю admin */}
+        <Route path="admin" element={<RequireAccount role="admin" />}>
+          <Route index element={<AdminPage />} />
+          <Route path="shelters" element={<AdminSheltersPage />} />
+          <Route path="animals" element={<AdminAnimalsPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>

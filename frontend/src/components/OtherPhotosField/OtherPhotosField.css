@@ -1,0 +1,23 @@
+/* «Інші фото» у формі тварини */
+
+.other-photos-field {
+  @apply mt-3 flex flex-wrap gap-5;
+}
+.other-photos-item {
+  @apply relative size-32;
+}
+.other-photos-image {
+  @apply size-full rounded-full bg-beige object-cover;
+}
+.other-photos-remove {
+  @apply absolute right-0 top-0 grid size-9 cursor-pointer place-items-center rounded-full bg-brown;
+}
+.other-photos-remove svg {
+  @apply size-4 fill-none stroke-white stroke-[3];
+}
+.other-photos-add {
+  @apply grid size-32 cursor-pointer place-items-center rounded-full bg-beige;
+}
+.other-photos-error {
+  @apply mt-2 block;
+}

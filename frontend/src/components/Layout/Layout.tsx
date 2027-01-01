@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link, Outlet, useLocation, useNavigationType } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation, useNavigationType } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import { AccountPhoto } from "../AccountPhoto/AccountPhoto";
 import { HeadShapeDefs } from "../HeadShape/HeadShape";
@@ -8,12 +8,14 @@ import { NotificationBell } from "../NotificationBell/NotificationBell";
 import { Wave } from "../Wave/Wave";
 import "./Layout.css";
 
-const links = [
+// Кнопки в шапці. Щоб додати ще одну, досить дописати рядок
+const headerLinks = [
   { to: "/animals", label: "Тварини" },
   { to: "/match", label: "Підбір" },
   { to: "/shelters", label: "Притулки" },
-  { to: "/account", label: "Мій кабінет" },
 ];
+// У підвалі ще й кабінет: у шапці на нього веде фото людини
+const footerLinks = [...headerLinks, { to: "/account", label: "Мій кабінет" }];
 
 export function Layout() {
   const { pathname } = useLocation();
@@ -31,7 +33,7 @@ export function Layout() {
   const isAuth = /^\/(login|register|auth\/callback)\/?$/.test(pathname);
 
   // У самому кабінеті посилання на кабінет зайве, тому там кнопка «Вийти»
-  const isAccount = /^\/account(\/animals)?\/?$/.test(pathname);
+  const isAccount = /^\/(account(\/animals)?|admin(\/(shelters|animals))?)\/?$/.test(pathname);
   // Форми кабінету мають таке саме пісочне тло, як вхід
   const isAccountForm = /^\/account\/(edit|animals\/[^/]+|applications\/[^/]+\/report)\/?$/.test(pathname);
 
@@ -39,8 +41,10 @@ export function Layout() {
   const isQuestions = /^\/match\/questions\/?$/.test(pathname);
   const isMatch = /^\/match\/?$/.test(pathname);
 
-  // Сторінка тварини і запит на неї: пісочна смуга на всю ширину
-  const isAnimal = /^\/animals\/[^/]+(\/apply)?\/?$/.test(pathname);
+  // Каталог, сторінка тварини і запит на неї: пісочна смуга на всю ширину
+  const isAnimal = /^\/animals(\/[^/]+(\/apply)?)?\/?$/.test(pathname);
+  // Сторінка притулку чи людини: пісочна смуга, як у кабінеті
+  const isOwner = /^\/(shelters|users)\/[^/]+\/?$/.test(pathname);
   // Один запит у кабінеті власника
   const isRequest = /^\/account\/requests\/[^/]+\/?$/.test(pathname);
   // «Запит надіслано» закінчується пагорбом, як і головна, тому хвиля над підвалом не потрібна
@@ -48,7 +52,7 @@ export function Layout() {
 
   // Сторінки з кольоровим тлом на всю ширину екрана самі задають відступи
   const isWide =
-    isHome || isAuth || isAccount || isAccountForm || isQuestions || isMatch || isAnimal || isRequest || isSent;
+    isHome || isAuth || isAccount || isAccountForm || isQuestions || isMatch || isAnimal || isOwner || isRequest || isSent;
 
   // Що стоїть у шапці праворуч: гостю «Увійти», власнику акаунта його фото (веде в кабінет) або «Вийти»
   function headerAction() {
@@ -73,8 +77,17 @@ export function Layout() {
 
       <header className="container-page header">
         <Logo />
+        {/* NavLink сам ставить aria-current="page" на кнопку розділу, в якому ми зараз */}
+        {!isAuth && (
+          <nav aria-label="Головне меню" className="header-nav">
+            {headerLinks.map((link) => (
+              <NavLink key={link.to} to={link.to} className="header-link">{link.label}</NavLink>
+            ))}
+          </nav>
+        )}
         <div className="header-actions">
-          {account && !isAuth && <NotificationBell />}
+          {/* Сповіщення стосуються запитів на тварин, тому адміну дзвіночок не потрібен */}
+          {account && account.role !== "admin" && !isAuth && <NotificationBell />}
           {headerAction()}
         </div>
       </header>
@@ -90,7 +103,7 @@ export function Layout() {
             <Logo />
             {!isAuth && (
               <nav aria-label="Розділи сайту" className="footer-nav">
-                {links.map((link) => (
+                {footerLinks.map((link) => (
                   <Link key={link.to} to={link.to}>{link.label}</Link>
                 ))}
               </nav>

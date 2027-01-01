@@ -4,6 +4,7 @@ import { AnimalsHill } from "../../components/AnimalsHill/AnimalsHill";
 import { type Head, HeadShape } from "../../components/HeadShape/HeadShape";
 import { Message } from "../../components/Message/Message";
 import { ShelterCard } from "../../components/ShelterCard/ShelterCard";
+import { Slider } from "../../components/Slider/Slider";
 import { Wave } from "../../components/Wave/Wave";
 import { useApi } from "../../hooks/useApi";
 import type { ShelterListItem } from "../../types";
@@ -177,15 +178,15 @@ function Shelters() {
           {!data && !error && <Message>Завантажуємо притулки…</Message>}
           {data?.length === 0 && (
             <Message>
-              Тут з'являться притулки, щойно вони зареєструються.{" "}
+              Тут з'являться притулки, щойно їх затвердить адміністратор.{" "}
               <Link to="/register" className="text-link">Зареєструвати притулок</Link>
             </Message>
           )}
-          <div className="home-shelters-list">
-            {data?.slice(0, 3).map((shelter) => (
+          <Slider className="home-shelters-slider">
+            {data?.map((shelter) => (
               <ShelterCard key={shelter.id} shelter={shelter} />
             ))}
-          </div>
+          </Slider>
         </div>
       </div>
     </section>

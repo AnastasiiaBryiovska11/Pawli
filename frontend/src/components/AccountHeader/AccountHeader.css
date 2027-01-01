@@ -1,7 +1,7 @@
-/* Пісочна смуга з хвилями вгорі кабінету */
+/* Пісочна смуга з хвилями вгорі кабінету, сторінки притулку й людини */
 
 .account-header {
-  @apply flex flex-wrap items-center justify-between gap-8 py-4;
+  @apply flex flex-wrap items-center justify-between gap-8 py-4 lg:flex-nowrap;
 }
 .account-header-text {
   @apply min-w-0;
@@ -10,7 +10,18 @@
   @apply break-words sm:text-6xl;
 }
 
-/* На широкому екрані фото трохи заходить на хвилі, як у макеті */
+/* На широкому екрані фото трохи заходить на хвилі, як у макеті. Довга назва переноситься, а фото лишається праворуч */
 .account-header-photo {
-  @apply lg:-my-10 lg:mr-20;
+  @apply shrink-0 lg:-my-10 lg:mr-20;
+}
+
+/* Контакти рядком під назвою */
+.account-info {
+  @apply mt-4 flex flex-wrap gap-x-7 gap-y-2 not-italic;
+}
+.account-email {
+  @apply break-all;
+}
+.account-info a:not(.text-link) {
+  @apply underline-offset-4 hover:underline;
 }
